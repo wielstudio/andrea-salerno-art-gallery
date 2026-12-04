@@ -34,6 +34,7 @@ export const WORKS: readonly Work[] = [
   { id: "botticelli-style-woman-paris-street-golden-leaves", title: "Digital 21", year: 2026, image: asset("/works/botticelli-style-woman-paris-street-golden-leaves.png"), digital: true },
   { id: "blue-gown-woman-reading-glowing-book", title: "Digital 22", year: 2026, image: asset("/works/blue-gown-woman-reading-glowing-book.png"), digital: true },
   { id: "green-dress-woman-holding-peony-meadow", title: "Digital 23", year: 2026, image: asset("/works/green-dress-woman-holding-peony-meadow.png"), digital: true },
+  { id: "gold-circles-paper-collage", title: "Digital 24", year: 2026, image: asset("/works/gold-circles-paper-collage.png"), digital: true },
 ];
 
 
