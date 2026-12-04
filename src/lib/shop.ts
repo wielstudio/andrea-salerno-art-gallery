@@ -70,8 +70,8 @@ export type CatalogItem = { slug: string; productId: ProductId; workId: string |
 
 export const CATALOG: CatalogItem[] = [
   ...PRODUCTS.filter((p) => !isStandalone(p.id)).flatMap((p) =>
-    // originals are one-of-a-kind physical pieces, so digital works have none
-    WORKS.filter((w) => p.id !== "original" || !w.digital).map((w) => ({
+    // Physical works are sold ONLY as originals; every other product is made from digital works.
+    WORKS.filter((w) => (p.id === "original") === !w.digital).map((w) => ({
       slug: `${p.id}-${w.id}`,
       productId: p.id as ProductId,
       workId: w.id as string | null,
@@ -81,6 +81,24 @@ export const CATALOG: CatalogItem[] = [
   { slug: "gift-card", productId: "giftcard", workId: null },
   { slug: "patreon-subscription", productId: "subscription", workId: null },
 ];
+
+/** Works that can be turned into merchandise (stickers, prints, ...). */
+export const DIGITAL_WORKS = WORKS.filter((w) => w.digital);
+
+/** Slug of the "main" product page for a work: originals for physical works, prints for digital ones. */
+export const mainSlug = (w: Work) => `${w.digital ? "print" : "original"}-${w.id}`;
+
+/** Curated mix for the home carousel: a few originals plus one item per merch type. */
+export function featuredItems(): CatalogItem[] {
+  const originals = CATALOG.filter((i) => i.productId === "original").slice(0, 4);
+  const kinds: ProductId[] = ["print", "mug", "tshirt", "xmascard", "tote", "sticker", "magnet", "wallpaper"];
+  const merch = kinds.flatMap((k, n) => {
+    const items = CATALOG.filter((i) => i.productId === k);
+    const it = items[(n * 3) % items.length];
+    return it ? [it] : [];
+  });
+  return [...originals, ...merch];
+}
 
 export const getItem = (slug: string) => CATALOG.find((i) => i.slug === slug);
 export const getWork = (id: string | null) => WORKS.find((w) => w.id === id);

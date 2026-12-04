@@ -143,6 +143,8 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
                 })}
               </ul>
 
+              {sameWork.length > 0 && (
+                <>
               <h2 className="mt-10 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.otherFormats}</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {sameWork.map((i) => (
@@ -156,6 +158,8 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
                   </li>
                 ))}
               </ul>
+                </>
+              )}
             </>
           )}
         </div>

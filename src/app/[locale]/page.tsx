@@ -8,6 +8,9 @@ import { collectionCover, collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { asset } from "@/lib/site";
+import PatreonBanner from "@/components/PatreonBanner";
+import ProductPreview from "@/components/ProductPreview";
+import { featuredItems, formatPrice, fromPrice, getWork } from "@/lib/shop";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -94,6 +97,49 @@ export default async function Home({ params }: Props) {
           })}
         </div>
       </section>
+
+      <section aria-labelledby="featured-products" className="mx-auto max-w-7xl px-6 pt-24">
+        <div className="flex items-end justify-between">
+          <h2 id="featured-products" className="text-2xl font-light tracking-wide">
+            {t.home.products}
+          </h2>
+          <Link
+            href={`/${locale}/shop`}
+            className="text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black"
+          >
+            {t.home.all}
+          </Link>
+        </div>
+        <div className="mt-10">
+          <Marquee duration={60}>
+            {featuredItems().map((item) => {
+              const work = getWork(item.workId);
+              return (
+                <li key={item.slug} className="w-52 shrink-0 sm:w-60">
+                  <Link href={`/${locale}/shop/${item.slug}`} className="group block">
+                    <div className="flex aspect-square items-center justify-center overflow-hidden bg-neutral-100 transition-colors duration-500 group-hover:bg-neutral-200">
+                      <div className="flex w-full items-center justify-center transition-transform duration-700 group-hover:scale-105">
+                        <ProductPreview productId={item.productId} image={work?.image ?? null} compact />
+                      </div>
+                    </div>
+                    <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">
+                      {t.shop.products[item.productId].name}
+                    </h3>
+                    {work && <p className="text-xs text-neutral-500">{work.title}</p>}
+                    <p className="mt-1 text-sm">
+                      {t.shop.from} {formatPrice(locale, fromPrice(item.productId))}
+                    </p>
+                  </Link>
+                </li>
+              );
+            })}
+          </Marquee>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-6 pt-16">
+        <PatreonBanner t={t} />
+      </div>
 
       <section
         id="contact"

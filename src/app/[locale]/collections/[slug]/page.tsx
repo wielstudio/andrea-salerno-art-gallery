@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { COLLECTION_SLUGS, seriesOf } from "@/lib/collections";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { mainSlug } from "@/lib/shop";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -44,7 +45,7 @@ export default async function Page({ params }: Props) {
       <ul className="grid gap-10 md:grid-cols-3">
         {series.map((s) => (
           <li key={s.n}>
-            <Link href={`/${locale}/shop/print-${s.work.id}`} className="group block">
+            <Link href={`/${locale}/shop/${mainSlug(s.work)}`} className="group block">
               <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <Image
                   src={s.work.image}
@@ -61,7 +62,7 @@ export default async function Page({ params }: Props) {
                 {s.pieces} {c.pieces} · {s.work.title}
               </p>
               <p className="mt-1 text-xs uppercase tracking-[0.18em] text-neutral-500 group-hover:text-black">
-                {c.viewPrint}
+                {s.work.digital ? c.viewPrint : c.viewOriginal}
               </p>
             </Link>
           </li>

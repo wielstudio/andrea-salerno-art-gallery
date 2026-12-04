@@ -36,6 +36,7 @@ const dictionaries = {
       heroTitle: "El arte necesita espacio para respirar.",
       heroCta: "Ver colecciones",
       featured: "Colecciones destacadas",
+      products: "Productos destacados",
       latest: "Últimas novedades",
       all: "Ver todo",
     },
@@ -47,6 +48,7 @@ const dictionaries = {
       series: "Series",
       pieces: "obras",
       viewPrint: "Ver impresión",
+      viewOriginal: "Ver original",
       items: [
         { title: "Colección I", year: "2026", text: "Texto de la colección." },
         { title: "Colección II", year: "2024", text: "Texto de la colección." },
@@ -118,6 +120,10 @@ const dictionaries = {
         none: "No hay productos en este rango de precio.",
         clear: "Limpiar filtros",
         more: "Cargar más",
+        sort: "Ordenar por",
+        sortDefault: "Destacados",
+        sortAsc: "Menor precio",
+        sortDesc: "Mayor precio",
       },
       categories: {
         print: "Impresiones",
@@ -246,6 +252,7 @@ const dictionaries = {
       heroTitle: "Art needs room to breathe.",
       heroCta: "View collections",
       featured: "Featured collections",
+      products: "Featured products",
       latest: "Latest news",
       all: "View all",
     },
@@ -257,6 +264,7 @@ const dictionaries = {
       series: "Series",
       pieces: "works",
       viewPrint: "View print",
+      viewOriginal: "View original",
       items: [
         { title: "Collection I", year: "2026", text: "Collection text." },
         { title: "Collection II", year: "2024", text: "Collection text." },
@@ -328,6 +336,10 @@ const dictionaries = {
         none: "No products in this price range.",
         clear: "Clear filters",
         more: "Load more",
+        sort: "Sort by",
+        sortDefault: "Featured",
+        sortAsc: "Price: low to high",
+        sortDesc: "Price: high to low",
       },
       categories: {
         print: "Prints",

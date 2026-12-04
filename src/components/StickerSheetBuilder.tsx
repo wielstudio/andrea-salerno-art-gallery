@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { PRODUCTS, SHEETS, WORKS, formatBoth, formatPrice } from "@/lib/shop";
+import { DIGITAL_WORKS, PRODUCTS, SHEETS, WORKS, formatBoth, formatPrice } from "@/lib/shop";
 
 const COLS = ["grid-cols-3", "grid-cols-4", "grid-cols-6"] as const;
 
@@ -63,7 +63,7 @@ export default function StickerSheetBuilder({ locale, t }: { locale: Locale; t: 
         <div>
           <h3 className="text-xs uppercase tracking-[0.18em] text-neutral-500">{s.pick}</h3>
           <ul className="mt-4 grid grid-cols-4 gap-3">
-            {WORKS.map((w) => (
+            {DIGITAL_WORKS.map((w) => (
               <li key={w.id}>
                 <button
                   type="button"
