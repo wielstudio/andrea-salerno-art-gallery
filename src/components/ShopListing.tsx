@@ -3,11 +3,21 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import PatreonBanner from "./PatreonBanner";
 import ProductPreview from "./ProductPreview";
 // Loaded only when the Stickers category is opened.
 const StickerSheetBuilder = dynamic(() => import("./StickerSheetBuilder"));
 
 const PAGE_SIZE = 24;
+
+type Sort = "default" | "asc" | "desc";
+
+/** Order by the lowest price of each product; ties keep catalog order (stable sort). */
+function sortItems(list: typeof CATALOG, sort: Sort) {
+  if (sort === "default") return list;
+  const dir = sort === "asc" ? 1 : -1;
+  return [...list].sort((x, y) => dir * (fromPrice(x.productId) - fromPrice(y.productId)));
+}
 import type { Dictionary, Locale } from "@/lib/i18n";
 import {
   CATALOG,
@@ -20,7 +30,6 @@ import {
   getWork,
   type ProductId,
 } from "@/lib/shop";
-import { SITE } from "@/lib/site";
 
 type Category = "all" | ProductId;
 
@@ -29,6 +38,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
   const [min, setMin] = useState(0);
   const [max, setMax] = useState(MAX_PRICE);
   const [digitalOnly, setDigitalOnly] = useState(false);
+  const [sort, setSort] = useState<Sort>("default");
 
   const counts = useMemo(() => {
     const c = new Map<ProductId, number>();
@@ -38,16 +48,16 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
 
   const items = useMemo(
     () =>
-      CATALOG.filter((i) => {
+      sortItems(CATALOG.filter((i) => {
         if (category !== "all" && i.productId !== category) return false;
         if (digitalOnly && !getWork(i.workId)?.digital) return false;
         // keep the product if any of its variants falls inside the selected price range
         return getProduct(i.productId).prices.some((p) => p >= min && p <= max);
-      }),
-    [category, min, max, digitalOnly],
+      }), sort),
+    [category, min, max, digitalOnly, sort],
   );
 
-  const filterKey = `${category}|${min}|${max}|${digitalOnly}`;
+  const filterKey = `${category}|${min}|${max}|${digitalOnly}|${sort}`;
   const [window_, setWindow] = useState({ key: filterKey, limit: PAGE_SIZE });
   const limit = window_.key === filterKey ? window_.limit : PAGE_SIZE;
   const visible = items.slice(0, limit);
@@ -66,12 +76,13 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
     return () => io.disconnect();
   }, [hasMore, limit, filterKey]);
 
-  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE || digitalOnly;
+  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE || digitalOnly || sort !== "default";
   const reset = () => {
     setCategory("all");
     setMin(0);
     setMax(MAX_PRICE);
     setDigitalOnly(false);
+    setSort("default");
   };
 
   const f = t.shop.filters;
@@ -82,27 +93,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
 
   return (
     <div>
-      {/* Patreon subscription banner */}
-      <section
-        aria-labelledby="patreon-banner"
-        className="mb-8 flex flex-col items-start justify-between gap-3 bg-black px-8 py-4 text-white md:flex-row md:items-center"
-      >
-        <div className="max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-neutral-400">{t.shop.banner.kicker}</p>
-          <h2 id="patreon-banner" className="mt-0.5 text-lg font-light">
-            {t.shop.banner.title}
-          </h2>
-          <p className="mt-0.5 text-xs text-neutral-300">{t.shop.banner.text}</p>
-        </div>
-        <a
-          href={SITE.patreon}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 border border-white px-5 py-2 text-xs uppercase tracking-[0.18em] hover:bg-white hover:text-black"
-        >
-          {t.shop.banner.cta}
-        </a>
-      </section>
+      <PatreonBanner t={t} className="mb-8" />
 
       <ul className="mb-10 flex flex-wrap gap-x-8 gap-y-2 text-xs uppercase tracking-[0.18em] text-neutral-600">
         <li>{t.footer.shipping.argentina}</li>
@@ -197,9 +188,23 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
 
         <section aria-label={t.shop.title}>
           {category === "sticker" && <StickerSheetBuilder locale={locale} t={t} />}
-          <p role="status" aria-live="polite" className="mb-6 text-sm text-neutral-500">
-            {visible.length} / {items.length} {f.results}
-          </p>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <p role="status" aria-live="polite" className="text-sm text-neutral-500">
+              {visible.length} / {items.length} {f.results}
+            </p>
+            <label className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-neutral-500">
+              {f.sort}
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as Sort)}
+                className="border border-neutral-300 bg-white px-3 py-2 text-sm normal-case tracking-normal text-black hover:border-black focus:border-black focus:outline-none"
+              >
+                <option value="default">{f.sortDefault}</option>
+                <option value="asc">{f.sortAsc}</option>
+                <option value="desc">{f.sortDesc}</option>
+              </select>
+            </label>
+          </div>
           {items.length === 0 ? (
             <p className="py-16 text-neutral-500">{f.none}</p>
           ) : (
