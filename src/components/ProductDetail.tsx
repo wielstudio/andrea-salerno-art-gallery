@@ -9,6 +9,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import {
   CATALOG,
   WORKS,
+  formatBoth,
   formatPrice,
   getProduct,
   getWork,
@@ -78,7 +79,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <p className="text-2xl font-light">
-              {isCommission && `${t.shop.from} `}{formatPrice(locale, price)}
+              {isCommission && `${t.shop.from} `}{formatBoth(locale, price)}
               {isSubscription && <span className="text-sm text-neutral-500"> {t.shop.perMonth}</span>}
             </p>
             {isSubscription ? (

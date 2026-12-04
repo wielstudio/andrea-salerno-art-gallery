@@ -9,6 +9,7 @@ import {
   CATALOG,
   MAX_PRICE,
   PRODUCTS,
+  formatBoth,
   formatPrice,
   fromPrice,
   getProduct,
@@ -23,6 +24,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
   const [category, setCategory] = useState<Category>("all");
   const [min, setMin] = useState(0);
   const [max, setMax] = useState(MAX_PRICE);
+  const [digitalOnly, setDigitalOnly] = useState(false);
 
   const counts = useMemo(() => {
     const c = new Map<ProductId, number>();
@@ -34,17 +36,19 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
     () =>
       CATALOG.filter((i) => {
         if (category !== "all" && i.productId !== category) return false;
+        if (digitalOnly && !getWork(i.workId)?.digital) return false;
         // keep the product if any of its variants falls inside the selected price range
         return getProduct(i.productId).prices.some((p) => p >= min && p <= max);
       }),
-    [category, min, max],
+    [category, min, max, digitalOnly],
   );
 
-  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE;
+  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE || digitalOnly;
   const reset = () => {
     setCategory("all");
     setMin(0);
     setMax(MAX_PRICE);
+    setDigitalOnly(false);
   };
 
   const f = t.shop.filters;
@@ -98,6 +102,26 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
                   >
                     {t.shop.categories[p.id]}
                     <span className="text-xs opacity-60">{counts.get(p.id) ?? 0}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-3 text-xs uppercase tracking-[0.18em] text-neutral-500">{f.type}</h2>
+            <ul className="flex gap-2">
+              {[false, true].map((d) => (
+                <li key={String(d)}>
+                  <button
+                    type="button"
+                    aria-pressed={digitalOnly === d}
+                    onClick={() => setDigitalOnly(d)}
+                    className={`border px-4 py-2 text-sm ${
+                      digitalOnly === d ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
+                    }`}
+                  >
+                    {d ? f.digital : f.allTypes}
                   </button>
                 </li>
               ))}
@@ -165,7 +189,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
                       <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">{product.name}</h3>
                       {work && <p className="text-xs text-neutral-500">{work.title}</p>}
                       <p className="mt-1 text-sm">
-                        {t.shop.from} {formatPrice(locale, fromPrice(item.productId))}
+                        {t.shop.from} {formatBoth(locale, fromPrice(item.productId))}
                         {item.productId === "subscription" && ` ${t.shop.perMonth}`}
                       </p>
                     </Link>

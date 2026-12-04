@@ -11,23 +11,23 @@ export function pageMetadata(
 ): Metadata {
   const suffix = path ? `/${path}` : "";
   const languages: Record<string, string> = Object.fromEntries(
-    locales.map((l) => [l, `/${l}${suffix}`]),
+    locales.map((l) => [l, `${SITE.url}/${l}${suffix}`]),
   );
-  languages["x-default"] = `/es${suffix}`;
+  languages["x-default"] = `${SITE.url}/es${suffix}`;
 
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}${suffix}`, languages },
+    alternates: { canonical: `${SITE.url}/${locale}${suffix}`, languages },
     openGraph: {
       type: "website",
       siteName: SITE.name,
       title,
       description,
-      url: `/${locale}${suffix}`,
+      url: `${SITE.url}/${locale}${suffix}`,
       locale: locale === "es" ? "es_AR" : "en_US",
-      images: [{ url: "/hero-paper.jpg", width: 1365, height: 768, alt: SITE.name }],
+      images: [{ url: `${SITE.url}/hero-paper.jpg`, width: 1365, height: 768, alt: SITE.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/hero-paper.jpg"] },
+    twitter: { card: "summary_large_image", title, description, images: [`${SITE.url}/hero-paper.jpg`] },
   };
 }

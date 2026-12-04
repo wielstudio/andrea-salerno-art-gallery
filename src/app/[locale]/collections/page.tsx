@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { collectionPath } from "@/lib/collections";
+import { collectionCover, collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { WORKS } from "@/lib/shop";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -31,8 +30,8 @@ export default async function Page({ params }: Props) {
             <Link href={collectionPath(locale, i)} className="group block">
               <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <Image
-                  src={WORKS[i].image}
-                  alt={`${item.title} — ${WORKS[i].title}`}
+                  src={collectionCover(i).image}
+                  alt={`${item.title} — ${collectionCover(i).title}`}
                   fill
                   sizes="(min-width:768px) 33vw, 100vw"
                   className="object-cover"

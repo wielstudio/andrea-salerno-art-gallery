@@ -1,15 +1,35 @@
-export const WORKS = [
-  { id: "obra-1", title: "Obra I", year: 2025, image: "/works/art-1.png" },
-  { id: "obra-2", title: "Obra II", year: 2025, image: "/works/art-2.png" },
-  { id: "obra-3", title: "Obra III", year: 2024, image: "/works/art-3.png" },
-  { id: "obra-4", title: "Obra IV", year: 2024, image: "/works/art-4.png" },
-  { id: "obra-5", title: "Obra V", year: 2023, image: "/works/art-5.png" },
-  { id: "obra-6", title: "Obra VI", year: 2023, image: "/works/art-6.png" },
-  { id: "obra-7", title: "Obra VII", year: 2022, image: "/works/art-7.png" },
-  { id: "obra-8", title: "Obra VIII", year: 2021, image: "/works/art-8.png" },
-] as const;
+import { asset, SITE } from "./site";
 
-export type Work = (typeof WORKS)[number];
+export type Work = { id: string; title: string; year: number; image: string; digital: boolean };
+
+export const WORKS: readonly Work[] = [
+  { id: "pink-green-abstract-print-a", title: "Obra I", year: 2025, image: asset("/works/pink-green-abstract-print-a.png"), digital: false },
+  { id: "pink-green-abstract-print-b", title: "Obra II", year: 2025, image: asset("/works/pink-green-abstract-print-b.png"), digital: false },
+  { id: "blue-collage-sticker-sheet-rounded", title: "Obra III", year: 2024, image: asset("/works/blue-collage-sticker-sheet-rounded.png"), digital: false },
+  { id: "blue-collage-sticker-sheet-figures", title: "Obra IV", year: 2024, image: asset("/works/blue-collage-sticker-sheet-figures.png"), digital: false },
+  { id: "blue-orange-circle-sticker-sheet", title: "Obra V", year: 2023, image: asset("/works/blue-orange-circle-sticker-sheet.png"), digital: false },
+  { id: "green-red-circle-sticker-sheet", title: "Obra VI", year: 2023, image: asset("/works/green-red-circle-sticker-sheet.png"), digital: false },
+  { id: "orange-circle-collage-sheet", title: "Obra VII", year: 2022, image: asset("/works/orange-circle-collage-sheet.png"), digital: false },
+  { id: "owl-paper-cut-collage", title: "Obra VIII", year: 2021, image: asset("/works/owl-paper-cut-collage.png"), digital: false },
+  { id: "yellow-sun-mandalas", title: "Digital 1", year: 2026, image: asset("/works/yellow-sun-mandalas.png"), digital: true },
+  { id: "orange-protea-blue-circle", title: "Digital 2", year: 2026, image: asset("/works/orange-protea-blue-circle.png"), digital: true },
+  { id: "kiss-butterfly-pink", title: "Digital 3", year: 2026, image: asset("/works/kiss-butterfly-pink.png"), digital: true },
+  { id: "van-gogh-green-patchwork", title: "Digital 4", year: 2026, image: asset("/works/van-gogh-green-patchwork.png"), digital: true },
+  { id: "purple-orchid-column-mandalas", title: "Digital 5", year: 2026, image: asset("/works/purple-orchid-column-mandalas.png"), digital: true },
+  { id: "hand-holding-flower-blue-planet", title: "Digital 6", year: 2026, image: asset("/works/hand-holding-flower-blue-planet.png"), digital: true },
+  { id: "green-butterfly-watermelons", title: "Digital 7", year: 2026, image: asset("/works/green-butterfly-watermelons.png"), digital: true },
+  { id: "teal-eye-circles-geometry", title: "Digital 8", year: 2026, image: asset("/works/teal-eye-circles-geometry.png"), digital: true },
+  { id: "green-leaves-grid", title: "Digital 9", year: 2026, image: asset("/works/green-leaves-grid.png"), digital: true },
+  { id: "red-hearts-amor-rojo", title: "Digital 10", year: 2026, image: asset("/works/red-hearts-amor-rojo.png"), digital: true },
+  { id: "yellow-map-butterfly-tulips", title: "Digital 11", year: 2026, image: asset("/works/yellow-map-butterfly-tulips.png"), digital: true },
+  { id: "sunset-stripes", title: "Digital 12", year: 2026, image: asset("/works/sunset-stripes.png"), digital: true },
+  { id: "eye-heart-iris-forest", title: "Digital 13", year: 2026, image: asset("/works/eye-heart-iris-forest.png"), digital: true },
+  { id: "green-embroidery-circles", title: "Digital 14", year: 2026, image: asset("/works/green-embroidery-circles.png"), digital: true },
+  { id: "hands-pomegranate-fish", title: "Digital 15", year: 2026, image: asset("/works/hands-pomegranate-fish.png"), digital: true },
+  { id: "van-gogh-yellow-eye", title: "Digital 16", year: 2026, image: asset("/works/van-gogh-yellow-eye.png"), digital: true },
+  { id: "orange-grid-mandalas", title: "Digital 17", year: 2026, image: asset("/works/orange-grid-mandalas.png"), digital: true },
+];
+
 
 /** Precios de ejemplo en USD. Los textos y etiquetas de variantes viven en i18n (mismo orden). */
 export const PRODUCTS = [
@@ -70,3 +90,14 @@ export function priceOf(productId: ProductId, variant: number): number {
 export function formatPrice(locale: string, value: number): string {
   return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
 }
+
+export function formatArs(locale: string, usd: number): string {
+  return new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0,
+  }).format(Math.round((usd * SITE.arsPerUsd) / 10) * 10);
+}
+
+/** "US$45 · $58.500" — both currencies, used wherever a price is the main figure. */
+export const formatBoth = (locale: string, usd: number) => `${formatPrice(locale, usd)} · ${formatArs(locale, usd)}`;

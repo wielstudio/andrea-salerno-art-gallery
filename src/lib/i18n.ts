@@ -48,12 +48,13 @@ const dictionaries = {
       pieces: "obras",
       viewPrint: "Ver impresión",
       items: [
-        { title: "Colección I", year: "2025", text: "Texto de la colección." },
+        { title: "Colección I", year: "2026", text: "Texto de la colección." },
         { title: "Colección II", year: "2024", text: "Texto de la colección." },
         { title: "Colección III", year: "2023", text: "Texto de la colección." },
         { title: "Colección IV", year: "2022", text: "Texto de la colección." },
         { title: "Colección V", year: "2021", text: "Texto de la colección." },
         { title: "Collage en papel", year: "2020", text: "Obras en collage sobre papel." },
+        { title: "Colección digital", year: "2026", text: "Obras digitales: collage y mandalas en pantalla." },
       ],
     },
     shop: {
@@ -93,6 +94,9 @@ const dictionaries = {
       filters: {
         products: "Productos",
         all: "Todo",
+        type: "Tipo de obra",
+        allTypes: "Todas",
+        digital: "Digital",
         price: "Precio",
         min: "Mínimo",
         max: "Máximo",
@@ -210,12 +214,13 @@ const dictionaries = {
       pieces: "works",
       viewPrint: "View print",
       items: [
-        { title: "Collection I", year: "2025", text: "Collection text." },
+        { title: "Collection I", year: "2026", text: "Collection text." },
         { title: "Collection II", year: "2024", text: "Collection text." },
         { title: "Collection III", year: "2023", text: "Collection text." },
         { title: "Collection IV", year: "2022", text: "Collection text." },
         { title: "Collection V", year: "2021", text: "Collection text." },
         { title: "Paper collage", year: "2020", text: "Works in paper collage." },
+        { title: "Digital collection", year: "2026", text: "Digital works: on-screen collage and mandalas." },
       ],
     },
     shop: {
@@ -255,6 +260,9 @@ const dictionaries = {
       filters: {
         products: "Products",
         all: "All",
+        type: "Artwork type",
+        allTypes: "All",
+        digital: "Digital",
         price: "Price",
         min: "Minimum",
         max: "Maximum",

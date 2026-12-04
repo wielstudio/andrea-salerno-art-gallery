@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { useCart } from "./CartProvider";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { WORKS, formatPrice, priceOf } from "@/lib/shop";
+import { WORKS, formatBoth, priceOf } from "@/lib/shop";
 
 export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const { lines, open, setOpen, remove } = useCart();
@@ -68,7 +68,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
                     </ul>
                   )}
                   <p className="mt-1 text-neutral-500">
-                    {l.qty} × {formatPrice(locale, priceOf(l.productId, l.variant))}
+                    {l.qty} × {formatBoth(locale, priceOf(l.productId, l.variant))}
                   </p>
                   <button
                     type="button"
@@ -86,7 +86,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
         <div className="border-t border-neutral-200 px-6 py-5">
           <p className="flex justify-between text-sm">
             <span className="uppercase tracking-[0.18em]">{t.shop.total}</span>
-            <span>{formatPrice(locale, total)}</span>
+            <span>{formatBoth(locale, total)}</span>
           </p>
           <button
             type="button"

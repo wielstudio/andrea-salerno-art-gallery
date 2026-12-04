@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Marquee from "@/components/Marquee";
 import ContactForm from "@/components/ContactForm";
-import { collectionPath } from "@/lib/collections";
+import { collectionCover, collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { WORKS } from "@/lib/shop";
+import { asset } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -30,7 +30,7 @@ export default async function Home({ params }: Props) {
     <>
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-[#e4dfd2]">
         <Image
-          src="/hero-paper.jpg"
+          src={asset("/hero-paper.jpg")}
           alt=""
           fill
           priority
@@ -74,8 +74,8 @@ export default async function Home({ params }: Props) {
                       <Link href={collectionPath(locale, i)} className="group block">
                         <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                           <Image
-                            src={WORKS[i].image}
-                            alt={`${item.title} — ${WORKS[i].title}`}
+                            src={collectionCover(i).image}
+                            alt={`${item.title} — ${collectionCover(i).title}`}
                             fill
                             sizes="256px"
                             className="object-cover"
