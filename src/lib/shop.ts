@@ -33,9 +33,12 @@ export const WORKS: readonly Work[] = [
 
 /** Precios de ejemplo en USD. Los textos y etiquetas de variantes viven en i18n (mismo orden). */
 export const PRODUCTS = [
+  { id: "original", prices: [350] },
   { id: "print", prices: [45, 85, 140] },
   { id: "download", prices: [12, 49] },
   { id: "sticker", prices: [4, 6, 15] },
+  { id: "magnet", prices: [5, 12] },
+  { id: "lighter", prices: [6, 15] },
   { id: "mug", prices: [18, 22] },
   { id: "tshirt", prices: [32, 32, 32, 32] },
   { id: "tote", prices: [24] },
@@ -59,7 +62,12 @@ export type CatalogItem = { slug: string; productId: ProductId; workId: string |
 
 export const CATALOG: CatalogItem[] = [
   ...PRODUCTS.filter((p) => !isStandalone(p.id)).flatMap((p) =>
-    WORKS.map((w) => ({ slug: `${p.id}-${w.id}`, productId: p.id as ProductId, workId: w.id as string | null })),
+    // originals are one-of-a-kind physical pieces, so digital works have none
+    WORKS.filter((w) => p.id !== "original" || !w.digital).map((w) => ({
+      slug: `${p.id}-${w.id}`,
+      productId: p.id as ProductId,
+      workId: w.id as string | null,
+    })),
   ),
   { slug: "commissioned-art", productId: "commission", workId: null },
   { slug: "gift-card", productId: "giftcard", workId: null },

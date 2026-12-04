@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ProductId } from "@/lib/shop";
 import { SITE } from "@/lib/site";
+import FramedArt from "./FramedArt";
 
 /** CSS mockup of each product with the artwork applied. `compact` shrinks fixed-size mockups for cards. */
 export default function ProductPreview({
@@ -84,6 +85,29 @@ export default function ProductPreview({
               {image && <Image src={image} alt="" fill sizes="60px" className="object-cover" />}
             </span>
           ))}
+        </div>
+      );
+    case "original":
+      return (
+        <div className="w-3/4">
+          {image && <FramedArt image={image} frame="oak" frameWidth={12} matWidth={18} sizes="320px" />}
+        </div>
+      );
+    case "magnet":
+      return (
+        <div className={`relative aspect-square w-1/2 overflow-hidden rounded-lg shadow-[0_6px_14px_rgba(0,0,0,.35)] ring-1 ring-black/10 ${scale}`}>
+          {art}
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-white/35 via-transparent to-black/10" />
+        </div>
+      );
+    case "lighter":
+      return (
+        <div className={`flex flex-col items-center ${scale}`}>
+          <div className="h-10 w-16 rounded-t-md bg-gradient-to-r from-neutral-400 via-neutral-100 to-neutral-400 shadow" />
+          <div className="relative h-44 w-16 overflow-hidden rounded-b-md shadow-lg ring-1 ring-black/10">
+            {art}
+            <span aria-hidden="true" className="absolute inset-y-0 left-1 w-2 bg-white/30" />
+          </div>
         </div>
       );
     case "commission":
