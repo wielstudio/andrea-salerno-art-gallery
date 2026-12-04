@@ -14,6 +14,7 @@ import {
   getProduct,
   getWork,
   skuOf,
+  workCode,
   thumbOf,
   type CatalogItem,
 } from "@/lib/shop";
@@ -56,7 +57,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
           <h1 className="text-3xl font-light">{texts.name}</h1>
           {work && (
             <p className="mt-1 text-neutral-500">
-              {work.title} · {work.year}
+              {work.title} · {work.year} · <span className="font-mono text-sm">{workCode(work)}</span>
             </p>
           )}
           <p className="mt-3 text-xs uppercase tracking-[0.18em] text-neutral-500">

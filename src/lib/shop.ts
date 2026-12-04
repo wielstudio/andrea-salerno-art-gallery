@@ -136,11 +136,15 @@ const SKU_PREFIX: Record<ProductId, string> = {
  */
 export function skuOf(productId: ProductId, workId: string | null, variant = 0): string {
   const work = getWork(workId);
-  const code = work
-    ? `${work.digital ? "D" : "O"}${String(WORKS.filter((w) => w.digital === work.digital).indexOf(work) + 1).padStart(2, "0")}`
-    : "00";
-  return `AS-${SKU_PREFIX[productId]}-${code}-${String(variant + 1).padStart(2, "0")}`;
+  return `AS-${SKU_PREFIX[productId]}-${work ? workNumber(work) : "00"}-${String(variant + 1).padStart(2, "0")}`;
 }
+
+/** Short work number, e.g. "O08" (physical original 8) or "D24" (digital work 24). */
+export const workNumber = (work: Work) =>
+  `${work.digital ? "D" : "O"}${String(WORKS.filter((w) => w.digital === work.digital).indexOf(work) + 1).padStart(2, "0")}`;
+
+/** Public code of an artwork: AS-O08 / AS-D24. */
+export const workCode = (work: Work) => `AS-${workNumber(work)}`;
 
 export function priceOf(productId: ProductId, variant: number): number {
   const p = PRODUCTS.find((x) => x.id === productId);
