@@ -30,7 +30,7 @@ export default async function Home({ params }: Props) {
     <>
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-[#e4dfd2]">
         <Image
-          src="/hero-collage.jpg"
+          src="/hero-paper.jpg"
           alt=""
           fill
           priority

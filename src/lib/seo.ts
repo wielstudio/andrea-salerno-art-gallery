@@ -26,8 +26,8 @@ export function pageMetadata(
       description,
       url: `/${locale}${suffix}`,
       locale: locale === "es" ? "es_AR" : "en_US",
-      images: [{ url: "/hero-collage.jpg", width: 1200, height: 675, alt: SITE.name }],
+      images: [{ url: "/hero-paper.jpg", width: 1365, height: 768, alt: SITE.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/hero-collage.jpg"] },
+    twitter: { card: "summary_large_image", title, description, images: ["/hero-paper.jpg"] },
   };
 }
