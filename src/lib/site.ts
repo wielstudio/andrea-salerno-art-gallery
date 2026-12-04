@@ -12,6 +12,8 @@ export const SITE = {
   patreon: "https://www.patreon.com/andreasalerno",
   x: "https://x.com/andreasalerno",
   email: "info@andreasalerno.com",
+  opensea: "https://opensea.io/andreasalerno",
+  rarible: "https://rarible.com/andreasalerno",
   /** Placeholder exchange rate used to show prices in Argentine pesos. Update before launch. */
   arsPerUsd: Number(process.env.NEXT_PUBLIC_ARS_PER_USD ?? 1300),
   /** Payment details (placeholders). Real links/keys go here or in env vars. */
