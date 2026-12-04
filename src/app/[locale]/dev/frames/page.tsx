@@ -17,7 +17,7 @@ export default function Page() {
           <ul className="grid grid-cols-2 gap-10 bg-[#e9e6e0] p-10 md:grid-cols-3">
             {FRAMES.map((f) => (
               <li key={f}>
-                <FramedArt image="/works/w3.jpg" frame={f} mat={mat} />
+                <FramedArt image="/works/art-1.png" frame={f} mat={mat} />
                 <p className="mt-4 text-center text-xs uppercase tracking-[0.18em]">{f}</p>
               </li>
             ))}

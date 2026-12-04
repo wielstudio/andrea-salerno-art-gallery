@@ -35,7 +35,7 @@ Instructions for AI coding agents working in this repository. Everything in this
 | `src/lib/seo.ts` | `pageMetadata()` helper: canonical, hreflang, Open Graph, Twitter. |
 | `src/lib/shop.ts` | Mock artworks, products and prices (USD), cart types. |
 | `src/lib/site.ts` | Site constants (name, URL, Patreon, X, email). |
-| `public/hero-paper.jpg`, `public/works/` | Mock images (Unsplash) to be replaced with real artwork. |
+| `public/hero-paper.jpg`, `public/works/` | Hero image and the artist's artwork photos (`art-N.png`, 1200px, quantized PNG). Titles/years in `src/lib/shop.ts` are placeholders. |
 
 ### Conventions
 

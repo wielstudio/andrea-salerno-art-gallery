@@ -1,10 +1,12 @@
 export const WORKS = [
-  { id: "marea", title: "Marea", year: 2025, image: "/works/w1.jpg" },
-  { id: "oleaje", title: "Oleaje", year: 2024, image: "/works/w2.jpg" },
-  { id: "ardor", title: "Ardor", year: 2023, image: "/works/w3.jpg" },
-  { id: "velo", title: "Velo", year: 2022, image: "/works/w4.jpg" },
-  { id: "nebulosa", title: "Nebulosa", year: 2021, image: "/works/w5.jpg" },
-  { id: "rostro", title: "Rostro", year: 2020, image: "/works/w6.jpg" },
+  { id: "obra-1", title: "Obra I", year: 2025, image: "/works/art-1.png" },
+  { id: "obra-2", title: "Obra II", year: 2025, image: "/works/art-2.png" },
+  { id: "obra-3", title: "Obra III", year: 2024, image: "/works/art-3.png" },
+  { id: "obra-4", title: "Obra IV", year: 2024, image: "/works/art-4.png" },
+  { id: "obra-5", title: "Obra V", year: 2023, image: "/works/art-5.png" },
+  { id: "obra-6", title: "Obra VI", year: 2023, image: "/works/art-6.png" },
+  { id: "obra-7", title: "Obra VII", year: 2022, image: "/works/art-7.png" },
+  { id: "obra-8", title: "Obra VIII", year: 2021, image: "/works/art-8.png" },
 ] as const;
 
 export type Work = (typeof WORKS)[number];
