@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProductDetail from "@/components/ProductDetail";
-import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { getDictionary, isLocale, locales, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { CATALOG, fromPrice, getItem, getWork, skuOf } from "@/lib/shop";
 import { SITE } from "@/lib/site";
@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => CATALOG.map((i) => ({ locale, slug: i.slug })));
 }
 
-function titleOf(locale: "es" | "en", slug: string) {
+function titleOf(locale: Locale, slug: string) {
   const item = getItem(slug);
   if (!item) return null;
   const t = getDictionary(locale);

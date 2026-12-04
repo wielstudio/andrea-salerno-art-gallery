@@ -17,9 +17,6 @@ const nextConfig: NextConfig = {
       }
     : {
         images: { formats: ["image/avif", "image/webp"] as ("image/avif" | "image/webp")[] },
-        async redirects() {
-          return [{ source: "/", destination: "/es", permanent: false }];
-        },
       }),
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,

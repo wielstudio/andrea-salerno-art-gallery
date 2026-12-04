@@ -8,6 +8,8 @@ export const SITE = {
   brand: "andrea salerno",
   /** Text shown in the browser tab (next to the favicon) and as the social site name. */
   title: "Andrea Salerno - Art Gallery",
+  /** Web studio credited in the footer. */
+  studio: { name: "Wiel Studio", url: "https://www.wielstudio.com" },
   /** Artist name for display in text (copyright, etc.). */
   artist: "Andrea Salerno",
   origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://andreasalerno.com",

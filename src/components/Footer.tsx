@@ -1,3 +1,4 @@
+import LanguageSwitcher from "./LanguageSwitcher";
 import PatreonIcon from "./PatreonIcon";
 import Link from "next/link";
 import { NAV_ITEMS, type Dictionary, type Locale } from "@/lib/i18n";
@@ -63,9 +64,25 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
           ))}
         </ul>
       </div>
-      <p className="border-t border-neutral-200 py-6 text-center text-xs text-neutral-500">
-        © {new Date().getFullYear()} {SITE.artist}. {t.footer.rights}
-      </p>
+      <div className="border-t border-neutral-200">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-xs text-neutral-500 md:flex-row">
+          <p>
+            © {new Date().getFullYear()} {SITE.artist}. {t.footer.rights}
+          </p>
+          <LanguageSwitcher locale={locale} label={t.lang.label} variant="inline" />
+          <p>
+            {t.footer.madeBy}{" "}
+            <a
+              href={SITE.studio.url}
+              target="_blank"
+              rel="noopener"
+              className="text-neutral-700 underline underline-offset-4 hover:text-black"
+            >
+              {SITE.studio.name}
+            </a>
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }

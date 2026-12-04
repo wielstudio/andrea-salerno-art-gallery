@@ -62,7 +62,7 @@ export default async function LocaleLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-black focus:px-4 focus:py-2 focus:text-white"
         >
-          {locale === "es" ? "Saltar al contenido" : "Skip to content"}
+          {t.nav.skip}
         </a>
         <CartProvider>
           <Nav locale={locale} t={t} />

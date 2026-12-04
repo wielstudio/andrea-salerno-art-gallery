@@ -1,9 +1,81 @@
-export const locales = ["es", "en"] as const;
+import { de } from "./dictionaries/de";
+import { en } from "./dictionaries/en";
+import { es } from "./dictionaries/es";
+import { fr } from "./dictionaries/fr";
+import { it } from "./dictionaries/it";
+import { ja } from "./dictionaries/ja";
+import { nl } from "./dictionaries/nl";
+import type { Dictionary } from "./dictionaries/types";
+
+export type { Dictionary };
+
+export const locales = ["es", "en", "nl", "it", "de", "fr", "ja"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "es";
+/** Language used when nothing else matches (also the x-default fallback for visitors without a preference). */
+export const defaultLocale: Locale = "en";
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
+}
+
+/** Each language written in itself, for the language switcher. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  es: "Español",
+  en: "English",
+  nl: "Nederlands",
+  it: "Italiano",
+  de: "Deutsch",
+  fr: "Français",
+  ja: "日本語",
+};
+
+/** Open Graph locale per language (language_TERRITORY). */
+export const OG_LOCALES: Record<Locale, string> = {
+  es: "es_AR",
+  en: "en_US",
+  nl: "nl_NL",
+  it: "it_IT",
+  de: "de_DE",
+  fr: "fr_FR",
+  ja: "ja_JP",
+};
+
+/** BCP 47 tag used to format prices and dates. */
+export const INTL_LOCALES: Record<Locale, string> = {
+  es: "es-AR",
+  en: "en-US",
+  nl: "nl-NL",
+  it: "it-IT",
+  de: "de-DE",
+  fr: "fr-FR",
+  ja: "ja-JP",
+};
+
+/** Fallback by country (ISO 3166-1 alpha-2) when the browser language is not one of ours. */
+const COUNTRY_LOCALE: Record<string, Locale> = {
+  NL: "nl", BE: "nl", SR: "nl",
+  IT: "it", SM: "it", VA: "it",
+  DE: "de", AT: "de", LI: "de", CH: "de",
+  FR: "fr", LU: "fr", MC: "fr",
+  JP: "ja",
+  AR: "es", ES: "es", MX: "es", CL: "es", CO: "es", PE: "es", UY: "es", PY: "es", BO: "es", EC: "es", VE: "es",
+};
+
+/**
+ * Picks a language from the browser's preferences (Accept-Language, in order), then from the
+ * visitor's country, then the default. Pure, so the proxy and tests can share it.
+ */
+export function detectLocale(acceptLanguage?: string | null, country?: string | null): Locale {
+  const prefs = (acceptLanguage ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag, q] = part.trim().split(";q=");
+      return { lang: tag.toLowerCase().split("-")[0], q: q ? Number(q) : 1 };
+    })
+    .filter((p) => p.lang && !Number.isNaN(p.q))
+    .sort((a, b) => b.q - a.q);
+  for (const { lang } of prefs) if (isLocale(lang)) return lang;
+  return COUNTRY_LOCALE[(country ?? "").toUpperCase()] ?? defaultLocale;
 }
 
 export const NAV_ITEMS = [
@@ -16,482 +88,7 @@ export const NAV_ITEMS = [
   { slug: "contact", key: "contact" },
 ] as const;
 
-const dictionaries = {
-  es: {
-    nav: {
-      collections: "Colecciones",
-      gallery: "Galería",
-      shop: "Tienda",
-      publications: "Publicaciones",
-      news: "News",
-      about: "Sobre mí",
-      contact: "Contacto",
-      menu: "Menú",
-      close: "Cerrar",
-      top: "Ir arriba",
-    },
-    gallery: {
-      title: "Galería",
-      description: "Todas las obras de Andrea Salerno en pantalla completa: collages en papel y arte digital.",
-      intro: "Todas las obras en un solo lugar. Tocá una para verla en pantalla completa y navegá con las flechas del teclado.",
-      prev: "Anterior",
-      next: "Siguiente",
-      fullscreen: "Pantalla completa",
-      view: "Ver en la tienda",
-      of: "de",
-    },
-    notFound: {
-      title: "Página no encontrada",
-      text: "La página que buscás no existe o cambió de lugar.",
-      cta: "Volver al inicio",
-    },
-    home: {
-      title: "Galería de arte contemporáneo",
-      description:
-        "Andrea Salerno — galería de arte minimalista. Colecciones, publicaciones y novedades.",
-      heroKicker: "Galería de arte",
-      heroTitle: "El arte necesita espacio para respirar.",
-      heroCta: "Ver colecciones",
-      featured: "Colecciones destacadas",
-      products: "Productos destacados",
-      latest: "Últimas novedades",
-      all: "Ver todo",
-    },
-    collections: {
-      title: "Colecciones",
-      description: "Series y colecciones de obra de Andrea Salerno.",
-      intro: "Series de obra agrupadas por tema y período.",
-      back: "Volver a colecciones",
-      series: "Series",
-      pieces: "obras",
-      viewPrint: "Ver impresión",
-      viewOriginal: "Ver original",
-      items: [
-        { title: "Colección I", year: "2026", text: "Texto de la colección." },
-        { title: "Colección II", year: "2024", text: "Texto de la colección." },
-        { title: "Colección III", year: "2023", text: "Texto de la colección." },
-        { title: "Colección IV", year: "2022", text: "Texto de la colección." },
-        { title: "Colección V", year: "2021", text: "Texto de la colección." },
-        { title: "Collage en papel", year: "2020", text: "Obras en collage sobre papel." },
-        { title: "Colección digital", year: "2026", text: "Obras digitales: collage y mandalas en pantalla." },
-      ],
-    },
-    shop: {
-      color: { label: "Color", black: "Negro", white: "Blanco", gray: "Gris" },
-      shape: { label: "Forma", square: "Cuadrado", rect: "Rectangular" },
-      sku: "Código",
-      title: "Tienda",
-      description: "Impresiones de alta calidad, descargas en alta resolución, stickers, tazas, remeras y tote bags con la obra de Andrea Salerno.",
-      intro: "Elegí una obra y llevala en el formato que prefieras.",
-      add: "Agregar al carrito",
-      cart: "Carrito",
-      empty: "Tu carrito está vacío.",
-      total: "Total",
-      remove: "Quitar",
-      checkout: "Finalizar compra",
-      demo: "Tienda de demostración: productos, precios y checkout son de ejemplo.",
-      added: "Agregado al carrito",
-      back: "Volver a la tienda",
-      from: "Desde",
-      perMonth: "/ mes",
-      otherWorks: "Otras obras",
-      otherFormats: "Otros formatos",
-      variant: "Opciones",
-      quote: "Solicitar presupuesto",
-      quoteNote: "Los precios son orientativos: el valor final depende de técnica, tamaño y plazos.",
-      pay: {
-        title: "Forma de pago",
-        back: "Volver al carrito",
-        payWith: "Pagar con",
-        sendProof: "Enviar pedido y comprobante por email",
-        alias: "Alias",
-        orderSubject: "Pedido",
-        mercadopago: "Tarjetas, dinero en cuenta y cuotas, en pesos argentinos.",
-        paypal: "Tarjetas internacionales o saldo PayPal, en dólares.",
-        transfer: "Transferencia bancaria en pesos o dólares. Enviá el comprobante para confirmar el pedido.",
-        crypto: "Stablecoins (USDT/USDC) a la dirección indicada. Enviá el hash de la transacción para confirmar.",
-        demo: "Versión de demostración: los pagos aún no se procesan.",
-        methods: { mercadopago: "Mercado Pago", paypal: "PayPal", transfer: "Transferencia", crypto: "Cripto" },
-      },
-      sheet: {
-        title: "Armá tu plancha de stickers",
-        text: "Elegí el tamaño de la plancha y sumá los stickers que más te gusten. Podés repetirlos.",
-        size: "Tamaño de la plancha",
-        pick: "Elegí stickers",
-        yours: "Tu plancha",
-        count: "stickers",
-        addSticker: "Agregar",
-        remove: "Quitar sticker",
-        add: "Agregar plancha",
-        clear: "Vaciar",
-        full: "¡Plancha completa!",
-        hint: "Tocá un sticker de tu plancha para quitarlo.",
-      },
-      filters: {
-        products: "Productos",
-        all: "Todo",
-        type: "Tipo de obra",
-        allTypes: "Todas",
-        digital: "Digital",
-        analog: "Arte analógico",
-        price: "Precio",
-        min: "Mínimo",
-        max: "Máximo",
-        results: "resultados",
-        none: "No hay productos en este rango de precio.",
-        clear: "Limpiar filtros",
-        more: "Cargar más",
-        sort: "Ordenar por",
-        sortDefault: "Destacados",
-        sortAsc: "Menor precio",
-        sortDesc: "Mayor precio",
-      },
-      categories: {
-        print: "Impresiones",
-        download: "Descargas",
-        sticker: "Stickers",
-        mug: "Tazas",
-        tshirt: "Remeras",
-        tote: "Tote bags",
-        wallpaper: "Wallpapers",
-        xmascard: "Tarjetas de Navidad",
-        original: "Originales",
-        magnet: "Imanes",
-        lighter: "Encendedores",
-        stickersheet: "Plancha de stickers",
-        commission: "Arte a pedido",
-        giftcard: "Gift card",
-        subscription: "Suscripciones",
-      },
-      banner: {
-        kicker: "Patreon",
-        title: "Suscribite y acompañá el proceso",
-        text: "Obra en progreso, descargas exclusivas y adelantos de cada colección, todos los meses.",
-        cta: "Suscribirme en Patreon",
-      },
-      products: {
-        print: { name: "Impresión de alta calidad", desc: "Giclée sobre papel de algodón 310 g, tintas pigmentadas. Edición numerada.", variants: ["30 × 40 cm", "50 × 70 cm", "70 × 100 cm"] },
-        download: { name: "Descarga en alta calidad", desc: "Archivo digital 6000 × 7500 px, 300 DPI, para imprimir donde quieras.", variants: ["Uso personal", "Uso comercial"] },
-        sticker: { name: "Stickers", desc: "Vinilo mate resistente al agua, corte a medida.", variants: ["8 cm", "12 cm", "Pack de 5 (8 cm)"] },
-        mug: { name: "Taza", desc: "Cerámica blanca apta lavavajillas, impresión de borde a borde.", variants: ["325 ml (11 oz)", "440 ml (15 oz)"] },
-        tshirt: { name: "Remera", desc: "Algodón orgánico 180 g, estampa frontal.", variants: ["S", "M", "L", "XL"] },
-        tote: { name: "Tote bag", desc: "Lona de algodón natural con asas largas.", variants: ["Talle único (38 × 42 cm)"] },
-        wallpaper: { name: "Wallpaper", desc: "Fondo de pantalla digital en alta resolución para celular y escritorio. Descarga inmediata.", variants: ["Celular (1290 × 2796)", "Escritorio (3840 × 2160)", "Pack celular + escritorio"] },
-        xmascard: { name: "Tarjeta de Navidad", desc: "Tarjeta de felicitación con la obra en la tapa, impresa en papel de algodón 300 g, interior en blanco y sobre incluido.", variants: ["Tarjeta con sobre", "Pack de 5", "Pack de 10"] },
-        original: { name: "Obra original", desc: "Pieza única y firmada por Andrea Salerno, hecha a mano sobre papel. Se envía protegida y con certificado de autenticidad.", variants: ["Original único firmado"] },
-        magnet: { name: "Imán", desc: "Imán flexible de 5 × 5 cm con acabado brillante.", variants: ["Imán individual", "Pack de 3 imanes"] },
-        lighter: { name: "Encendedor", desc: "Encendedor recargable con la obra impresa en el cuerpo. Producto para mayores de 18 años.", variants: ["Encendedor", "Pack de 3 encendedores"] },
-        stickersheet: { name: "Plancha de stickers", desc: "Armá tu propia plancha eligiendo los stickers que quieras.", variants: ["Plancha A6 · 6 stickers", "Plancha A5 · 12 stickers", "Plancha A4 · 24 stickers"] },
-        commission: { name: "Arte a pedido", desc: "Una obra original hecha especialmente para vos: collage en papel, retrato o la pieza que imagines. Coordinamos idea, técnica y plazos antes de empezar.", variants: ["Pequeña (20 × 30 cm)", "Mediana (40 × 50 cm)", "Grande (60 × 80 cm)"] },
-        giftcard: { name: "Gift card", desc: "Regalá arte: tarjeta digital enviada por email, válida por 12 meses.", variants: ["$25", "$50", "$100", "$250"] },
-        subscription: { name: "Suscripción Patreon", desc: "Apoyá a Andrea todos los meses. La suscripción se gestiona en Patreon.", variants: ["Seguidor", "Coleccionista", "Mecenas"] },
-      },
-    },
-    publications: {
-      title: "Publicaciones",
-      description: "Libros, catálogos y textos publicados.",
-      intro: "Libros, catálogos y textos.",
-      items: [
-        { title: "Catálogo 2024", year: "2024", text: "Descripción de la publicación." },
-        { title: "Ensayo visual", year: "2023", text: "Descripción de la publicación." },
-      ],
-    },
-    news: {
-      title: "News",
-      description: "Exposiciones, eventos y novedades de la galería.",
-      intro: "Exposiciones, eventos y novedades.",
-      items: [
-        { title: "Nueva exposición", date: "2026-11-15", text: "Detalle de la novedad." },
-        { title: "Apertura de temporada", date: "2026-09-01", text: "Detalle de la novedad." },
-      ],
-    },
-    about: {
-      title: "Sobre mí",
-      description: "Biografía y trayectoria de Andrea Salerno.",
-      body: "Biografía de Andrea Salerno. Reemplazar con el texto definitivo.",
-      accounts: {
-        title: "Cuentas",
-        intro: "Dónde encontrarme y apoyar mi trabajo.",
-        email: "Email",
-        patreon: "Patreon",
-        x: "X (Twitter)",
-        opensea: "OpenSea",
-        rarible: "Rarible",
-        nft: "Obra digital en NFT",
-        support: "Suscripción mensual",
-        social: "Novedades",
-        write: "Escribime",
-      },
-    },
-    contact: {
-      title: "Contacto",
-      description: "Escribinos para consultas sobre obra, exposiciones o prensa.",
-      intro: "Consultas sobre obra, exposiciones o prensa.",
-      name: "Nombre",
-      email: "Email",
-      subject: "Asunto",
-      message: "Mensaje",
-      send: "Enviar mensaje",
-      sending: "Enviando…",
-      ok: "Gracias, recibimos tu mensaje. Te responderemos pronto.",
-      error: "No pudimos enviar el mensaje. Probá de nuevo en unos minutos.",
-      invalid: "Revisá los campos: nombre, email válido y un mensaje.",
-    },
-    footer: {
-      rights: "Todos los derechos reservados.",
-      support: "Apoyar en Patreon",
-      follow: "Seguir en X",
-      sitemap: "Navegación",
-      location: "Buenos Aires, Argentina",
-      shipping: {
-        argentina: "Envíos en Argentina",
-        international: "Envíos internacionales",
-        note: "Productos físicos: envíos en Argentina e internacionales. Descargas y wallpapers se entregan por email.",
-      },
-      payments: "Formas de pago",
-      methods: { transfer: "Transferencia", crypto: "Cripto", paypal: "PayPal", mercadopago: "Mercado Pago" },
-    },
-    lang: { label: "Idioma", switchTo: "English" },
-  },
-  en: {
-    nav: {
-      collections: "Collections",
-      gallery: "Gallery",
-      shop: "Shop",
-      publications: "Publications",
-      news: "News",
-      about: "About",
-      contact: "Contact",
-      menu: "Menu",
-      close: "Close",
-      top: "Back to top",
-    },
-    gallery: {
-      title: "Gallery",
-      description: "Every artwork by Andrea Salerno in full screen: paper collages and digital art.",
-      intro: "All the work in one place. Click any piece to view it full screen and move with the keyboard arrows.",
-      prev: "Previous",
-      next: "Next",
-      fullscreen: "Full screen",
-      view: "View in shop",
-      of: "of",
-    },
-    notFound: {
-      title: "Page not found",
-      text: "The page you are looking for does not exist or has moved.",
-      cta: "Back to home",
-    },
-    home: {
-      title: "Contemporary art gallery",
-      description:
-        "Andrea Salerno — minimalist art gallery. Collections, publications and news.",
-      heroKicker: "Art gallery",
-      heroTitle: "Art needs room to breathe.",
-      heroCta: "View collections",
-      featured: "Featured collections",
-      products: "Featured products",
-      latest: "Latest news",
-      all: "View all",
-    },
-    collections: {
-      title: "Collections",
-      description: "Series and collections of work by Andrea Salerno.",
-      intro: "Bodies of work grouped by theme and period.",
-      back: "Back to collections",
-      series: "Series",
-      pieces: "works",
-      viewPrint: "View print",
-      viewOriginal: "View original",
-      items: [
-        { title: "Collection I", year: "2026", text: "Collection text." },
-        { title: "Collection II", year: "2024", text: "Collection text." },
-        { title: "Collection III", year: "2023", text: "Collection text." },
-        { title: "Collection IV", year: "2022", text: "Collection text." },
-        { title: "Collection V", year: "2021", text: "Collection text." },
-        { title: "Paper collage", year: "2020", text: "Works in paper collage." },
-        { title: "Digital collection", year: "2026", text: "Digital works: on-screen collage and mandalas." },
-      ],
-    },
-    shop: {
-      color: { label: "Color", black: "Black", white: "White", gray: "Gray" },
-      shape: { label: "Shape", square: "Square", rect: "Rectangular" },
-      sku: "SKU",
-      title: "Shop",
-      description: "High-quality prints, high-resolution downloads, stickers, mugs, t-shirts and tote bags featuring the work of Andrea Salerno.",
-      intro: "Pick an artwork and take it home in the format you prefer.",
-      add: "Add to cart",
-      cart: "Cart",
-      empty: "Your cart is empty.",
-      total: "Total",
-      remove: "Remove",
-      checkout: "Checkout",
-      demo: "Demo shop: products, prices and checkout are placeholders.",
-      added: "Added to cart",
-      back: "Back to shop",
-      from: "From",
-      perMonth: "/ month",
-      otherWorks: "Other artworks",
-      otherFormats: "Other formats",
-      variant: "Options",
-      quote: "Request a quote",
-      quoteNote: "Prices are indicative: the final cost depends on technique, size and timing.",
-      pay: {
-        title: "Payment method",
-        back: "Back to cart",
-        payWith: "Pay with",
-        sendProof: "Email order and payment proof",
-        alias: "Alias",
-        orderSubject: "Order",
-        mercadopago: "Cards, account balance and installments, in Argentine pesos.",
-        paypal: "International cards or PayPal balance, in US dollars.",
-        transfer: "Bank transfer in pesos or dollars. Send the receipt to confirm the order.",
-        crypto: "Stablecoins (USDT/USDC) to the address below. Send the transaction hash to confirm.",
-        demo: "Demo version: payments are not processed yet.",
-        methods: { mercadopago: "Mercado Pago", paypal: "PayPal", transfer: "Bank transfer", crypto: "Crypto" },
-      },
-      sheet: {
-        title: "Build your sticker sheet",
-        text: "Choose the sheet size and add the stickers you like most. You can repeat them.",
-        size: "Sheet size",
-        pick: "Pick stickers",
-        yours: "Your sheet",
-        count: "stickers",
-        addSticker: "Add",
-        remove: "Remove sticker",
-        add: "Add sheet",
-        clear: "Clear",
-        full: "Sheet is full!",
-        hint: "Tap a sticker on your sheet to remove it.",
-      },
-      filters: {
-        products: "Products",
-        all: "All",
-        type: "Artwork type",
-        allTypes: "All",
-        digital: "Digital",
-        analog: "Analog art",
-        price: "Price",
-        min: "Minimum",
-        max: "Maximum",
-        results: "results",
-        none: "No products in this price range.",
-        clear: "Clear filters",
-        more: "Load more",
-        sort: "Sort by",
-        sortDefault: "Featured",
-        sortAsc: "Price: low to high",
-        sortDesc: "Price: high to low",
-      },
-      categories: {
-        print: "Prints",
-        download: "Downloads",
-        sticker: "Stickers",
-        mug: "Mugs",
-        tshirt: "T-shirts",
-        tote: "Tote bags",
-        wallpaper: "Wallpapers",
-        xmascard: "Christmas cards",
-        original: "Originals",
-        magnet: "Magnets",
-        lighter: "Lighters",
-        stickersheet: "Sticker sheet",
-        commission: "Commissioned art",
-        giftcard: "Gift card",
-        subscription: "Subscriptions",
-      },
-      banner: {
-        kicker: "Patreon",
-        title: "Subscribe and follow the process",
-        text: "Work in progress, exclusive downloads and early looks at every collection, every month.",
-        cta: "Subscribe on Patreon",
-      },
-      products: {
-        print: { name: "High-quality print", desc: "Giclée on 310 gsm cotton paper, pigment inks. Numbered edition.", variants: ["30 × 40 cm", "50 × 70 cm", "70 × 100 cm"] },
-        download: { name: "High-quality download", desc: "Digital file 6000 × 7500 px, 300 DPI, print it wherever you like.", variants: ["Personal use", "Commercial use"] },
-        sticker: { name: "Stickers", desc: "Waterproof matte vinyl, die-cut.", variants: ["8 cm", "12 cm", "Pack of 5 (8 cm)"] },
-        mug: { name: "Mug", desc: "Dishwasher-safe white ceramic, wrap-around print.", variants: ["325 ml (11 oz)", "440 ml (15 oz)"] },
-        tshirt: { name: "T-shirt", desc: "180 gsm organic cotton, front print.", variants: ["S", "M", "L", "XL"] },
-        tote: { name: "Tote bag", desc: "Natural cotton canvas with long handles.", variants: ["One size (38 × 42 cm)"] },
-        wallpaper: { name: "Wallpaper", desc: "High-resolution digital wallpaper for phone and desktop. Instant download.", variants: ["Phone (1290 × 2796)", "Desktop (3840 × 2160)", "Phone + desktop pack"] },
-        xmascard: { name: "Christmas card", desc: "Greeting card with the artwork on the cover, printed on 300 gsm cotton paper, blank inside, envelope included.", variants: ["Card with envelope", "Pack of 5", "Pack of 10"] },
-        original: { name: "Original artwork", desc: "One-of-a-kind piece signed by Andrea Salerno, handmade on paper. Shipped protected and with a certificate of authenticity.", variants: ["Signed one-of-a-kind original"] },
-        magnet: { name: "Magnet", desc: "Flexible 5 × 5 cm magnet with a glossy finish.", variants: ["Single magnet", "Pack of 3 magnets"] },
-        lighter: { name: "Lighter", desc: "Refillable lighter with the artwork printed on the body. Adults 18+ only.", variants: ["Single lighter", "Pack of 3 lighters"] },
-        stickersheet: { name: "Sticker sheet", desc: "Build your own sheet by choosing the stickers you like.", variants: ["A6 sheet · 6 stickers", "A5 sheet · 12 stickers", "A4 sheet · 24 stickers"] },
-        commission: { name: "Commissioned art", desc: "An original piece made just for you: paper collage, portrait or whatever you imagine. We agree on idea, technique and timing before starting.", variants: ["Small (20 × 30 cm)", "Medium (40 × 50 cm)", "Large (60 × 80 cm)"] },
-        giftcard: { name: "Gift card", desc: "Gift art: digital card sent by email, valid for 12 months.", variants: ["$25", "$50", "$100", "$250"] },
-        subscription: { name: "Patreon subscription", desc: "Support Andrea every month. The subscription is managed on Patreon.", variants: ["Supporter", "Collector", "Patron"] },
-      },
-    },
-    publications: {
-      title: "Publications",
-      description: "Published books, catalogues and texts.",
-      intro: "Books, catalogues and texts.",
-      items: [
-        { title: "Catalogue 2024", year: "2024", text: "Publication description." },
-        { title: "Visual essay", year: "2023", text: "Publication description." },
-      ],
-    },
-    news: {
-      title: "News",
-      description: "Exhibitions, events and gallery news.",
-      intro: "Exhibitions, events and updates.",
-      items: [
-        { title: "New exhibition", date: "2026-11-15", text: "News details." },
-        { title: "Season opening", date: "2026-09-01", text: "News details." },
-      ],
-    },
-    about: {
-      title: "About",
-      description: "Biography and career of Andrea Salerno.",
-      body: "Biography of Andrea Salerno. Replace with the final text.",
-      accounts: {
-        title: "Accounts",
-        intro: "Where to find me and support my work.",
-        email: "Email",
-        patreon: "Patreon",
-        x: "X (Twitter)",
-        opensea: "OpenSea",
-        rarible: "Rarible",
-        nft: "Digital work as NFT",
-        support: "Monthly membership",
-        social: "Updates",
-        write: "Write to me",
-      },
-    },
-    contact: {
-      title: "Contact",
-      description: "Get in touch about artwork, exhibitions or press.",
-      intro: "Enquiries about artwork, exhibitions or press.",
-      name: "Name",
-      email: "Email",
-      subject: "Subject",
-      message: "Message",
-      send: "Send message",
-      sending: "Sending…",
-      ok: "Thank you, we received your message and will reply soon.",
-      error: "We couldn't send your message. Please try again in a few minutes.",
-      invalid: "Please check the fields: name, a valid email and a message.",
-    },
-    footer: {
-      rights: "All rights reserved.",
-      support: "Support on Patreon",
-      follow: "Follow on X",
-      sitemap: "Navigation",
-      location: "Buenos Aires, Argentina",
-      shipping: {
-        argentina: "Shipping within Argentina",
-        international: "International shipping",
-        note: "Physical products ship within Argentina and worldwide. Downloads and wallpapers are delivered by email.",
-      },
-      payments: "Payment methods",
-      methods: { transfer: "Bank transfer", crypto: "Crypto", paypal: "PayPal", mercadopago: "Mercado Pago" },
-    },
-    lang: { label: "Language", switchTo: "Español" },
-  },
-} as const;
-
-export type Dictionary = (typeof dictionaries)[Locale];
+const dictionaries: Record<Locale, Dictionary> = { es, en, nl, it, de, fr, ja };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

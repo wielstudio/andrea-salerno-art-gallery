@@ -27,7 +27,7 @@ jobs:
       # Static hosting: drop server-only routes (contact API) and the dev-only preview page.
       - name: Remove routes that cannot be exported
         run: |
-          rm -rf src/app/api "src/app/[locale]/dev"
+          rm -rf src/app/api src/proxy.ts "src/app/[locale]/dev"
       - name: Build static site
         env:
           GITHUB_PAGES: "true"

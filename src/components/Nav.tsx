@@ -7,14 +7,12 @@ import { NAV_ITEMS, type Dictionary, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { useScrolled } from "@/lib/useScrolled";
 import CartButton from "./CartButton";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
   const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled();
-  const other: Locale = locale === "es" ? "en" : "es";
-  const rest = pathname.split("/").slice(2).join("/");
-  const switchHref = `/${other}${rest ? `/${rest}` : ""}`;
 
   return (
     <header className={`sticky top-0 z-50 -mb-16 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
@@ -23,11 +21,12 @@ export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
           : "border-neutral-200 bg-white"
       }`}>
       <nav
-        aria-label="Principal"
+        aria-label={t.nav.main}
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6"
       >
         <Link
           href={`/${locale}`}
+          translate="no"
           className="text-lg font-light tracking-[0.2em] text-black"
           onClick={() => setOpen(false)}
         >
@@ -54,15 +53,7 @@ export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
             );
           })}
           <li>
-            <Link
-              href={switchHref}
-              hrefLang={other}
-              lang={other}
-              aria-label={t.lang.switchTo}
-              className="border border-black px-2.5 py-1 text-xs font-medium uppercase tracking-widest text-black transition-colors hover:bg-black hover:text-white"
-            >
-              {other}
-            </Link>
+            <LanguageSwitcher locale={locale} label={t.lang.label} />
           </li>
         </ul>
 
@@ -97,15 +88,7 @@ export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
             </li>
           ))}
           <li>
-            <Link
-              href={switchHref}
-              hrefLang={other}
-              lang={other}
-              onClick={() => setOpen(false)}
-              className="text-sm uppercase tracking-[0.18em] text-black"
-            >
-              {t.lang.switchTo} ({other.toUpperCase()})
-            </Link>
+            <LanguageSwitcher locale={locale} label={t.lang.label} variant="inline" onNavigate={() => setOpen(false)} />
           </li>
         </ul>
       )}

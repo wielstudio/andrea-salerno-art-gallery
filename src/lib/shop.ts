@@ -1,3 +1,4 @@
+import { INTL_LOCALES, isLocale } from "./i18n";
 import workSizes from "./work-sizes.json";
 import { asset, SITE } from "./site";
 
@@ -7,9 +8,9 @@ export const thumbOf = (image: string) => image.replace("/works/", "/works/thumb
 export type Work = { id: string; title: string; year: number; image: string; digital: boolean;
   /** Upright artwork (taller than wide); sets the frame orientation of originals. */
   portrait?: boolean;
-};
   /** Alternative image used only in the Gallery (e.g. a rotated copy); products keep `image`. */
   galleryImage?: string;
+};
 
 export const WORKS: readonly Work[] = [
   { id: "pink-green-abstract-print-a", title: "Obra I", year: 2025, image: asset("/works/pink-green-abstract-print-a.webp"), digital: false, portrait: true },
@@ -180,8 +181,10 @@ export function priceOf(productId: ProductId, variant: number): number {
   return p?.prices[variant] ?? 0;
 }
 
+const intlTag = (locale: string) => (isLocale(locale) ? INTL_LOCALES[locale] : "en-US");
+
 export function formatPrice(locale: string, value: number): string {
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(intlTag(locale), {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
@@ -193,7 +196,7 @@ export function formatPrice(locale: string, value: number): string {
 const ARS_FIXED: Record<number, number> = { 1.5: 2500 };
 
 export function formatArs(locale: string, usd: number): string {
-  return new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US", {
+  return new Intl.NumberFormat(intlTag(locale), {
     style: "currency",
     currency: "ARS",
     maximumFractionDigits: 0,

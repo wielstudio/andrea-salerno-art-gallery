@@ -1,16 +1,33 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Andrea Salerno - Art Gallery</title>
-    <meta http-equiv="refresh" content="0; url=./es/" />
-    <link rel="canonical" href="./es/" />
+    <meta http-equiv="refresh" content="0; url=./en/" />
+    <link rel="canonical" href="./en/" />
     <script>
-      var l = (navigator.language || "es").slice(0, 2) === "en" ? "en" : "es";
-      location.replace("./" + l + "/");
+      (function () {
+        var supported = { es: 1, en: 1, nl: 1, it: 1, de: 1, fr: 1, ja: 1 };
+        var saved = (document.cookie.match(/(?:^|; )as-locale=([^;]+)/) || [])[1];
+        var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+        var pick = saved && supported[saved] ? saved : null;
+        if (!pick) {
+          for (var i = 0; i < prefs.length; i++) {
+            var code = String(prefs[i]).toLowerCase().split("-")[0];
+            if (supported[code]) { pick = code; break; }
+          }
+        }
+        location.replace("./" + (pick || "en") + "/");
+      })();
     </script>
   </head>
   <body>
-    <a href="./es/">Español</a> · <a href="./en/">English</a>
+    <a href="./en/">English</a> ·
+    <a href="./es/">Español</a> ·
+    <a href="./nl/">Nederlands</a> ·
+    <a href="./fr/">Français</a> ·
+    <a href="./de/">Deutsch</a> ·
+    <a href="./it/">Italiano</a> ·
+    <a href="./ja/">日本語</a>
   </body>
 </html>

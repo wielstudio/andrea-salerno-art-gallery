@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repository. Everything in this file is written in English, and all code, comments, commit messages and documentation in the repo must be in English too (user-facing site copy lives in `src/lib/i18n.ts` in ES/EN).
+Instructions for AI coding agents working in this repository. Everything in this file is written in English, and all code, comments, commit messages and documentation in the repo must be in English too (user-facing site copy lives in `src/lib/dictionaries/` in ES/EN/NL/IT/DE/FR).
 
 ## Working rules
 
@@ -27,11 +27,13 @@ Instructions for AI coding agents working in this repository. Everything in this
 
 | Path | Purpose |
 |---|---|
-| `src/app/[locale]/` | All pages, statically generated for `es` and `en` (`generateStaticParams`). `template.tsx` runs the page transition. |
+| `src/app/[locale]/` | All pages, statically generated for `es`, `en`, `nl`, `it`, `de` and `fr` (`generateStaticParams`). `template.tsx` runs the page transition. |
 | `src/app/api/contact/route.ts` | Contact form endpoint (validation, honeypot, Resend). |
 | `src/app/sitemap.ts`, `robots.ts` | SEO files, with hreflang alternates. |
 | `src/components/` | `Nav`, `Footer`, `ContactForm`, `Carousel`, `ShopClient`, `CartProvider`, `CartButton`, `CartDrawer`. |
-| `src/lib/i18n.ts` | Locales, nav items and **all** UI copy (ES + EN, same keys in both). |
+| `src/lib/i18n.ts` | Locales, language names, `detectLocale()`, nav items and `getDictionary()`. |
+| `src/lib/dictionaries/` | **All** UI copy, one file per language. `es.ts` defines the shape; every other language must have the same keys (typed as `Dictionary`). |
+| `src/proxy.ts` | Redirects `/` to the visitor's language (cookie, then Accept-Language, then country). Removed in the Pages build. |
 | `src/lib/seo.ts` | `pageMetadata()` helper: canonical, hreflang, Open Graph, Twitter. |
 | `src/lib/shop.ts` | Mock artworks, products and prices (USD), cart types. |
 | `src/lib/site.ts` | Site constants (name, URL, Patreon, X, email). |
@@ -41,8 +43,8 @@ Instructions for AI coding agents working in this repository. Everything in this
 ### Conventions
 
 - **Product URLs / SKUs:** product slugs are `<work-id>-<sku>` (e.g. `owl-paper-cut-collage-as-org-o08`), built in `src/lib/shop.ts` from `skuBase()`. Work numbers follow the order of `WORKS` per kind, so only append new works at the end of each kind or URLs and SKUs change.
-- **i18n:** locale is the first URL segment (`/es`, `/en`); `/` redirects to `/es`. Route slugs are English and shared by both languages. Any new copy must be added to both dictionaries.
-- **SEO:** every page exports `generateMetadata` using `pageMetadata()`. Keep pages static; avoid dynamic APIs that would opt a page out of static generation. Add new routes to `NAV_ITEMS` so they reach the sitemap.
+- **i18n:** locale is the first URL segment (`/es`, `/en`, `/nl`, `/it`, `/de`, `/fr`); `/` redirects by language (`src/proxy.ts` on a server, `deploy/index.html` on Pages, both mirroring `detectLocale`). The switcher stores the choice in the `as-locale` cookie/localStorage. Route slugs are English and shared by both languages. Any new copy must be added to all six dictionaries (TypeScript fails if a key is missing).
+- **SEO:** every page exports `generateMetadata` using `pageMetadata()` (self canonical, hreflang for all languages + `x-default` pointing at the language-detecting root, Open Graph locales). Browser tab title is `SITE.title` ("Andrea Salerno - Art Gallery"). Keep pages static; avoid dynamic APIs that would opt a page out of static generation. Add new routes to `NAV_ITEMS` so they reach the sitemap.
 - **Design:** minimal, black on white, generous whitespace, uppercase tracked small labels. No decorative colors. Interactive elements get smooth transitions (global rule in `globals.css`); page changes use the `animate-page` fade. Respect `prefers-reduced-motion`.
 - **Accessibility:** semantic landmarks, labels on controls, `aria-pressed`/`aria-checked` on selectors, keyboard-closable dialogs, skip link.
 - **Cart:** client-side only, persisted in `localStorage` (`as-cart-v1`). Checkout is a demo placeholder; products and prices are mock data.
@@ -52,9 +54,9 @@ Instructions for AI coding agents working in this repository. Everything in this
 
 - `.github/workflows/deploy.yml` builds a **static export** on every push to `main` and publishes it to GitHub Pages at `https://wielstudio.github.io/andrea-salerno-art-gallery/`.
 - `next.config.ts` switches to `output: "export"`, `basePath` and `trailingSlash` when `GITHUB_PAGES=true` (set only by the workflow). Normal `npm run dev/build` is unaffected.
-- The workflow deletes `src/app/api` and `src/app/[locale]/dev` before building (server routes cannot be exported). On Pages the contact form falls back to `mailto:` (`NEXT_PUBLIC_STATIC_SITE`).
+- The workflow deletes `src/app/api`, `src/proxy.ts` and `src/app/[locale]/dev` before building (server routes cannot be exported). On Pages the contact form falls back to `mailto:` (`NEXT_PUBLIC_STATIC_SITE`).
 - Always build asset URLs with `asset()` from `src/lib/site.ts` so they work under the base path. `deploy/index.html` is copied to the site root as the `/` redirect.
-- To test the export locally, temporarily move those two folders out, run `GITHUB_PAGES=true npm run build`, then restore them.
+- To test the export locally, temporarily move those folders (and `src/proxy.ts`) out, run `GITHUB_PAGES=true npm run build`, then restore them.
 
 ### Environment variables
 
