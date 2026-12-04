@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
+import HoverZoom from "./HoverZoom";
 import ProductPreview from "./ProductPreview";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import {
@@ -49,9 +50,9 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
       </Link>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-2">
-        <div className="flex min-h-[420px] items-center justify-center bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
+        <HoverZoom className="min-h-[420px] bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
           <ProductPreview productId={item.productId} image={work?.image ?? null} />
-        </div>
+        </HoverZoom>
 
         <div>
           <h1 className="text-3xl font-light">{texts.name}</h1>

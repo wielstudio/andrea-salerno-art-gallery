@@ -9,6 +9,7 @@ import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { asset } from "@/lib/site";
 import CollectionBlink from "@/components/CollectionBlink";
+import HoverZoom from "@/components/HoverZoom";
 import PatreonBanner from "@/components/PatreonBanner";
 import ProductPreview from "@/components/ProductPreview";
 import { featuredItems, formatPrice, fromPrice, getWork, thumbOf } from "@/lib/shop";
@@ -103,11 +104,9 @@ export default async function Home({ params }: Props) {
               return (
                 <li key={item.slug} className="w-52 shrink-0 sm:w-60">
                   <Link href={`/${locale}/shop/${item.slug}`} className="group block">
-                    <div className="flex aspect-square items-center justify-center overflow-hidden bg-neutral-100 transition-colors duration-500 group-hover:bg-neutral-200">
-                      <div className="flex w-full items-center justify-center transition-transform duration-700 group-hover:scale-105">
-                        <ProductPreview productId={item.productId} image={work?.image ?? null} compact />
-                      </div>
-                    </div>
+                    <HoverZoom className="aspect-square bg-neutral-100">
+                      <ProductPreview productId={item.productId} image={work?.image ?? null} compact />
+                    </HoverZoom>
                     <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">
                       {t.shop.products[item.productId].name}
                     </h3>
