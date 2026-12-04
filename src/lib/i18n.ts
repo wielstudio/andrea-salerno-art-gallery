@@ -48,7 +48,7 @@ const dictionaries = {
         { title: "Colección III", year: "2023", text: "Texto de la colección." },
         { title: "Colección IV", year: "2022", text: "Texto de la colección." },
         { title: "Colección V", year: "2021", text: "Texto de la colección." },
-        { title: "Colección VI", year: "2020", text: "Texto de la colección." },
+        { title: "Collage en papel", year: "2020", text: "Obras en collage sobre papel." },
       ],
     },
     shop: {
@@ -185,7 +185,7 @@ const dictionaries = {
         { title: "Collection III", year: "2023", text: "Collection text." },
         { title: "Collection IV", year: "2022", text: "Collection text." },
         { title: "Collection V", year: "2021", text: "Collection text." },
-        { title: "Collection VI", year: "2020", text: "Collection text." },
+        { title: "Paper collage", year: "2020", text: "Works in paper collage." },
       ],
     },
     shop: {
