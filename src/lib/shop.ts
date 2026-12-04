@@ -44,6 +44,7 @@ export const PRODUCTS = [
   { id: "print", prices: [45, 85, 140] },
   { id: "download", prices: [12, 49] },
   { id: "sticker", prices: [4, 6, 15] },
+  { id: "xmascard", prices: [4, 16, 28] },
   { id: "magnet", prices: [5, 12] },
   { id: "lighter", prices: [6, 15] },
   { id: "mug", prices: [18, 22] },
