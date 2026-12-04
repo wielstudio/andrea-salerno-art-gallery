@@ -75,7 +75,7 @@ export default async function Page({ params }: Props) {
                   alt={`${item.title} — ${c.series} ${s.n}`}
                   fill
                   sizes="(min-width:768px) 33vw, 100vw"
-                  className="object-cover"
+                  className={s.work.digital ? "object-contain p-2" : "object-cover"}
                 />
                 <SignatureWatermark size="md" />
               </div>

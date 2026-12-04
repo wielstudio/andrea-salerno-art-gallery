@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import SignatureWatermark from "./SignatureWatermark";
 
-export type BlinkItem = { href: string; title: string; year: string; image: string; alt: string; ratio?: string };
+export type BlinkItem = { href: string; title: string; year: string; image: string; alt: string; ratio?: string; digital?: boolean };
 
 const VISIBLE = 4;
 const INTERVAL_MS = 4000;
@@ -53,7 +53,7 @@ export default function CollectionBlink({
                 alt={item.alt}
                 fill
                 sizes="(min-width: 768px) 25vw, 50vw"
-                className="object-cover"
+                className={item.digital ? "object-contain p-2" : "object-cover"}
               />
               <SignatureWatermark size="sm" />
             </div>

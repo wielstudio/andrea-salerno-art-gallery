@@ -88,6 +88,7 @@ export default async function Home({ params }: Props) {
                 year: String(t.collections.items[i].year),
                 image: thumbOf(collectionCover(i).image),
                 ratio: ratioOf(collectionCover(i).image),
+                digital: collectionCover(i).digital,
                 alt: `${t.collections.items[i].title} — ${collectionCover(i).title}`,
               }))}
             />

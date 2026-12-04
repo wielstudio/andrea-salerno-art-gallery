@@ -53,7 +53,7 @@ export default async function Page({ params }: Props) {
                   alt={`${item.title} — ${collectionCover(i).title}`}
                   fill
                   sizes="(min-width:768px) 33vw, 100vw"
-                  className="object-cover"
+                  className={collectionCover(i).digital ? "object-contain p-2" : "object-cover"}
                 />
                 <SignatureWatermark size="md" />
               </div>

@@ -23,29 +23,36 @@ export default function ProductPreview({
   const src = image && compact ? thumbOf(image) : image;
   const art = src ? (
     <>
-      <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+      <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-contain" />
       <SignatureWatermark size={compact ? "xs" : "sm"} />
     </>
   ) : null;
   const artDecorative = src ? (
     <>
-      <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+      <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-contain" />
       <SignatureWatermark size="xs" />
     </>
   ) : null;
   // Fixed-size mockups (mug, tee, tote...) are enlarged on the product page.
   const grow = compact ? "scale-[0.8]" : "scale-[1.5] lg:scale-[1.75]";
+  const workRatio = (image && ratioOf(image)) || "4 / 5";
 
   switch (productId) {
     case "print":
       return (
-        <div className="relative aspect-[4/5] w-3/4 border-[12px] border-white bg-white shadow-xl ring-1 ring-neutral-300">
-          <div className="relative h-full w-full">{art}</div>
+        <div
+          className="relative max-h-[82%] w-[82%] border-[10px] border-white bg-white shadow-xl ring-1 ring-neutral-300"
+          style={{ aspectRatio: workRatio }}
+        >
+          <div className="relative h-full w-full bg-white">{art}</div>
         </div>
       );
     case "download":
       return (
-        <div className="relative aspect-[4/5] w-3/4 shadow-lg">
+        <div
+          className="relative max-h-[82%] w-[82%] bg-white shadow-lg"
+          style={{ aspectRatio: workRatio }}
+        >
           {art}
           <span className="absolute bottom-2 right-2 bg-black px-2 py-1 text-[10px] uppercase tracking-widest text-white">
             300 DPI
