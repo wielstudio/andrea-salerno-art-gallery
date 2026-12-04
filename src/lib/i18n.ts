@@ -8,6 +8,7 @@ export function isLocale(value: string): value is Locale {
 
 export const NAV_ITEMS = [
   { slug: "collections", key: "collections" },
+  { slug: "gallery", key: "gallery" },
   { slug: "shop", key: "shop" },
   { slug: "publications", key: "publications" },
   { slug: "news", key: "news" },
@@ -19,6 +20,7 @@ const dictionaries = {
   es: {
     nav: {
       collections: "Colecciones",
+      gallery: "Galería",
       shop: "Tienda",
       publications: "Publicaciones",
       news: "News",
@@ -27,6 +29,16 @@ const dictionaries = {
       menu: "Menú",
       close: "Cerrar",
       top: "Ir arriba",
+    },
+    gallery: {
+      title: "Galería",
+      description: "Todas las obras de Andrea Salerno en pantalla completa: collages en papel y arte digital.",
+      intro: "Todas las obras en un solo lugar. Tocá una para verla en pantalla completa y navegá con las flechas del teclado.",
+      prev: "Anterior",
+      next: "Siguiente",
+      fullscreen: "Pantalla completa",
+      view: "Ver en la tienda",
+      of: "de",
     },
     home: {
       title: "Galería de arte contemporáneo",
@@ -238,6 +250,7 @@ const dictionaries = {
   en: {
     nav: {
       collections: "Collections",
+      gallery: "Gallery",
       shop: "Shop",
       publications: "Publications",
       news: "News",
@@ -246,6 +259,16 @@ const dictionaries = {
       menu: "Menu",
       close: "Close",
       top: "Back to top",
+    },
+    gallery: {
+      title: "Gallery",
+      description: "Every artwork by Andrea Salerno in full screen: paper collages and digital art.",
+      intro: "All the work in one place. Click any piece to view it full screen and move with the keyboard arrows.",
+      prev: "Previous",
+      next: "Next",
+      fullscreen: "Full screen",
+      view: "View in shop",
+      of: "of",
     },
     home: {
       title: "Contemporary art gallery",
