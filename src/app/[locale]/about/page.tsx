@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import PatreonIcon from "@/components/PatreonIcon";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -20,7 +21,7 @@ export default async function Page({ params }: Props) {
   const a = c.accounts;
   const accounts = [
     { name: a.email, note: a.write, label: SITE.email, href: `mailto:${SITE.email}` },
-    { name: a.patreon, note: a.support, label: SITE.patreon.replace("https://www.", ""), href: SITE.patreon },
+    { name: a.patreon, icon: <PatreonIcon />, note: a.support, label: SITE.patreon.replace("https://www.", ""), href: SITE.patreon },
     { name: a.x, note: a.social, label: SITE.x.replace("https://", ""), href: SITE.x },
     { name: a.opensea, note: a.nft, label: SITE.opensea.replace("https://", ""), href: SITE.opensea },
     { name: a.rarible, note: a.nft, label: SITE.rarible.replace("https://", ""), href: SITE.rarible },
@@ -47,7 +48,10 @@ export default async function Page({ params }: Props) {
                   className="group flex items-center justify-between gap-6 py-5"
                 >
                   <span>
-                    <span className="block text-sm uppercase tracking-[0.18em]">{acc.name}</span>
+                    <span className="flex items-center gap-2 text-sm uppercase tracking-[0.18em]">
+                      {acc.icon}
+                      {acc.name}
+                    </span>
                     <span className="block text-xs text-neutral-500">{acc.note}</span>
                   </span>
                   <span className="break-all text-right text-sm text-neutral-600 group-hover:text-black">

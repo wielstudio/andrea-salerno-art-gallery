@@ -1,3 +1,4 @@
+import PatreonIcon from "./PatreonIcon";
 import Link from "next/link";
 import { NAV_ITEMS, type Dictionary, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
@@ -35,10 +36,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
             rel="noopener noreferrer me"
             className="inline-flex items-center gap-2 bg-black px-5 py-3 text-xs uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-80"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
-              <circle cx="15" cy="9" r="6" />
-              <rect x="2" y="3" width="4" height="18" />
-            </svg>
+            <PatreonIcon />
             {t.footer.support}
           </a>
           <a
