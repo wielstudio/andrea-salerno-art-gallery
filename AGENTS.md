@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repository. Everything in this file is written in English, and all code, comments, commit messages and documentation in the repo must be in English too (user-facing site copy lives in `src/lib/dictionaries/` in ES/EN/NL/IT/DE/FR).
+Instructions for AI coding agents working in this repository. Everything in this file is written in English, and all code, comments, commit messages and documentation in the repo must be in English too (user-facing site copy lives in `src/lib/dictionaries/` in ES/EN/NL/IT/DE/FR/JA).
 
 ## Working rules
 
@@ -27,7 +27,7 @@ Instructions for AI coding agents working in this repository. Everything in this
 
 | Path | Purpose |
 |---|---|
-| `src/app/[locale]/` | All pages, statically generated for `es`, `en`, `nl`, `it`, `de` and `fr` (`generateStaticParams`). `template.tsx` runs the page transition. |
+| `src/app/[locale]/` | All pages, statically generated for `es`, `en`, `nl`, `it`, `de`, `fr` and `ja` (`generateStaticParams`). `template.tsx` runs the page transition. |
 | `src/app/api/contact/route.ts` | Contact form endpoint (validation, honeypot, Resend). |
 | `src/app/sitemap.ts`, `robots.ts` | SEO files, with hreflang alternates. |
 | `src/components/` | `Nav`, `Footer`, `ContactForm`, `Carousel`, `ShopClient`, `CartProvider`, `CartButton`, `CartDrawer`. |
@@ -43,7 +43,7 @@ Instructions for AI coding agents working in this repository. Everything in this
 ### Conventions
 
 - **Product URLs / SKUs:** product slugs are `<work-id>-<sku>` (e.g. `owl-paper-cut-collage-as-org-o08`), built in `src/lib/shop.ts` from `skuBase()`. Work numbers follow the order of `WORKS` per kind, so only append new works at the end of each kind or URLs and SKUs change.
-- **i18n:** locale is the first URL segment (`/es`, `/en`, `/nl`, `/it`, `/de`, `/fr`); `/` redirects by language (`src/proxy.ts` on a server, `deploy/index.html` on Pages, both mirroring `detectLocale`). The switcher stores the choice in the `as-locale` cookie/localStorage. Route slugs are English and shared by both languages. Any new copy must be added to all six dictionaries (TypeScript fails if a key is missing).
+- **i18n:** locale is the first URL segment (`/es`, `/en`, `/nl`, `/it`, `/de`, `/fr`, `/ja`); `/` redirects by language (`src/proxy.ts` on a server, `deploy/index.html` on Pages, both mirroring `detectLocale`). The switcher stores the choice in the `as-locale` cookie/localStorage. Route slugs are English and shared by both languages. Any new copy must be added to every dictionary (TypeScript fails if a key is missing).
 - **SEO:** every page exports `generateMetadata` using `pageMetadata()` (self canonical, hreflang for all languages + `x-default` pointing at the language-detecting root, Open Graph locales). Browser tab title is `SITE.title` ("Andrea Salerno - Art Gallery"). Keep pages static; avoid dynamic APIs that would opt a page out of static generation. Add new routes to `NAV_ITEMS` so they reach the sitemap.
 - **Design:** minimal, black on white, generous whitespace, uppercase tracked small labels. No decorative colors. Interactive elements get smooth transitions (global rule in `globals.css`); page changes use the `animate-page` fade. Respect `prefers-reduced-motion`.
 - **Accessibility:** semantic landmarks, labels on controls, `aria-pressed`/`aria-checked` on selectors, keyboard-closable dialogs, skip link.
