@@ -46,6 +46,14 @@ Instructions for AI coding agents working in this repository. Everything in this
 - **Cart:** client-side only, persisted in `localStorage` (`as-cart-v1`). Checkout is a demo placeholder; products and prices are mock data.
 - Next.js `next.config.ts` keeps the Turbopack rule that loads `@tailwindcss/turbopack`; there is no `postcss.config`. Do not remove it.
 
+### Deployment (GitHub Pages)
+
+- `.github/workflows/deploy.yml` builds a **static export** on every push to `main` and publishes it to GitHub Pages at `https://wielstudio.github.io/andrea-salerno-art-gallery/`.
+- `next.config.ts` switches to `output: "export"`, `basePath` and `trailingSlash` when `GITHUB_PAGES=true` (set only by the workflow). Normal `npm run dev/build` is unaffected.
+- The workflow deletes `src/app/api` and `src/app/[locale]/dev` before building (server routes cannot be exported). On Pages the contact form falls back to `mailto:` (`NEXT_PUBLIC_STATIC_SITE`).
+- Always build asset URLs with `asset()` from `src/lib/site.ts` so they work under the base path. `deploy/index.html` is copied to the site root as the `/` redirect.
+- To test the export locally, temporarily move those two folders out, run `GITHUB_PAGES=true npm run build`, then restore them.
+
 ### Environment variables
 
 | Variable | Purpose |

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { SITE } from "@/lib/site";
 
 type Status = "idle" | "sending" | "ok" | "error" | "invalid";
 
@@ -20,6 +21,16 @@ export default function ContactForm({ locale, t }: { locale: Locale; t: Dictiona
     }
     setStatus("sending");
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    // Static hosting (GitHub Pages) has no API route: fall back to the visitor's email client.
+    if (process.env.NEXT_PUBLIC_STATIC_SITE === "true") {
+      const subject = data.subject || "Contacto web";
+      const body = `${data.message}
+
+— ${data.name} <${data.email}>`;
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      form.reset();
+      return setStatus("ok");
+    }
     try {
       const res = await fetch("/api/contact", {
         method: "POST",

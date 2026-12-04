@@ -9,7 +9,7 @@ import { useScrolled } from "@/lib/useScrolled";
 import CartButton from "./CartButton";
 
 export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled();
   const other: Locale = locale === "es" ? "en" : "es";
