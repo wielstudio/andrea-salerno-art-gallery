@@ -104,6 +104,9 @@ export default function GalleryViewer({ items, labels }: { items: GalleryItem[];
                 className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
               />
             </button>
+            <p className="mt-2 text-xs text-neutral-700">
+              {w.title} <span className="ml-1 font-mono text-[11px] text-neutral-400">{w.code}</span>
+            </p>
           </li>
         ))}
       </ul>
