@@ -29,6 +29,11 @@ export const WORKS: readonly Work[] = [
   { id: "van-gogh-yellow-eye", title: "Digital 16", year: 2026, image: asset("/works/van-gogh-yellow-eye.png"), digital: true },
   { id: "orange-grid-mandalas", title: "Digital 17", year: 2026, image: asset("/works/orange-grid-mandalas.png"), digital: true },
   { id: "amor-rose-letters-collage", title: "Digital 18", year: 2026, image: asset("/works/amor-rose-letters-collage.png"), digital: true },
+  { id: "botticelli-style-woman-reading-starry-night", title: "Digital 19", year: 2026, image: asset("/works/botticelli-style-woman-reading-starry-night.png"), digital: true },
+  { id: "pink-flower-blossom-bird-orange-gradient", title: "Digital 20", year: 2026, image: asset("/works/pink-flower-blossom-bird-orange-gradient.png"), digital: true },
+  { id: "botticelli-style-woman-paris-street-golden-leaves", title: "Digital 21", year: 2026, image: asset("/works/botticelli-style-woman-paris-street-golden-leaves.png"), digital: true },
+  { id: "blue-gown-woman-reading-glowing-book", title: "Digital 22", year: 2026, image: asset("/works/blue-gown-woman-reading-glowing-book.png"), digital: true },
+  { id: "green-dress-woman-holding-peony-meadow", title: "Digital 23", year: 2026, image: asset("/works/green-dress-woman-holding-peony-meadow.png"), digital: true },
 ];
 
 
