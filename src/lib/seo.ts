@@ -21,7 +21,7 @@ export function pageMetadata(
     alternates: { canonical: `${SITE.url}/${locale}${suffix}`, languages },
     openGraph: {
       type: "website",
-      siteName: SITE.name,
+      siteName: SITE.title,
       title,
       description,
       url: `${SITE.url}/${locale}${suffix}`,

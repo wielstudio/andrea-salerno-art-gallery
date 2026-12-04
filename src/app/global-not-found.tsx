@@ -6,7 +6,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
-export const metadata: Metadata = { title: "404 — andreasalerno", robots: { index: false } };
+export const metadata: Metadata = { title: "404 | Andrea Salerno - Art Gallery", robots: { index: false } };
 
 /** Fallback for URLs that match no route at all (no language known), so it shows both languages. */
 export default function GlobalNotFound() {

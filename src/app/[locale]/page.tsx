@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getDictionary(locale);
   return {
     ...pageMetadata(locale, "", t.home.title, t.home.description),
-    title: { absolute: `andreasalerno — ${t.home.title}` },
+    title: { absolute: SITE.title },
   };
 }
 
