@@ -28,6 +28,7 @@ export const WORKS: readonly Work[] = [
   { id: "hands-pomegranate-fish", title: "Digital 15", year: 2026, image: asset("/works/hands-pomegranate-fish.png"), digital: true },
   { id: "van-gogh-yellow-eye", title: "Digital 16", year: 2026, image: asset("/works/van-gogh-yellow-eye.png"), digital: true },
   { id: "orange-grid-mandalas", title: "Digital 17", year: 2026, image: asset("/works/orange-grid-mandalas.png"), digital: true },
+  { id: "amor-rose-letters-collage", title: "Digital 18", year: 2026, image: asset("/works/amor-rose-letters-collage.png"), digital: true },
 ];
 
 
