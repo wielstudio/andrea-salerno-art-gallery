@@ -13,7 +13,7 @@ import CollectionBlink from "@/components/CollectionBlink";
 import HoverZoom from "@/components/HoverZoom";
 import PatreonBanner from "@/components/PatreonBanner";
 import ProductPreview from "@/components/ProductPreview";
-import { featuredItems, formatPrice, fromPrice, getWork, thumbOf } from "@/lib/shop";
+import { featuredItems, formatPrice, fromPrice, getWork, ratioOf, thumbOf } from "@/lib/shop";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -87,6 +87,7 @@ export default async function Home({ params }: Props) {
                 title: t.collections.items[i].title,
                 year: String(t.collections.items[i].year),
                 image: thumbOf(collectionCover(i).image),
+                ratio: ratioOf(collectionCover(i).image),
                 alt: `${t.collections.items[i].title} — ${collectionCover(i).title}`,
               }))}
             />
