@@ -93,15 +93,15 @@ export default function GalleryViewer({ items, labels }: { items: GalleryItem[];
                 opener.current = e.currentTarget;
                 setCurrent(n);
               }}
-              className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-neutral-100"
+              className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-neutral-100"
               aria-label={`${w.title} — ${w.year}`}
             >
               <Image
                 src={w.thumb}
                 alt={w.title}
                 fill
-                sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
-                className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                sizes="(min-width:1024px) 440px, (min-width:640px) 50vw, 100vw"
+                className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
               />
             </button>
           </li>

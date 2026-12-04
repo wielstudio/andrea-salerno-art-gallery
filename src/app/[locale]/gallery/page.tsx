@@ -33,7 +33,7 @@ export default async function Page({ params }: Props) {
   }));
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-20">
+    <div className="mx-auto max-w-[1760px] px-6 py-20 lg:px-10">
       <h1 className="text-4xl font-light">{g.title}</h1>
       <p className="mt-4 max-w-2xl text-neutral-500">{g.intro}</p>
       <GalleryViewer
