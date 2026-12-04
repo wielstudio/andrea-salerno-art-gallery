@@ -26,8 +26,8 @@ export default async function Page({ params }: Props) {
     title: w.title,
     year: w.year,
     code: workCode(w),
-    thumb: thumbOf(w.image),
-    full: w.image,
+    thumb: thumbOf(w.galleryImage ?? w.image),
+    full: w.galleryImage ?? w.image,
     href: `/${locale}/shop/${mainSlug(w)}`,
     digital: w.digital,
   }));

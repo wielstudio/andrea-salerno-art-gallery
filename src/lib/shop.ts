@@ -8,6 +8,8 @@ export type Work = { id: string; title: string; year: number; image: string; dig
   /** Upright artwork (taller than wide); sets the frame orientation of originals. */
   portrait?: boolean;
 };
+  /** Alternative image used only in the Gallery (e.g. a rotated copy); products keep `image`. */
+  galleryImage?: string;
 
 export const WORKS: readonly Work[] = [
   { id: "pink-green-abstract-print-a", title: "Obra I", year: 2025, image: asset("/works/pink-green-abstract-print-a.webp"), digital: false, portrait: true },
@@ -45,7 +47,7 @@ export const WORKS: readonly Work[] = [
   { id: "botticelli-style-woman-paris-street-golden-leaves", title: "Digital 21", year: 2026, image: asset("/works/botticelli-style-woman-paris-street-golden-leaves.webp"), digital: true },
   { id: "blue-gown-woman-reading-glowing-book", title: "Digital 22", year: 2026, image: asset("/works/blue-gown-woman-reading-glowing-book.webp"), digital: true },
   { id: "green-dress-woman-holding-peony-meadow", title: "Digital 23", year: 2026, image: asset("/works/green-dress-woman-holding-peony-meadow.webp"), digital: true },
-  { id: "gold-circles-paper-collage", title: "Digital 24", year: 2026, image: asset("/works/gold-circles-paper-collage.webp"), digital: true },
+  { id: "gold-circles-paper-collage", title: "Digital 24", year: 2026, image: asset("/works/gold-circles-paper-collage.webp"), digital: true, galleryImage: asset("/works/gold-circles-paper-collage-gallery.webp") },
 ];
 
 
