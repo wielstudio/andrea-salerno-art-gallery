@@ -9,6 +9,11 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
         <div>
           <p className="text-lg font-light tracking-[0.2em] text-black">{SITE.brand}</p>
           <p className="mt-3 text-sm text-neutral-500">{t.home.title}</p>
+          <p className="mt-4 text-sm text-neutral-700">{t.footer.location}</p>
+          <ul className="mt-2 space-y-1 text-xs text-neutral-500">
+            <li>{t.footer.shipping.argentina}</li>
+            <li>{t.footer.shipping.international}</li>
+          </ul>
         </div>
 
         <nav aria-label={t.footer.sitemap}>

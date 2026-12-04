@@ -12,6 +12,7 @@ export const SITE = {
   patreon: "https://www.patreon.com/andreasalerno",
   x: "https://x.com/andreasalerno",
   email: "info@andreasalerno.com",
+  location: { city: "Buenos Aires", country: "Argentina", countryCode: "AR" },
   opensea: "https://opensea.io/andreasalerno",
   rarible: "https://rarible.com/andreasalerno",
   /** Placeholder exchange rate used to show prices in Argentine pesos. Update before launch. */

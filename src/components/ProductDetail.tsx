@@ -28,6 +28,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
   const price = product.prices[variant] ?? product.prices[0];
   const isSubscription = item.productId === "subscription";
   const isCommission = item.productId === "commission";
+  const isPhysical = !["download", "wallpaper", "giftcard", "subscription"].includes(item.productId);
 
   function onAdd() {
     add({ workId: item.workId, productId: item.productId, variant });
@@ -112,6 +113,11 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
             </p>
           </div>
           <p className="mt-6 text-xs text-neutral-500">{isCommission ? t.shop.quoteNote : t.shop.demo}</p>
+          {isPhysical && (
+            <p className="mt-2 text-xs uppercase tracking-[0.18em] text-neutral-600">
+              {t.footer.shipping.argentina} · {t.footer.shipping.international}
+            </p>
+          )}
 
           {work && (
             <>

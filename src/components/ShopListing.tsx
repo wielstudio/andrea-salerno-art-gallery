@@ -81,6 +81,12 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
         </a>
       </section>
 
+      <ul className="mb-10 flex flex-wrap gap-x-8 gap-y-2 text-xs uppercase tracking-[0.18em] text-neutral-600">
+        <li>{t.footer.shipping.argentina}</li>
+        <li>{t.footer.shipping.international}</li>
+        <li>{t.footer.location}</li>
+      </ul>
+
       <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
         <aside aria-label={f.products} className="space-y-10 lg:sticky lg:top-24 lg:self-start">
           <div>

@@ -42,6 +42,11 @@ export default async function LocaleLayout({
     url: `${SITE.url}/${locale}`,
     image: `${SITE.url}/hero-paper.jpg`,
     email: SITE.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: SITE.location.city,
+      addressCountry: SITE.location.countryCode,
+    },
     sameAs: [SITE.patreon, SITE.x, SITE.opensea, SITE.rarible],
     inLanguage: locale,
   };
