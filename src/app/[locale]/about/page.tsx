@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { about } = getDictionary(locale);
-  return pageMetadata(locale, "about", about.title, about.description);
+  return pageMetadata(locale, "about", about.title, about.description, { ogType: "profile" });
 }
 
 export default async function Page({ params }: Props) {

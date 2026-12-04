@@ -33,7 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const info = titleOf(locale, slug);
   if (!info) return {};
-  return pageMetadata(locale, `shop/${slug}`, info.title, info.description);
+  return pageMetadata(locale, `shop/${slug}`, info.title, info.description, {
+    image: info.work?.image,
+    imageAlt: `${info.title} — ${SITE.artist}`,
+  });
 }
 
 export default async function Page({ params }: Props) {

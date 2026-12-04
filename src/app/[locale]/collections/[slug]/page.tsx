@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { COLLECTION_SLUGS, seriesOf } from "@/lib/collections";
+import { COLLECTION_SLUGS, collectionCover, seriesOf } from "@/lib/collections";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { mainSlug, thumbOf } from "@/lib/shop";
+import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -20,7 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const index = COLLECTION_SLUGS.indexOf(slug as (typeof COLLECTION_SLUGS)[number]);
   if (!isLocale(locale) || index < 0) return {};
   const item = getDictionary(locale).collections.items[index];
-  return pageMetadata(locale, `collections/${slug}`, item.title, item.text);
+  const cover = collectionCover(index);
+  return pageMetadata(locale, `collections/${slug}`, item.title, item.text, {
+    image: cover.image,
+    imageAlt: `${item.title} — ${SITE.artist}`,
+  });
 }
 
 export default async function Page({ params }: Props) {
