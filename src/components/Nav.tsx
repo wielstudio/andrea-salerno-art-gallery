@@ -5,17 +5,23 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV_ITEMS, type Dictionary, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
+import { useScrolled } from "@/lib/useScrolled";
 import CartButton from "./CartButton";
 
 export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const scrolled = useScrolled();
   const other: Locale = locale === "es" ? "en" : "es";
   const rest = pathname.split("/").slice(2).join("/");
   const switchHref = `/${other}${rest ? `/${rest}` : ""}`;
 
   return (
-    <header className="sticky top-0 z-50 -mb-16 border-b border-white/30 bg-white/65 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300">
+    <header className={`sticky top-0 z-50 -mb-16 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled || open
+          ? "border-white/30 bg-white/65 backdrop-blur-xl backdrop-saturate-150"
+          : "border-neutral-200 bg-white"
+      }`}>
       <nav
         aria-label="Principal"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6"
