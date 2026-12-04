@@ -42,6 +42,10 @@ const dictionaries = {
       title: "Colecciones",
       description: "Series y colecciones de obra de Andrea Salerno.",
       intro: "Series de obra agrupadas por tema y período.",
+      back: "Volver a colecciones",
+      series: "Series",
+      pieces: "obras",
+      viewPrint: "Ver impresión",
       items: [
         { title: "Colección I", year: "2025", text: "Texto de la colección." },
         { title: "Colección II", year: "2024", text: "Texto de la colección." },
@@ -179,6 +183,10 @@ const dictionaries = {
       title: "Collections",
       description: "Series and collections of work by Andrea Salerno.",
       intro: "Bodies of work grouped by theme and period.",
+      back: "Back to collections",
+      series: "Series",
+      pieces: "works",
+      viewPrint: "View print",
       items: [
         { title: "Collection I", year: "2025", text: "Collection text." },
         { title: "Collection II", year: "2024", text: "Collection text." },

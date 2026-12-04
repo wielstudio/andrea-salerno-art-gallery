@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Marquee from "@/components/Marquee";
 import ContactForm from "@/components/ContactForm";
+import { collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { WORKS } from "@/lib/shop";
@@ -70,7 +71,7 @@ export default async function Home({ params }: Props) {
                   const item = t.collections.items[i];
                   return (
                     <li key={item.title} className="w-56 shrink-0 sm:w-64">
-                      <Link href={`/${locale}/collections`} className="group block">
+                      <Link href={collectionPath(locale, i)} className="group block">
                         <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                           <Image
                             src={WORKS[i].image}

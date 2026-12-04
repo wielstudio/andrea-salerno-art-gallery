@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
 import { NAV_ITEMS, locales } from "@/lib/i18n";
+import { COLLECTION_SLUGS } from "@/lib/collections";
 import { CATALOG } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", ...NAV_ITEMS.map((i) => i.slug), ...CATALOG.map((i) => `shop/${i.slug}`)];
+  const paths = [
+    "",
+    ...NAV_ITEMS.map((i) => i.slug),
+    ...COLLECTION_SLUGS.map((c) => `collections/${c}`),
+    ...CATALOG.map((i) => `shop/${i.slug}`),
+  ];
   return paths.flatMap((p) =>
     locales.map((l) => ({
       url: `${SITE.url}/${l}${p ? `/${p}` : ""}`,
