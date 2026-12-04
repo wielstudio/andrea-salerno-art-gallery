@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CartProvider from "@/components/CartProvider";
 import CartDrawer from "@/components/CartDrawer";
+import BackToTop from "@/components/BackToTop";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import "../globals.css";
@@ -65,6 +66,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer locale={locale} t={t} />
+          <BackToTop label={t.nav.top} />
         </CartProvider>
       </body>
     </html>

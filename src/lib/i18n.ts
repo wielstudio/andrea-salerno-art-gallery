@@ -26,6 +26,7 @@ const dictionaries = {
       contact: "Contacto",
       menu: "Menú",
       close: "Cerrar",
+      top: "Ir arriba",
     },
     home: {
       title: "Galería de arte contemporáneo",
@@ -167,6 +168,7 @@ const dictionaries = {
       contact: "Contact",
       menu: "Menu",
       close: "Close",
+      top: "Back to top",
     },
     home: {
       title: "Contemporary art gallery",
