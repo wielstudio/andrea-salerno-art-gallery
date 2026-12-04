@@ -40,6 +40,7 @@ Instructions for AI coding agents working in this repository. Everything in this
 
 ### Conventions
 
+- **Product URLs / SKUs:** product slugs are `<work-id>-<sku>` (e.g. `owl-paper-cut-collage-as-org-o08`), built in `src/lib/shop.ts` from `skuBase()`. Work numbers follow the order of `WORKS` per kind, so only append new works at the end of each kind or URLs and SKUs change.
 - **i18n:** locale is the first URL segment (`/es`, `/en`); `/` redirects to `/es`. Route slugs are English and shared by both languages. Any new copy must be added to both dictionaries.
 - **SEO:** every page exports `generateMetadata` using `pageMetadata()`. Keep pages static; avoid dynamic APIs that would opt a page out of static generation. Add new routes to `NAV_ITEMS` so they reach the sitemap.
 - **Design:** minimal, black on white, generous whitespace, uppercase tracked small labels. No decorative colors. Interactive elements get smooth transitions (global rule in `globals.css`); page changes use the `animate-page` fade. Respect `prefers-reduced-motion`.

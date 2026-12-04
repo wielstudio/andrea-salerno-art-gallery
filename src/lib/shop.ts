@@ -76,27 +76,53 @@ export const isStandalone = (id: ProductId): id is StandaloneId => id === "giftc
 /** Sticker sheet sizes (same order as the `stickersheet` prices/variants). */
 export const SHEETS = [{ slots: 6 }, { slots: 12 }, { slots: 24 }] as const;
 
+const SKU_PREFIX: Record<ProductId, string> = {
+  original: "ORG", print: "PRT", download: "DWL", sticker: "STK", xmascard: "XMC", magnet: "MAG", lighter: "LTR",
+  mug: "MUG", tshirt: "TSH", tote: "TOT", wallpaper: "WLP", stickersheet: "SHT", commission: "COM", giftcard: "GFT",
+  subscription: "SUB",
+};
+
+/**
+ * Stable product code (also the end of the product URL): AS-<PRODUCT>-<WORK>-<VARIANT>, e.g. AS-PRT-D07-02 (print of digital work 7, 2nd variant)
+ * or AS-ORG-O03-01 (original of physical work 3). Works without a piece (gift card, ...) use "00".
+ * Work numbers follow the order of WORKS (per kind), so only ever append new works at the end of each kind.
+ */
+export function skuOf(productId: ProductId, workId: string | null, variant = 0): string {
+  return `${skuBase(productId, WORKS.find((w) => w.id === workId))}-${String(variant + 1).padStart(2, "0")}`;
+}
+
+/** Product code without the variant, e.g. AS-PRT-D07. Used in the product URL. */
+export const skuBase = (productId: ProductId, work?: Work) => `AS-${SKU_PREFIX[productId]}-${work ? workNumber(work) : "00"}`;
+
+/** Short work number, e.g. "O08" (physical original 8) or "D24" (digital work 24). */
+export const workNumber = (work: Work) =>
+  `${work.digital ? "D" : "O"}${String(WORKS.filter((w) => w.digital === work.digital).indexOf(work) + 1).padStart(2, "0")}`;
+
+/** Public code of an artwork: AS-O08 / AS-D24. */
+export const workCode = (work: Work) => `AS-${workNumber(work)}`;
+
 export type CatalogItem = { slug: string; productId: ProductId; workId: string | null };
 
 export const CATALOG: CatalogItem[] = [
   ...PRODUCTS.filter((p) => !isStandalone(p.id)).flatMap((p) =>
     // Physical works are sold ONLY as originals; every other product is made from digital works.
     WORKS.filter((w) => (p.id === "original") === !w.digital).map((w) => ({
-      slug: `${p.id}-${w.id}`,
+      slug: `${w.id}-${skuBase(p.id as ProductId, w).toLowerCase()}`,
       productId: p.id as ProductId,
       workId: w.id as string | null,
     })),
   ),
-  { slug: "commissioned-art", productId: "commission", workId: null },
-  { slug: "gift-card", productId: "giftcard", workId: null },
-  { slug: "patreon-subscription", productId: "subscription", workId: null },
+  { slug: `commissioned-art-${skuBase("commission").toLowerCase()}`, productId: "commission", workId: null },
+  { slug: `gift-card-${skuBase("giftcard").toLowerCase()}`, productId: "giftcard", workId: null },
+  { slug: `patreon-subscription-${skuBase("subscription").toLowerCase()}`, productId: "subscription", workId: null },
 ];
 
 /** Works that can be turned into merchandise (stickers, prints, ...). */
 export const DIGITAL_WORKS = WORKS.filter((w) => w.digital);
 
 /** Slug of the "main" product page for a work: originals for physical works, prints for digital ones. */
-export const mainSlug = (w: Work) => `${w.digital ? "print" : "original"}-${w.id}`;
+export const mainSlug = (w: Work) =>
+  CATALOG.find((i) => i.workId === w.id && i.productId === (w.digital ? "print" : "original"))!.slug;
 
 /** Home carousel: one item per product category, each from a different artwork. */
 export function featuredItems(): CatalogItem[] {
@@ -135,28 +161,6 @@ export type CartLine = {
   works?: string[];
 };
 
-const SKU_PREFIX: Record<ProductId, string> = {
-  original: "ORG", print: "PRT", download: "DWL", sticker: "STK", xmascard: "XMC", magnet: "MAG", lighter: "LTR",
-  mug: "MUG", tshirt: "TSH", tote: "TOT", wallpaper: "WLP", stickersheet: "SHT", commission: "COM", giftcard: "GFT",
-  subscription: "SUB",
-};
-
-/**
- * Stable product code: AS-<PRODUCT>-<WORK>-<VARIANT>, e.g. AS-PRT-D07-02 (print of digital work 7, 2nd variant)
- * or AS-ORG-O03-01 (original of physical work 3). Works without a piece (gift card, ...) use "00".
- * Work numbers follow the order of WORKS (per kind), so only ever append new works at the end of each kind.
- */
-export function skuOf(productId: ProductId, workId: string | null, variant = 0): string {
-  const work = getWork(workId);
-  return `AS-${SKU_PREFIX[productId]}-${work ? workNumber(work) : "00"}-${String(variant + 1).padStart(2, "0")}`;
-}
-
-/** Short work number, e.g. "O08" (physical original 8) or "D24" (digital work 24). */
-export const workNumber = (work: Work) =>
-  `${work.digital ? "D" : "O"}${String(WORKS.filter((w) => w.digital === work.digital).indexOf(work) + 1).padStart(2, "0")}`;
-
-/** Public code of an artwork: AS-O08 / AS-D24. */
-export const workCode = (work: Work) => `AS-${workNumber(work)}`;
 
 export function priceOf(productId: ProductId, variant: number): number {
   const p = PRODUCTS.find((x) => x.id === productId);
