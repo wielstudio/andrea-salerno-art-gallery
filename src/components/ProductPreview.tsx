@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { isPortrait, ratioOf, thumbOf, type ProductId, type StickerShape, type TshirtColor } from "@/lib/shop";
-import { SITE } from "@/lib/site";
+import { asset, SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
 
 /** CSS mockup of each product with the artwork applied. `compact` shrinks fixed-size mockups for cards. */
@@ -160,19 +160,87 @@ export default function ProductPreview({
           <span className="text-[10px] uppercase tracking-[0.3em]">1 / 1</span>
         </div>
       );
-    case "giftcard":
+    case "giftcard": {
+      const cardImg = asset("/works/starling-red-pattern-collage.webp");
       return (
-        <div className="flex aspect-[1.6/1] w-3/4 flex-col justify-between bg-black p-5 text-white shadow-xl">
-          <span className="text-xs font-light tracking-[0.2em]">{SITE.brand}</span>
-          <span className="text-[10px] uppercase tracking-[0.3em]">Gift card</span>
+        <div className="relative flex aspect-[1.65/1] w-[88%] max-w-[440px] overflow-hidden bg-[#141311] text-[#f5f0e6] shadow-[0_14px_32px_rgba(0,0,0,0.28)] ring-1 ring-black/20">
+          <div className="relative w-[44%] shrink-0 overflow-hidden bg-neutral-900">
+            <Image
+              src={compact ? thumbOf(cardImg) : cardImg}
+              alt={alt || `${SITE.artist} — Gift Card`}
+              fill
+              sizes="(min-width:1024px) 220px, 45vw"
+              className="object-cover"
+            />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
+          </div>
+          <div className={`relative flex flex-1 flex-col items-center justify-center text-center ${compact ? "p-2.5" : "p-6"}`}>
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute border border-[#f5f0e6]/20 ${compact ? "inset-1.5" : "inset-3"}`}
+            />
+            <span className={`uppercase tracking-[0.28em] text-[#f5f0e6]/60 ${compact ? "text-[6px]" : "text-[9px]"}`}>
+              Art Gallery
+            </span>
+            <span
+              className={`font-display font-light leading-tight tracking-[0.04em] ${
+                compact ? "mt-1 text-xs sm:text-sm" : "mt-2 text-2xl sm:text-[26px]"
+              }`}
+            >
+              {SITE.artist}
+            </span>
+            <span aria-hidden="true" className={`bg-[#c9a24a]/60 ${compact ? "my-1 h-px w-5" : "my-2.5 h-px w-9"}`} />
+            <span
+              className={`font-display italic font-normal tracking-[0.06em] text-[#f5f0e6]/90 ${
+                compact ? "text-[10px] sm:text-xs" : "text-lg sm:text-xl"
+              }`}
+            >
+              Gift Card
+            </span>
+          </div>
         </div>
       );
-    case "subscription":
+    }
+    case "subscription": {
+      const subImg = asset("/works/nightingale-branch-gold-circle-collage.webp");
       return (
-        <div className="flex aspect-[1.6/1] w-3/4 flex-col justify-between border border-black bg-white p-5 shadow-xl">
-          <span className="text-xs font-light tracking-[0.2em]">{SITE.brand}</span>
-          <span className="text-[10px] uppercase tracking-[0.3em]">Patreon</span>
+        <div className="relative flex aspect-[1.65/1] w-[88%] max-w-[440px] overflow-hidden bg-[#f6f2ea] text-[#141311] shadow-[0_14px_32px_rgba(0,0,0,0.16)] ring-1 ring-black/15">
+          <div className="relative w-[44%] shrink-0 overflow-hidden bg-neutral-200">
+            <Image
+              src={compact ? thumbOf(subImg) : subImg}
+              alt={alt || `${SITE.artist} — Subscription`}
+              fill
+              sizes="(min-width:1024px) 220px, 45vw"
+              className="object-cover"
+            />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10" />
+          </div>
+          <div className={`relative flex flex-1 flex-col items-center justify-center text-center ${compact ? "p-2.5" : "p-6"}`}>
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute border border-[#141311]/15 ${compact ? "inset-1.5" : "inset-3"}`}
+            />
+            <span className={`uppercase tracking-[0.28em] text-[#141311]/55 ${compact ? "text-[6px]" : "text-[9px]"}`}>
+              Patreon
+            </span>
+            <span
+              className={`font-display font-light leading-tight tracking-[0.04em] ${
+                compact ? "mt-1 text-xs sm:text-sm" : "mt-2 text-2xl sm:text-[26px]"
+              }`}
+            >
+              {SITE.artist}
+            </span>
+            <span aria-hidden="true" className={`bg-[#b58c35]/60 ${compact ? "my-1 h-px w-5" : "my-2.5 h-px w-9"}`} />
+            <span
+              className={`font-display italic font-normal tracking-[0.06em] text-[#141311]/85 ${
+                compact ? "text-[10px] sm:text-xs" : "text-lg sm:text-xl"
+              }`}
+            >
+              Subscription
+            </span>
+          </div>
         </div>
       );
+    }
   }
 }
