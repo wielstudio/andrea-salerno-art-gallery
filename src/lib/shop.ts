@@ -50,7 +50,7 @@ export const PRODUCTS = [
   { id: "original", prices: [350] },
   { id: "print", prices: [45, 85, 140] },
   { id: "download", prices: [12, 49] },
-  { id: "sticker", prices: [4, 6, 15] },
+  { id: "sticker", prices: [1.5, 6, 15] },
   { id: "xmascard", prices: [4, 16, 28] },
   { id: "magnet", prices: [5, 12] },
   { id: "lighter", prices: [6, 15] },
@@ -155,15 +155,23 @@ export function priceOf(productId: ProductId, variant: number): number {
 }
 
 export function formatPrice(locale: string, value: number): string {
-  return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(value);
 }
+
+/** Fixed peso prices that do not follow the USD exchange rate, keyed by the USD price. */
+const ARS_FIXED: Record<number, number> = { 1.5: 2500 };
 
 export function formatArs(locale: string, usd: number): string {
   return new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US", {
     style: "currency",
     currency: "ARS",
     maximumFractionDigits: 0,
-  }).format(Math.round((usd * SITE.arsPerUsd) / 10) * 10);
+  }).format(ARS_FIXED[usd] ?? Math.round((usd * SITE.arsPerUsd) / 10) * 10);
 }
 
 /** "US$45 · $58.500" — both currencies, used wherever a price is the main figure. */
