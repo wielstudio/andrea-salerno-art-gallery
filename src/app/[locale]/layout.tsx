@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CartProvider from "@/components/CartProvider";
 import CartDrawerLazy from "@/components/CartDrawerLazy";
 import BackToTop from "@/components/BackToTop";
+import CookieNotice from "@/components/CookieNotice";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import "../globals.css";
@@ -72,6 +73,7 @@ export default async function LocaleLayout({
           </main>
           <Footer locale={locale} t={t} />
           <BackToTop label={t.nav.top} />
+          <CookieNotice text={t.cookies.text} ok={t.cookies.ok} />
         </CartProvider>
       </body>
     </html>
