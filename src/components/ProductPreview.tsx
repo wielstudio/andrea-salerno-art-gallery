@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { thumbOf, type ProductId, type StickerShape } from "@/lib/shop";
+import { isPortrait, thumbOf, type ProductId, type StickerShape } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
 
@@ -101,8 +101,17 @@ export default function ProductPreview({
       );
     case "original":
       return (
-        <div className="w-5/6">
-          {src && <FramedArt image={src} frame="oak" ratio="3 / 2" frameWidth={12} matWidth={18} sizes="480px" />}
+        <div className={isPortrait(image) ? "w-1/2" : "w-5/6"}>
+          {src && (
+            <FramedArt
+              image={src}
+              frame="oak"
+              ratio={isPortrait(image) ? "2 / 3" : "3 / 2"}
+              frameWidth={12}
+              matWidth={18}
+              sizes="480px"
+            />
+          )}
         </div>
       );
     case "xmascard":

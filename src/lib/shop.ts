@@ -3,21 +3,24 @@ import { asset, SITE } from "./site";
 /** 600px WebP variant for grids, carousels and the cart (full-size is ~1000px). */
 export const thumbOf = (image: string) => image.replace("/works/", "/works/thumbs/");
 
-export type Work = { id: string; title: string; year: number; image: string; digital: boolean };
+export type Work = { id: string; title: string; year: number; image: string; digital: boolean;
+  /** Upright artwork (taller than wide); sets the frame orientation of originals. */
+  portrait?: boolean;
+};
 
 export const WORKS: readonly Work[] = [
-  { id: "pink-green-abstract-print-a", title: "Obra I", year: 2025, image: asset("/works/pink-green-abstract-print-a.webp"), digital: false },
-  { id: "pink-green-abstract-print-b", title: "Obra II", year: 2025, image: asset("/works/pink-green-abstract-print-b.webp"), digital: false },
-  { id: "blue-collage-sticker-sheet-rounded", title: "Obra III", year: 2024, image: asset("/works/blue-collage-sticker-sheet-rounded.webp"), digital: false },
-  { id: "blue-collage-sticker-sheet-figures", title: "Obra IV", year: 2024, image: asset("/works/blue-collage-sticker-sheet-figures.webp"), digital: false },
-  { id: "blue-orange-circle-sticker-sheet", title: "Obra V", year: 2023, image: asset("/works/blue-orange-circle-sticker-sheet.webp"), digital: false },
-  { id: "green-red-circle-sticker-sheet", title: "Obra VI", year: 2023, image: asset("/works/green-red-circle-sticker-sheet.webp"), digital: false },
-  { id: "orange-circle-collage-sheet", title: "Obra VII", year: 2022, image: asset("/works/orange-circle-collage-sheet.webp"), digital: false },
-  { id: "owl-paper-cut-collage", title: "Obra VIII", year: 2021, image: asset("/works/owl-paper-cut-collage.webp"), digital: false },
-  { id: "black-stork-blue-mosaic-collage", title: "Obra IX", year: 2026, image: asset("/works/black-stork-blue-mosaic-collage.webp"), digital: false },
-  { id: "starling-red-pattern-collage", title: "Obra X", year: 2026, image: asset("/works/starling-red-pattern-collage.webp"), digital: false },
-  { id: "nightingale-branch-gold-circle-collage", title: "Obra XI", year: 2026, image: asset("/works/nightingale-branch-gold-circle-collage.webp"), digital: false },
-  { id: "tern-flight-pink-shapes-collage", title: "Obra XII", year: 2026, image: asset("/works/tern-flight-pink-shapes-collage.webp"), digital: false },
+  { id: "pink-green-abstract-print-a", title: "Obra I", year: 2025, image: asset("/works/pink-green-abstract-print-a.webp"), digital: false, portrait: true },
+  { id: "pink-green-abstract-print-b", title: "Obra II", year: 2025, image: asset("/works/pink-green-abstract-print-b.webp"), digital: false, portrait: true },
+  { id: "blue-collage-sticker-sheet-rounded", title: "Obra III", year: 2024, image: asset("/works/blue-collage-sticker-sheet-rounded.webp"), digital: false, portrait: true },
+  { id: "blue-collage-sticker-sheet-figures", title: "Obra IV", year: 2024, image: asset("/works/blue-collage-sticker-sheet-figures.webp"), digital: false, portrait: true },
+  { id: "blue-orange-circle-sticker-sheet", title: "Obra V", year: 2023, image: asset("/works/blue-orange-circle-sticker-sheet.webp"), digital: false, portrait: true },
+  { id: "green-red-circle-sticker-sheet", title: "Obra VI", year: 2023, image: asset("/works/green-red-circle-sticker-sheet.webp"), digital: false, portrait: true },
+  { id: "orange-circle-collage-sheet", title: "Obra VII", year: 2022, image: asset("/works/orange-circle-collage-sheet.webp"), digital: false, portrait: true },
+  { id: "owl-paper-cut-collage", title: "Obra VIII", year: 2021, image: asset("/works/owl-paper-cut-collage.webp"), digital: false, portrait: true },
+  { id: "black-stork-blue-mosaic-collage", title: "Obra IX", year: 2026, image: asset("/works/black-stork-blue-mosaic-collage.webp"), digital: false, portrait: true },
+  { id: "starling-red-pattern-collage", title: "Obra X", year: 2026, image: asset("/works/starling-red-pattern-collage.webp"), digital: false, portrait: true },
+  { id: "nightingale-branch-gold-circle-collage", title: "Obra XI", year: 2026, image: asset("/works/nightingale-branch-gold-circle-collage.webp"), digital: false, portrait: true },
+  { id: "tern-flight-pink-shapes-collage", title: "Obra XII", year: 2026, image: asset("/works/tern-flight-pink-shapes-collage.webp"), digital: false, portrait: true },
   { id: "yellow-sun-mandalas", title: "Digital 1", year: 2026, image: asset("/works/yellow-sun-mandalas.webp"), digital: true },
   { id: "orange-protea-blue-circle", title: "Digital 2", year: 2026, image: asset("/works/orange-protea-blue-circle.webp"), digital: true },
   { id: "kiss-butterfly-pink", title: "Digital 3", year: 2026, image: asset("/works/kiss-butterfly-pink.webp"), digital: true },
@@ -111,6 +114,8 @@ export function featuredItems(): CatalogItem[] {
 }
 
 export const getItem = (slug: string) => CATALOG.find((i) => i.slug === slug);
+/** True when the image belongs to a portrait-oriented artwork. */
+export const isPortrait = (image: string | null) => !!image && !!WORKS.find((w) => w.image === image.replace("/works/thumbs/", "/works/"))?.portrait;
 export const getWork = (id: string | null) => WORKS.find((w) => w.id === id);
 export const getProduct = (id: ProductId) => PRODUCTS.find((p) => p.id === id)!;
 export const fromPrice = (id: ProductId) => Math.min(...getProduct(id).prices);
