@@ -123,10 +123,8 @@ export default function ProductPreview({
       );
     case "xmascard":
       return (
-        <div className={`relative flex aspect-[5/7] w-1/2 flex-col bg-[#fbf8f2] p-3 shadow-xl ring-1 ring-neutral-300 ${scale}`}>
-          <div className="relative flex-1 overflow-hidden">{art}</div>
-          <p className="pt-2 text-center text-[9px] uppercase tracking-[0.3em] text-[#9b2d2d]">Xmas ✦ 2026</p>
-        </div>
+        // The artwork is the whole card: edge to edge, no margin or caption.
+        <div className={`relative aspect-[5/7] w-1/2 overflow-hidden shadow-xl ring-1 ring-black/10 ${scale}`}>{art}</div>
       );
     case "magnet":
       return (
