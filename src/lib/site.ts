@@ -6,6 +6,8 @@ export const asset = (path: string) => `${BASE_PATH}${path}`;
 export const SITE = {
   name: "andreasalerno",
   brand: "andrea salerno",
+  /** Artist name for display in text (copyright, etc.). */
+  artist: "Andrea Salerno",
   origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://andreasalerno.com",
   url: `${process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://andreasalerno.com"}${BASE_PATH}`,
   // TODO: replace with the real accounts

@@ -66,7 +66,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
         </ul>
       </div>
       <p className="border-t border-neutral-200 py-6 text-center text-xs text-neutral-500">
-        © {new Date().getFullYear()} {SITE.name}. {t.footer.rights}
+        © {new Date().getFullYear()} {SITE.artist}. {t.footer.rights}
       </p>
     </footer>
   );
