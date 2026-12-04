@@ -40,6 +40,11 @@ const dictionaries = {
       view: "Ver en la tienda",
       of: "de",
     },
+    notFound: {
+      title: "Página no encontrada",
+      text: "La página que buscás no existe o cambió de lugar.",
+      cta: "Volver al inicio",
+    },
     home: {
       title: "Galería de arte contemporáneo",
       description:
@@ -270,6 +275,11 @@ const dictionaries = {
       fullscreen: "Full screen",
       view: "View in shop",
       of: "of",
+    },
+    notFound: {
+      title: "Page not found",
+      text: "The page you are looking for does not exist or has moved.",
+      cta: "Back to home",
     },
     home: {
       title: "Contemporary art gallery",

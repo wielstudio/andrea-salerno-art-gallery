@@ -6,6 +6,8 @@ const basePath = isPages ? "/andrea-salerno-art-gallery" : "";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Needed because the root layout lives under the dynamic [locale] segment (see src/app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   ...(isPages
     ? {
         output: "export" as const,
