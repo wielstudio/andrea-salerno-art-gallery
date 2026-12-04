@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ProductId } from "@/lib/shop";
+import { thumbOf, type ProductId } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
 
@@ -13,8 +13,9 @@ export default function ProductPreview({
   image: string | null;
   compact?: boolean;
 }) {
-  const art = image ? (
-    <Image src={image} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+  const src = image && compact ? thumbOf(image) : image;
+  const art = src ? (
+    <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
   ) : null;
   const scale = compact ? "scale-[0.62]" : "";
 
@@ -82,7 +83,7 @@ export default function ProductPreview({
         <div className="grid aspect-[3/4] w-2/3 grid-cols-3 gap-2 bg-white p-3 shadow-lg ring-1 ring-neutral-300">
           {Array.from({ length: 12 }, (_, i) => (
             <span key={i} className="relative overflow-hidden rounded-lg bg-neutral-200">
-              {image && <Image src={image} alt="" fill sizes="60px" className="object-cover" />}
+              {src && <Image src={src} alt="" fill sizes="60px" className="object-cover" />}
             </span>
           ))}
         </div>
@@ -90,7 +91,7 @@ export default function ProductPreview({
     case "original":
       return (
         <div className="w-3/4">
-          {image && <FramedArt image={image} frame="oak" frameWidth={12} matWidth={18} sizes="320px" />}
+          {src && <FramedArt image={src} frame="oak" frameWidth={12} matWidth={18} sizes="320px" />}
         </div>
       );
     case "xmascard":

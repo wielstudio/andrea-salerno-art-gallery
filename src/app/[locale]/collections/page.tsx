@@ -1,3 +1,4 @@
+import { thumbOf } from "@/lib/shop";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,7 +31,7 @@ export default async function Page({ params }: Props) {
             <Link href={collectionPath(locale, i)} className="group block">
               <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <Image
-                  src={collectionCover(i).image}
+                  src={thumbOf(collectionCover(i).image)}
                   alt={`${item.title} — ${collectionCover(i).title}`}
                   fill
                   sizes="(min-width:768px) 33vw, 100vw"

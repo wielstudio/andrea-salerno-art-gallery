@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import CheckoutPanel from "./CheckoutPanel";
 import { useCart } from "./CartProvider";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { WORKS, formatBoth, priceOf } from "@/lib/shop";
+import { WORKS, formatBoth, priceOf, thumbOf } from "@/lib/shop";
 
 export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const { lines, open, setOpen, remove } = useCart();
@@ -46,7 +46,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
             return (
               <li key={l.key} className="flex gap-4 py-5">
                 {work ? (
-                  <Image src={work.image} alt="" width={64} height={80} className="h-20 w-16 object-cover" />
+                  <Image src={thumbOf(work.image)} alt="" width={64} height={80} className="h-20 w-16 object-cover" />
                 ) : (
                   <div className="flex h-20 w-16 items-center justify-center bg-black text-[9px] uppercase tracking-widest text-white">
                     {l.works ? "Sheet" : "Gift"}
@@ -63,7 +63,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
                         const w = WORKS.find((x) => x.id === id);
                         return w ? (
                           <li key={i}>
-                            <Image src={w.image} alt="" width={24} height={24} className="h-6 w-6 rounded object-cover" />
+                            <Image src={thumbOf(w.image)} alt="" width={24} height={24} className="h-6 w-6 rounded object-cover" />
                           </li>
                         ) : null;
                       })}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { DIGITAL_WORKS, PRODUCTS, SHEETS, WORKS, formatBoth, formatPrice } from "@/lib/shop";
+import { DIGITAL_WORKS, PRODUCTS, SHEETS, WORKS, formatBoth, formatPrice, thumbOf } from "@/lib/shop";
 
 const COLS = ["grid-cols-3", "grid-cols-4", "grid-cols-6"] as const;
 
@@ -20,7 +20,7 @@ export default function StickerSheetBuilder({ locale, t }: { locale: Locale; t: 
   const s = t.shop.sheet;
   const labels = t.shop.products.stickersheet.variants;
 
-  const imageOf = (id: string) => WORKS.find((w) => w.id === id)?.image ?? "";
+  const imageOf = (id: string) => thumbOf(WORKS.find((w) => w.id === id)?.image ?? "");
   const pick = (id: string) => setPicked((p) => (p.length < sheet.slots ? [...p, id] : p));
   const removeAt = (i: number) => setPicked((p) => p.filter((_, k) => k !== i));
   const changeSize = (i: number) => {
@@ -72,7 +72,7 @@ export default function StickerSheetBuilder({ locale, t }: { locale: Locale; t: 
                   aria-label={`${s.addSticker}: ${w.title}`}
                   className="zoom-img relative block aspect-square w-full overflow-hidden rounded-xl border border-neutral-200 hover:border-black disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <Image src={w.image} alt="" fill sizes="96px" className="object-cover" />
+                  <Image src={thumbOf(w.image)} alt="" fill sizes="96px" className="object-cover" />
                 </button>
               </li>
             ))}

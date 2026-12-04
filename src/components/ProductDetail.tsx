@@ -13,6 +13,7 @@ import {
   formatPrice,
   getProduct,
   getWork,
+  thumbOf,
   type CatalogItem,
 } from "@/lib/shop";
 import { SITE } from "@/lib/site";
@@ -136,7 +137,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
                           w.id === work.id ? "outline outline-2 outline-offset-2 outline-black" : "opacity-70 hover:opacity-100"
                         }`}
                       >
-                        <Image src={w.image} alt="" fill sizes="80px" className="object-cover" />
+                        <Image src={thumbOf(w.image)} alt="" fill sizes="80px" className="object-cover" />
                       </Link>
                     </li>
                   );

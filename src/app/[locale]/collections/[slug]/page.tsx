@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { COLLECTION_SLUGS, seriesOf } from "@/lib/collections";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { mainSlug } from "@/lib/shop";
+import { mainSlug, thumbOf } from "@/lib/shop";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -48,7 +48,7 @@ export default async function Page({ params }: Props) {
             <Link href={`/${locale}/shop/${mainSlug(s.work)}`} className="group block">
               <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <Image
-                  src={s.work.image}
+                  src={thumbOf(s.work.image)}
                   alt={`${item.title} — ${c.series} ${s.n}`}
                   fill
                   sizes="(min-width:768px) 33vw, 100vw"

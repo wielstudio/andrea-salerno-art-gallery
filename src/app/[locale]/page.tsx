@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 import { asset } from "@/lib/site";
 import PatreonBanner from "@/components/PatreonBanner";
 import ProductPreview from "@/components/ProductPreview";
-import { featuredItems, formatPrice, fromPrice, getWork } from "@/lib/shop";
+import { featuredItems, formatPrice, fromPrice, getWork, thumbOf } from "@/lib/shop";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -33,7 +33,7 @@ export default async function Home({ params }: Props) {
     <>
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-[#e4dfd2]">
         <Image
-          src={asset("/hero-paper.jpg")}
+          src={asset("/hero-paper.webp")}
           alt=""
           fill
           priority
@@ -77,7 +77,7 @@ export default async function Home({ params }: Props) {
                       <Link href={collectionPath(locale, i)} className="group block">
                         <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
                           <Image
-                            src={collectionCover(i).image}
+                            src={thumbOf(collectionCover(i).image)}
                             alt={`${item.title} — ${collectionCover(i).title}`}
                             fill
                             sizes="256px"
