@@ -125,6 +125,7 @@ export default async function Home({ params }: Props) {
                             : `${t.shop.products[item.productId].name} — ${SITE.artist}`
                         }
                         compact
+                        eager
                       />
                     </HoverZoom>
                     <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">

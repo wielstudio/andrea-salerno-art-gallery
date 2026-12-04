@@ -221,7 +221,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
                   <li key={item.slug} className="animate-fade-in">
                     <Link href={`/${locale}/shop/${item.slug}`} className="group block">
                       <div className="flex aspect-square items-center justify-center overflow-hidden bg-neutral-100 transition-colors duration-500 group-hover:bg-neutral-200">
-                        <div className="flex w-full items-center justify-center transition-transform duration-700 group-hover:scale-105">
+                        <div className="flex h-full w-full items-center justify-center transition-transform duration-700 group-hover:scale-105">
                           <ProductPreview
                             productId={item.productId}
                             image={work?.image ?? null}

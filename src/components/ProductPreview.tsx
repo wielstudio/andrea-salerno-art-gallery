@@ -10,6 +10,7 @@ export default function ProductPreview({
   image,
   alt = "",
   compact = false,
+  eager = false,
   shape = "square",
   color = "black",
 }: {
@@ -17,31 +18,39 @@ export default function ProductPreview({
   image: string | null;
   alt?: string;
   compact?: boolean;
+  eager?: boolean;
   shape?: StickerShape;
   color?: TshirtColor;
 }) {
   const src = image && compact ? thumbOf(image) : image;
+  const loading = eager ? "eager" : undefined;
   const art = src ? (
     <>
-      <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-contain" />
+      <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" loading={loading} className="object-cover" />
       <SignatureWatermark size={compact ? "xs" : "sm"} />
     </>
   ) : null;
   const artDecorative = src ? (
     <>
-      <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-contain" />
+      <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" loading={loading} className="object-cover" />
       <SignatureWatermark size="xs" />
     </>
   ) : null;
   // Fixed-size mockups (mug, tee, tote...) are enlarged on the product page.
   const grow = compact ? "scale-[0.8]" : "scale-[1.5] lg:scale-[1.75]";
   const workRatio = (image && ratioOf(image)) || "4 / 5";
+  const isWide = (() => {
+    const [w, h] = workRatio.split("/").map(Number);
+    return w > h;
+  })();
 
   switch (productId) {
     case "print":
       return (
         <div
-          className="relative max-h-[82%] w-[82%] border-[10px] border-white bg-white shadow-xl ring-1 ring-neutral-300"
+          className={`relative border-[10px] border-white bg-white shadow-xl ring-1 ring-neutral-300 ${
+            isWide ? "w-[82%]" : "h-[82%]"
+          }`}
           style={{ aspectRatio: workRatio }}
         >
           <div className="relative h-full w-full bg-white">{art}</div>
@@ -50,7 +59,7 @@ export default function ProductPreview({
     case "download":
       return (
         <div
-          className="relative max-h-[82%] w-[82%] bg-white shadow-lg"
+          className={`relative bg-white shadow-lg ${isWide ? "w-[82%]" : "h-[82%]"}`}
           style={{ aspectRatio: workRatio }}
         >
           {art}
