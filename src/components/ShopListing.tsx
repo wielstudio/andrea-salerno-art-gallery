@@ -10,6 +10,7 @@ const StickerSheetBuilder = dynamic(() => import("./StickerSheetBuilder"));
 
 const PAGE_SIZE = 24;
 
+type Kind = "all" | "analog" | "digital";
 type Sort = "default" | "asc" | "desc";
 
 /** Order by the lowest price of each product; ties keep catalog order (stable sort). */
@@ -37,7 +38,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
   const [category, setCategory] = useState<Category>("all");
   const [min, setMin] = useState(0);
   const [max, setMax] = useState(MAX_PRICE);
-  const [digitalOnly, setDigitalOnly] = useState(false);
+  const [kind, setKind] = useState<Kind>("all");
   const [sort, setSort] = useState<Sort>("default");
 
   const counts = useMemo(() => {
@@ -50,14 +51,17 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
     () =>
       sortItems(CATALOG.filter((i) => {
         if (category !== "all" && i.productId !== category) return false;
-        if (digitalOnly && !getWork(i.workId)?.digital) return false;
+        const w = getWork(i.workId);
+        if (kind === "digital" && !w?.digital) return false;
+        // analog = physical originals and everything made from them
+        if (kind === "analog" && (!w || w.digital)) return false;
         // keep the product if any of its variants falls inside the selected price range
         return getProduct(i.productId).prices.some((p) => p >= min && p <= max);
       }), sort),
-    [category, min, max, digitalOnly, sort],
+    [category, min, max, kind, sort],
   );
 
-  const filterKey = `${category}|${min}|${max}|${digitalOnly}|${sort}`;
+  const filterKey = `${category}|${min}|${max}|${kind}|${sort}`;
   const [window_, setWindow] = useState({ key: filterKey, limit: PAGE_SIZE });
   const limit = window_.key === filterKey ? window_.limit : PAGE_SIZE;
   const visible = items.slice(0, limit);
@@ -76,12 +80,12 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
     return () => io.disconnect();
   }, [hasMore, limit, filterKey]);
 
-  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE || digitalOnly || sort !== "default";
+  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE || kind !== "all" || sort !== "default";
   const reset = () => {
     setCategory("all");
     setMin(0);
     setMax(MAX_PRICE);
-    setDigitalOnly(false);
+    setKind("all");
     setSort("default");
   };
 
@@ -130,18 +134,18 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
 
           <div>
             <h2 className="mb-3 text-xs uppercase tracking-[0.18em] text-neutral-500">{f.type}</h2>
-            <ul className="flex gap-2">
-              {[false, true].map((d) => (
-                <li key={String(d)}>
+            <ul className="flex flex-wrap gap-2">
+              {(["all", "analog", "digital"] as const).map((d) => (
+                <li key={d}>
                   <button
                     type="button"
-                    aria-pressed={digitalOnly === d}
-                    onClick={() => setDigitalOnly(d)}
+                    aria-pressed={kind === d}
+                    onClick={() => setKind(d)}
                     className={`border px-4 py-2 text-sm ${
-                      digitalOnly === d ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
+                      kind === d ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
                     }`}
                   >
-                    {d ? f.digital : f.allTypes}
+                    {d === "all" ? f.allTypes : d === "analog" ? f.analog : f.digital}
                   </button>
                 </li>
               ))}
