@@ -50,6 +50,16 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
           </a>
         </div>
       </div>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-200 px-6 py-6 text-xs text-neutral-500">
+        <span className="uppercase tracking-[0.18em]">{t.footer.payments}</span>
+        <ul className="flex flex-wrap gap-2">
+          {(["transfer", "crypto", "paypal", "mercadopago"] as const).map((m) => (
+            <li key={m} className="border border-neutral-300 px-3 py-1 text-neutral-700">
+              {t.footer.methods[m]}
+            </li>
+          ))}
+        </ul>
+      </div>
       <p className="border-t border-neutral-200 py-6 text-center text-xs text-neutral-500">
         © {new Date().getFullYear()} {SITE.name}. {t.footer.rights}
       </p>

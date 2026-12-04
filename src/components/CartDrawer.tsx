@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import CheckoutPanel from "./CheckoutPanel";
 import { useCart } from "./CartProvider";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { WORKS, formatBoth, priceOf } from "@/lib/shop";
 
 export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const { lines, open, setOpen, remove } = useCart();
+  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -83,20 +85,25 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
           })}
         </ul>
 
-        <div className="border-t border-neutral-200 px-6 py-5">
-          <p className="flex justify-between text-sm">
-            <span className="uppercase tracking-[0.18em]">{t.shop.total}</span>
-            <span>{formatBoth(locale, total)}</span>
-          </p>
-          <button
-            type="button"
-            disabled={lines.length === 0}
-            className="mt-4 w-full bg-black py-3 text-xs uppercase tracking-[0.18em] text-white disabled:opacity-40"
-          >
-            {t.shop.checkout}
-          </button>
-          <p className="mt-3 text-xs text-neutral-500">{t.shop.demo}</p>
-        </div>
+        {paying ? (
+          <CheckoutPanel locale={locale} t={t} lines={lines} total={total} onBack={() => setPaying(false)} />
+        ) : (
+          <div className="border-t border-neutral-200 px-6 py-5">
+            <p className="flex justify-between text-sm">
+              <span className="uppercase tracking-[0.18em]">{t.shop.total}</span>
+              <span>{formatBoth(locale, total)}</span>
+            </p>
+            <button
+              type="button"
+              disabled={lines.length === 0}
+              onClick={() => setPaying(true)}
+              className="mt-4 w-full bg-black py-3 text-xs uppercase tracking-[0.18em] text-white disabled:opacity-40"
+            >
+              {t.shop.checkout}
+            </button>
+            <p className="mt-3 text-xs text-neutral-500">{t.shop.demo}</p>
+          </div>
+        )}
       </aside>
     </div>
   );
