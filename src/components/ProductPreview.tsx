@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { isPortrait, thumbOf, type ProductId, type StickerShape, type TshirtColor } from "@/lib/shop";
+import { isPortrait, ratioOf, thumbOf, type ProductId, type StickerShape, type TshirtColor } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
 
@@ -113,7 +113,7 @@ export default function ProductPreview({
             <FramedArt
               image={src}
               frame="oak"
-              ratio={isPortrait(image) ? "2 / 3" : "3 / 2"}
+              ratio={(image && ratioOf(image)) || (isPortrait(image) ? "2 / 3" : "3 / 2")}
               frameWidth={12}
               matWidth={18}
               sizes="480px"

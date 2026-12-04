@@ -1,3 +1,4 @@
+import workSizes from "./work-sizes.json";
 import { asset, SITE } from "./site";
 
 /** 600px WebP variant for grids, carousels and the cart (full-size is ~1000px). */
@@ -142,6 +143,12 @@ export function featuredItems(): CatalogItem[] {
 export const getItem = (slug: string) => CATALOG.find((i) => i.slug === slug);
 /** True when the image belongs to a portrait-oriented artwork. */
 export const isPortrait = (image: string | null) => !!image && !!WORKS.find((w) => w.image === image.replace("/works/thumbs/", "/works/"))?.portrait;
+/** CSS aspect-ratio ("w / h") of the artwork behind an image, from the master dimensions. */
+export const ratioOf = (image: string): string | undefined => {
+  const name = image.split("/").pop()?.replace(/\.webp$/, "") ?? "";
+  const size = (workSizes as unknown as Record<string, [number, number]>)[name];
+  return size ? `${size[0]} / ${size[1]}` : undefined;
+};
 export const getWork = (id: string | null) => WORKS.find((w) => w.id === id);
 export const getProduct = (id: ProductId) => PRODUCTS.find((p) => p.id === id)!;
 export const fromPrice = (id: ProductId) => Math.min(...getProduct(id).prices);
