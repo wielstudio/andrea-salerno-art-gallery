@@ -8,6 +8,7 @@ import { collectionCover, collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { asset } from "@/lib/site";
+import CollectionBlink from "@/components/CollectionBlink";
 import PatreonBanner from "@/components/PatreonBanner";
 import ProductPreview from "@/components/ProductPreview";
 import { featuredItems, formatPrice, fromPrice, getWork, thumbOf } from "@/lib/shop";
@@ -65,36 +66,21 @@ export default async function Home({ params }: Props) {
             {t.home.all}
           </Link>
         </div>
-        <div className="mt-10 space-y-6">
-          {[false, true].map((reverse) => {
-            const order = reverse ? [...t.collections.items.keys()].reverse() : [...t.collections.items.keys()];
-            return (
-              <Marquee key={String(reverse)} reverse={reverse} duration={reverse ? 55 : 45}>
-                {order.map((i) => {
-                  const item = t.collections.items[i];
-                  return (
-                    <li key={item.title} className="w-56 shrink-0 sm:w-64">
-                      <Link href={collectionPath(locale, i)} className="group block">
-                        <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
-                          <Image
-                            src={thumbOf(collectionCover(i).image)}
-                            alt={`${item.title} — ${collectionCover(i).title}`}
-                            fill
-                            sizes="256px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <h3 className="mt-3 text-sm uppercase tracking-[0.18em] transition-opacity group-hover:opacity-60">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-neutral-500">{item.year}</p>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </Marquee>
-            );
-          })}
+        <div className="mt-10 space-y-10">
+          {[0, 4].map((offset) => (
+            <CollectionBlink
+              key={offset}
+              offset={offset}
+              label={t.home.featured}
+              items={[...t.collections.items.keys()].map((i) => ({
+                href: collectionPath(locale, i),
+                title: t.collections.items[i].title,
+                year: String(t.collections.items[i].year),
+                image: thumbOf(collectionCover(i).image),
+                alt: `${t.collections.items[i].title} — ${collectionCover(i).title}`,
+              }))}
+            />
+          ))}
         </div>
       </section>
 
