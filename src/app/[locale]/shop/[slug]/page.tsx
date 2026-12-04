@@ -48,7 +48,7 @@ export default async function Page({ params }: Props) {
     "@type": "Product",
     name: info.title,
     description: info.description,
-    image: info.work ? `${SITE.url}${info.work.image}` : `${SITE.url}/hero.jpg`,
+    image: info.work ? `${SITE.url}${info.work.image}` : `${SITE.url}/hero-collage.jpg`,
     brand: { "@type": "Brand", name: SITE.name },
     offers: {
       "@type": "Offer",

@@ -39,7 +39,7 @@ export default async function LocaleLayout({
     "@type": "ArtGallery",
     name: SITE.name,
     url: `${SITE.url}/${locale}`,
-    image: `${SITE.url}/hero.jpg`,
+    image: `${SITE.url}/hero-collage.jpg`,
     email: SITE.email,
     sameAs: [SITE.patreon, SITE.x],
     inLanguage: locale,

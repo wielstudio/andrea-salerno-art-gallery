@@ -28,24 +28,24 @@ export default async function Home({ params }: Props) {
 
   return (
     <>
-      <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-neutral-900">
+      <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-[#e4dfd2]">
         <Image
-          src="/hero.jpg"
+          src="/hero-collage.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/30" />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 text-white">
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#e4dfd2]/90 via-[#e4dfd2]/40 to-transparent" />
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 text-black">
           <p className="animate-rise text-xs uppercase tracking-[0.3em]">{t.home.heroKicker}</p>
           <h1 className="animate-rise mt-4 max-w-3xl [animation-delay:120ms] text-4xl font-light leading-tight md:text-6xl">
             {t.home.heroTitle}
           </h1>
           <Link
             href={`/${locale}/collections`}
-            className="animate-rise mt-8 w-fit border border-white [animation-delay:240ms] px-6 py-3 text-xs uppercase tracking-[0.18em] transition-colors hover:bg-white hover:text-black"
+            className="animate-rise mt-8 w-fit border border-black [animation-delay:240ms] px-6 py-3 text-xs uppercase tracking-[0.18em] transition-colors hover:bg-black hover:text-white"
           >
             {t.home.heroCta}
           </Link>
