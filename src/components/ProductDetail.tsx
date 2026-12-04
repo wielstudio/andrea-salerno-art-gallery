@@ -26,6 +26,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
   const texts = t.shop.products[item.productId];
   const price = product.prices[variant] ?? product.prices[0];
   const isSubscription = item.productId === "subscription";
+  const isCommission = item.productId === "commission";
 
   function onAdd() {
     add({ workId: item.workId, productId: item.productId, variant });
@@ -77,7 +78,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <p className="text-2xl font-light">
-              {formatPrice(locale, price)}
+              {isCommission && `${t.shop.from} `}{formatPrice(locale, price)}
               {isSubscription && <span className="text-sm text-neutral-500"> {t.shop.perMonth}</span>}
             </p>
             {isSubscription ? (
@@ -89,6 +90,13 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
               >
                 {t.shop.banner.cta}
               </a>
+            ) : isCommission ? (
+              <Link
+                href={`/${locale}/contact`}
+                className="bg-black px-8 py-3 text-xs uppercase tracking-[0.18em] text-white hover:opacity-80"
+              >
+                {t.shop.quote}
+              </Link>
             ) : (
               <button
                 type="button"
@@ -102,7 +110,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
               {flash && t.shop.added}
             </p>
           </div>
-          <p className="mt-6 text-xs text-neutral-500">{t.shop.demo}</p>
+          <p className="mt-6 text-xs text-neutral-500">{isCommission ? t.shop.quoteNote : t.shop.demo}</p>
 
           {work && (
             <>

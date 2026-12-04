@@ -20,6 +20,7 @@ export const PRODUCTS = [
   { id: "tshirt", prices: [32, 32, 32, 32] },
   { id: "tote", prices: [24] },
   { id: "wallpaper", prices: [3, 3, 5] },
+  { id: "commission", prices: [120, 280, 560] },
   { id: "giftcard", prices: [25, 50, 100, 250] },
   { id: "subscription", prices: [5, 15, 40] },
 ] as const;
@@ -27,8 +28,8 @@ export const PRODUCTS = [
 export type ProductId = (typeof PRODUCTS)[number]["id"];
 
 /** Product kinds that are printed on an artwork; gift cards and subscriptions are standalone. */
-export type StandaloneId = "giftcard" | "subscription";
-export const isStandalone = (id: ProductId): id is StandaloneId => id === "giftcard" || id === "subscription";
+export type StandaloneId = "giftcard" | "subscription" | "commission";
+export const isStandalone = (id: ProductId): id is StandaloneId => id === "giftcard" || id === "subscription" || id === "commission";
 
 export type CatalogItem = { slug: string; productId: ProductId; workId: string | null };
 
@@ -36,6 +37,7 @@ export const CATALOG: CatalogItem[] = [
   ...PRODUCTS.filter((p) => !isStandalone(p.id)).flatMap((p) =>
     WORKS.map((w) => ({ slug: `${p.id}-${w.id}`, productId: p.id as ProductId, workId: w.id as string | null })),
   ),
+  { slug: "commissioned-art", productId: "commission", workId: null },
   { slug: "gift-card", productId: "giftcard", workId: null },
   { slug: "patreon-subscription", productId: "subscription", workId: null },
 ];

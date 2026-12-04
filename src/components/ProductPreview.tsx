@@ -76,6 +76,16 @@ export default function ProductPreview({
           </div>
         </div>
       );
+    case "commission":
+      return (
+        <div className="flex aspect-[4/5] w-3/4 flex-col items-center justify-center gap-3 border border-dashed border-neutral-500 bg-white p-6 text-center shadow-lg">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8 fill-none stroke-current" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z" />
+            <path d="M14.5 6.5l3 3" />
+          </svg>
+          <span className="text-[10px] uppercase tracking-[0.3em]">1 / 1</span>
+        </div>
+      );
     case "giftcard":
       return (
         <div className="flex aspect-[1.6/1] w-3/4 flex-col justify-between bg-black p-5 text-white shadow-xl">
