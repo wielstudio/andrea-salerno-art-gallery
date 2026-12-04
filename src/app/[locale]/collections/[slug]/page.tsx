@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import { COLLECTION_SLUGS, collectionCover, seriesOf } from "@/lib/collections";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { breadcrumbJsonLd, collectionDetailJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 import { mainSlug, thumbOf } from "@/lib/shop";
 import { SITE } from "@/lib/site";
@@ -39,6 +41,21 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-7xl px-6 pb-12 pt-28">
+      <JsonLd
+        data={[
+          collectionDetailJsonLd(
+            locale,
+            slug,
+            item.title,
+            item.text,
+            series.map((s) => s.work),
+          ),
+          breadcrumbJsonLd(locale, [
+            { name: c.title, path: "collections" },
+            { name: item.title, path: `collections/${slug}` },
+          ]),
+        ]}
+      />
       <Link href={`/${locale}/collections`} className="text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black">
         ← {c.back}
       </Link>

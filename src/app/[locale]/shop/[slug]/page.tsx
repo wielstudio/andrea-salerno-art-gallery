@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import ProductDetail from "@/components/ProductDetail";
 import { getDictionary, isLocale, locales, type Locale } from "@/lib/i18n";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
-import { CATALOG, fromPrice, getItem, getWork, skuOf } from "@/lib/shop";
+import { CATALOG, getItem, getWork } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -46,26 +48,17 @@ export default async function Page({ params }: Props) {
   if (!info) notFound();
   const t = getDictionary(locale);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: info.title,
-    description: info.description,
-    image: info.work ? `${SITE.origin}${info.work.image}` : `${SITE.url}/hero-paper.jpg`,
-    sku: skuOf(info.item.productId, info.item.workId),
-    brand: { "@type": "Brand", name: SITE.name },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "USD",
-      price: fromPrice(info.item.productId),
-      availability: "https://schema.org/InStock",
-      url: `${SITE.url}/${locale}/shop/${slug}`,
-    },
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd
+        data={[
+          productJsonLd(locale, info.item, info.title, info.description, t),
+          breadcrumbJsonLd(locale, [
+            { name: t.shop.title, path: "shop" },
+            { name: info.title, path: `shop/${slug}` },
+          ]),
+        ]}
+      />
       <ProductDetail locale={locale} t={t} item={info.item} />
     </>
   );

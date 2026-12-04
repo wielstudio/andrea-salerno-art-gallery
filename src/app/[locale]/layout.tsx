@@ -7,7 +7,9 @@ import CartProvider from "@/components/CartProvider";
 import CartDrawerLazy from "@/components/CartDrawerLazy";
 import BackToTop from "@/components/BackToTop";
 import CookieNotice from "@/components/CookieNotice";
+import JsonLd from "@/components/JsonLd";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { siteGraphJsonLd } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import "../globals.css";
 
@@ -36,29 +38,10 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ArtGallery",
-    name: SITE.name,
-    url: `${SITE.url}/${locale}`,
-    image: `${SITE.url}/hero-paper.jpg`,
-    email: SITE.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE.location.city,
-      addressCountry: SITE.location.countryCode,
-    },
-    sameAs: [SITE.patreon, SITE.x, SITE.opensea, SITE.rarible],
-    inLanguage: locale,
-  };
-
   return (
     <html lang={locale} className={inter.variable}>
       <body className="flex min-h-screen flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteGraphJsonLd(locale)} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-black focus:px-4 focus:py-2 focus:text-white"

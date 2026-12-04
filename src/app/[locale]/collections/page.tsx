@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { collectionCover, collectionPath } from "@/lib/collections";
+import JsonLd from "@/components/JsonLd";
+import { COLLECTION_SLUGS, collectionCover, collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { breadcrumbJsonLd, collectionsListJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -23,6 +25,21 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-20">
+      <JsonLd
+        data={[
+          collectionsListJsonLd(
+            locale,
+            c.title,
+            c.description,
+            c.items.map((item, i) => ({
+              title: item.title,
+              path: `collections/${COLLECTION_SLUGS[i]}`,
+              image: collectionCover(i).image,
+            })),
+          ),
+          breadcrumbJsonLd(locale, [{ name: c.title, path: "collections" }]),
+        ]}
+      />
       <h1 className="text-4xl font-light">{c.title}</h1>
       <p className="mt-4 max-w-xl text-neutral-500">{c.intro}</p>
       <ul className="mt-14 grid gap-10 md:grid-cols-3">

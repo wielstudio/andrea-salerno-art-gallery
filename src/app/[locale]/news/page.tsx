@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { breadcrumbJsonLd, newsJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -20,6 +22,12 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-20">
+      <JsonLd
+        data={[
+          newsJsonLd(locale, c.title, c.description, c.items),
+          breadcrumbJsonLd(locale, [{ name: c.title, path: "news" }]),
+        ]}
+      />
       <h1 className="text-4xl font-light">{c.title}</h1>
       <p className="mt-4 text-neutral-500">{c.intro}</p>
       <ul className="mt-14 divide-y divide-neutral-200 border-y border-neutral-200">

@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import GalleryViewer, { type GalleryItem } from "@/components/GalleryViewer";
+import JsonLd from "@/components/JsonLd";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { breadcrumbJsonLd, galleryJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 import { WORKS, mainSlug, thumbOf, workCode } from "@/lib/shop";
 
@@ -34,6 +36,12 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-[1760px] px-6 py-20 lg:px-10">
+      <JsonLd
+        data={[
+          galleryJsonLd(locale, g.title, g.description, WORKS),
+          breadcrumbJsonLd(locale, [{ name: g.title, path: "gallery" }]),
+        ]}
+      />
       <h1 className="text-4xl font-light">{g.title}</h1>
       <p className="mt-4 max-w-2xl text-neutral-500">{g.intro}</p>
       <GalleryViewer

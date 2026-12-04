@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { aboutJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import PatreonIcon from "@/components/PatreonIcon";
 import { SITE } from "@/lib/site";
 
@@ -29,6 +31,12 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-20">
+      <JsonLd
+        data={[
+          aboutJsonLd(locale, c.title, c.description),
+          breadcrumbJsonLd(locale, [{ name: c.title, path: "about" }]),
+        ]}
+      />
       <h1 className="text-4xl font-light">{c.title}</h1>
       <p className="mt-8 leading-relaxed text-neutral-600">{c.body}</p>
 
