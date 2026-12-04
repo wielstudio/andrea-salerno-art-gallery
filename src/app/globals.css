@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --animate-page: page-in 0.6s var(--ease) both;
+  --animate-fade-in: fade-in 0.25s ease both;
+  --animate-fade-down: fade-down 0.3s var(--ease) both;
+  --animate-slide-in: slide-in 0.4s var(--ease) both;
+  --animate-rise: rise 0.8s var(--ease) both;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Transición suave para todo lo interactivo (hover, foco, estados activos). */
+a,
+button,
+input,
+textarea,
+select,
+[role="radio"] {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow, outline-color;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease);
+}
+
+button:not(:disabled):active,
+a[class*="border"]:active {
+  transform: scale(0.97);
+}
+
+/* Tarjetas con imagen: zoom suave al pasar el mouse. */
+.zoom-img img {
+  transition: transform 0.9s var(--ease);
+}
+.zoom-img:hover img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Seamless auto-scroll for <Marquee>: track holds two copies, so -50% loops exactly. */
+.marquee-track {
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}

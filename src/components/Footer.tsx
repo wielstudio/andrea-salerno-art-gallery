@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { NAV_ITEMS, type Dictionary, type Locale } from "@/lib/i18n";
+import { SITE } from "@/lib/site";
+
+export default function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
+  return (
+    <footer className="mt-24 border-t border-neutral-200">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+        <div>
+          <p className="text-lg font-light tracking-[0.2em] text-black">{SITE.brand}</p>
+          <p className="mt-3 text-sm text-neutral-500">{t.home.title}</p>
+        </div>
+
+        <nav aria-label={t.footer.sitemap}>
+          <ul className="space-y-2 text-sm text-neutral-600">
+            {NAV_ITEMS.map(({ slug, key }) => (
+              <li key={slug}>
+                <Link href={`/${locale}/${slug}`} className="hover:text-black">
+                  {t.nav[key]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex flex-col items-start gap-4 md:items-end">
+          <a
+            href={SITE.patreon}
+            target="_blank"
+            rel="noopener noreferrer me"
+            className="inline-flex items-center gap-2 bg-black px-5 py-3 text-xs uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-80"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
+              <circle cx="15" cy="9" r="6" />
+              <rect x="2" y="3" width="4" height="18" />
+            </svg>
+            {t.footer.support}
+          </a>
+          <a
+            href={SITE.x}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={t.footer.follow}
+            className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-black"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            {t.footer.follow}
+          </a>
+        </div>
+      </div>
+      <p className="border-t border-neutral-200 py-6 text-center text-xs text-neutral-500">
+        © {new Date().getFullYear()} {SITE.name}. {t.footer.rights}
+      </p>
+    </footer>
+  );
+}

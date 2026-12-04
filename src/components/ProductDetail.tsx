@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { useCart } from "./CartProvider";
+import ProductPreview from "./ProductPreview";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import {
+  CATALOG,
+  WORKS,
+  formatPrice,
+  getProduct,
+  getWork,
+  type CatalogItem,
+} from "@/lib/shop";
+import { SITE } from "@/lib/site";
+
+export default function ProductDetail({ locale, t, item }: { locale: Locale; t: Dictionary; item: CatalogItem }) {
+  const { add } = useCart();
+  const [variant, setVariant] = useState(0);
+  const [flash, setFlash] = useState(false);
+
+  const work = getWork(item.workId);
+  const product = getProduct(item.productId);
+  const texts = t.shop.products[item.productId];
+  const price = product.prices[variant] ?? product.prices[0];
+  const isSubscription = item.productId === "subscription";
+
+  function onAdd() {
+    add({ workId: item.workId, productId: item.productId, variant });
+    setFlash(true);
+    setTimeout(() => setFlash(false), 1800);
+  }
+
+  const sameProduct = (workId: string) => CATALOG.find((i) => i.productId === item.productId && i.workId === workId);
+  const sameWork = CATALOG.filter((i) => work && i.workId === work.id && i.productId !== item.productId);
+
+  return (
+    <div className="mx-auto max-w-7xl px-6 pb-12 pt-28">
+      <Link href={`/${locale}/shop`} className="text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black">
+        ← {t.shop.back}
+      </Link>
+
+      <div className="mt-8 grid gap-12 lg:grid-cols-2">
+        <div className="flex min-h-[420px] items-center justify-center bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
+          <ProductPreview productId={item.productId} image={work?.image ?? null} />
+        </div>
+
+        <div>
+          <h1 className="text-3xl font-light">{texts.name}</h1>
+          {work && (
+            <p className="mt-1 text-neutral-500">
+              {work.title} · {work.year}
+            </p>
+          )}
+          <p className="mt-6 text-sm text-neutral-600">{texts.desc}</p>
+
+          <h2 className="mt-10 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.variant}</h2>
+          <div className="mt-4 flex flex-wrap gap-3" role="radiogroup" aria-label={texts.name}>
+            {texts.variants.map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                role="radio"
+                aria-checked={i === variant}
+                onClick={() => setVariant(i)}
+                className={`border px-4 py-2 text-sm ${
+                  i === variant ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
+                }`}
+              >
+                {label} · {formatPrice(locale, product.prices[i])}
+                {isSubscription && ` ${t.shop.perMonth}`}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <p className="text-2xl font-light">
+              {formatPrice(locale, price)}
+              {isSubscription && <span className="text-sm text-neutral-500"> {t.shop.perMonth}</span>}
+            </p>
+            {isSubscription ? (
+              <a
+                href={SITE.patreon}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-black px-8 py-3 text-xs uppercase tracking-[0.18em] text-white hover:opacity-80"
+              >
+                {t.shop.banner.cta}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={onAdd}
+                className="bg-black px-8 py-3 text-xs uppercase tracking-[0.18em] text-white hover:opacity-80"
+              >
+                {t.shop.add}
+              </button>
+            )}
+            <p role="status" aria-live="polite" className="text-sm text-neutral-500">
+              {flash && t.shop.added}
+            </p>
+          </div>
+          <p className="mt-6 text-xs text-neutral-500">{t.shop.demo}</p>
+
+          {work && (
+            <>
+              <h2 className="mt-12 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.otherWorks}</h2>
+              <ul className="mt-4 grid grid-cols-6 gap-2">
+                {WORKS.map((w) => {
+                  const target = sameProduct(w.id);
+                  if (!target) return null;
+                  return (
+                    <li key={w.id}>
+                      <Link
+                        href={`/${locale}/shop/${target.slug}`}
+                        aria-label={w.title}
+                        aria-current={w.id === work.id ? "true" : undefined}
+                        className={`zoom-img relative block aspect-[4/5] overflow-hidden ${
+                          w.id === work.id ? "outline outline-2 outline-offset-2 outline-black" : "opacity-70 hover:opacity-100"
+                        }`}
+                      >
+                        <Image src={w.image} alt="" fill sizes="80px" className="object-cover" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <h2 className="mt-10 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.otherFormats}</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {sameWork.map((i) => (
+                  <li key={i.slug}>
+                    <Link
+                      href={`/${locale}/shop/${i.slug}`}
+                      className="block border border-neutral-300 px-3 py-2 text-sm hover:border-black"
+                    >
+                      {t.shop.categories[i.productId]}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

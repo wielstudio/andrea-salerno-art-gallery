@@ -1,0 +1,179 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import ProductPreview from "./ProductPreview";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import {
+  CATALOG,
+  MAX_PRICE,
+  PRODUCTS,
+  formatPrice,
+  fromPrice,
+  getProduct,
+  getWork,
+  type ProductId,
+} from "@/lib/shop";
+import { SITE } from "@/lib/site";
+
+type Category = "all" | ProductId;
+
+export default function ShopListing({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const [category, setCategory] = useState<Category>("all");
+  const [min, setMin] = useState(0);
+  const [max, setMax] = useState(MAX_PRICE);
+
+  const counts = useMemo(() => {
+    const c = new Map<ProductId, number>();
+    CATALOG.forEach((i) => c.set(i.productId, (c.get(i.productId) ?? 0) + 1));
+    return c;
+  }, []);
+
+  const items = useMemo(
+    () =>
+      CATALOG.filter((i) => {
+        if (category !== "all" && i.productId !== category) return false;
+        // keep the product if any of its variants falls inside the selected price range
+        return getProduct(i.productId).prices.some((p) => p >= min && p <= max);
+      }),
+    [category, min, max],
+  );
+
+  const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE;
+  const reset = () => {
+    setCategory("all");
+    setMin(0);
+    setMax(MAX_PRICE);
+  };
+
+  const f = t.shop.filters;
+  const pill = (active: boolean) =>
+    `flex w-full items-center justify-between px-3 py-2 text-left text-sm ${
+      active ? "bg-black text-white" : "text-neutral-600 hover:bg-neutral-100 hover:text-black"
+    }`;
+
+  return (
+    <div>
+      {/* Patreon subscription banner */}
+      <section
+        aria-labelledby="patreon-banner"
+        className="mb-12 flex flex-col items-start justify-between gap-6 bg-black px-8 py-10 text-white md:flex-row md:items-center"
+      >
+        <div className="max-w-xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-neutral-400">{t.shop.banner.kicker}</p>
+          <h2 id="patreon-banner" className="mt-2 text-2xl font-light">
+            {t.shop.banner.title}
+          </h2>
+          <p className="mt-2 text-sm text-neutral-300">{t.shop.banner.text}</p>
+        </div>
+        <a
+          href={SITE.patreon}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 border border-white px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-white hover:text-black"
+        >
+          {t.shop.banner.cta}
+        </a>
+      </section>
+
+      <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
+        <aside aria-label={f.products} className="space-y-10 lg:sticky lg:top-24 lg:self-start">
+          <div>
+            <h2 className="mb-3 text-xs uppercase tracking-[0.18em] text-neutral-500">{f.products}</h2>
+            <ul className="space-y-1">
+              <li>
+                <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={pill(category === "all")}>
+                  {f.all}
+                  <span className="text-xs opacity-60">{CATALOG.length}</span>
+                </button>
+              </li>
+              {PRODUCTS.map((p) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    aria-pressed={category === p.id}
+                    onClick={() => setCategory(p.id)}
+                    className={pill(category === p.id)}
+                  >
+                    {t.shop.categories[p.id]}
+                    <span className="text-xs opacity-60">{counts.get(p.id) ?? 0}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-3 text-xs uppercase tracking-[0.18em] text-neutral-500">{f.price}</h2>
+            <p className="mb-4 text-sm">
+              {formatPrice(locale, min)} – {formatPrice(locale, max)}
+            </p>
+            <label className="block text-xs text-neutral-500">
+              {f.min}
+              <input
+                type="range"
+                min={0}
+                max={MAX_PRICE}
+                step={5}
+                value={min}
+                onChange={(e) => setMin(Math.min(Number(e.target.value), max))}
+                className="mt-1 w-full accent-black"
+              />
+            </label>
+            <label className="mt-3 block text-xs text-neutral-500">
+              {f.max}
+              <input
+                type="range"
+                min={0}
+                max={MAX_PRICE}
+                step={5}
+                value={max}
+                onChange={(e) => setMax(Math.max(Number(e.target.value), min))}
+                className="mt-1 w-full accent-black"
+              />
+            </label>
+          </div>
+
+          {dirty && (
+            <button type="button" onClick={reset} className="text-xs uppercase tracking-[0.18em] text-neutral-500 underline underline-offset-4 hover:text-black">
+              {f.clear}
+            </button>
+          )}
+        </aside>
+
+        <section aria-label={t.shop.title}>
+          <p role="status" aria-live="polite" className="mb-6 text-sm text-neutral-500">
+            {items.length} {f.results}
+          </p>
+          {items.length === 0 ? (
+            <p className="py-16 text-neutral-500">{f.none}</p>
+          ) : (
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
+              {items.map((item) => {
+                const work = getWork(item.workId);
+                const product = t.shop.products[item.productId];
+                return (
+                  <li key={item.slug} className="animate-fade-in">
+                    <Link href={`/${locale}/shop/${item.slug}`} className="group block">
+                      <div className="flex aspect-square items-center justify-center overflow-hidden bg-neutral-100 transition-colors duration-500 group-hover:bg-neutral-200">
+                        <div className="flex w-full items-center justify-center transition-transform duration-700 group-hover:scale-105">
+                          <ProductPreview productId={item.productId} image={work?.image ?? null} compact />
+                        </div>
+                      </div>
+                      <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">{product.name}</h3>
+                      {work && <p className="text-xs text-neutral-500">{work.title}</p>}
+                      <p className="mt-1 text-sm">
+                        {t.shop.from} {formatPrice(locale, fromPrice(item.productId))}
+                        {item.productId === "subscription" && ` ${t.shop.perMonth}`}
+                      </p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,46 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getDictionary, isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { WORKS } from "@/lib/shop";
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const { collections } = getDictionary(locale);
+  return pageMetadata(locale, "collections", collections.title, collections.description);
+}
+
+export default async function Page({ params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const c = getDictionary(locale).collections;
+
+  return (
+    <div className="mx-auto max-w-7xl px-6 py-20">
+      <h1 className="text-4xl font-light">{c.title}</h1>
+      <p className="mt-4 max-w-xl text-neutral-500">{c.intro}</p>
+      <ul className="mt-14 grid gap-10 md:grid-cols-3">
+        {c.items.map((item, i) => (
+          <li key={item.title}>
+            <div className="zoom-img relative aspect-[4/5] overflow-hidden bg-neutral-100">
+              <Image
+                src={WORKS[i].image}
+                alt={`${item.title} — ${WORKS[i].title}`}
+                fill
+                sizes="(min-width:768px) 33vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <h2 className="mt-4 text-sm uppercase tracking-[0.18em]">{item.title}</h2>
+            <p className="text-sm text-neutral-500">{item.year}</p>
+            <p className="mt-2 text-sm text-neutral-600">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

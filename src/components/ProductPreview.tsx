@@ -1,0 +1,83 @@
+import Image from "next/image";
+import type { ProductId } from "@/lib/shop";
+import { SITE } from "@/lib/site";
+
+/** CSS mockup of each product with the artwork applied. `compact` shrinks fixed-size mockups for cards. */
+export default function ProductPreview({
+  productId,
+  image,
+  compact = false,
+}: {
+  productId: ProductId;
+  image: string | null;
+  compact?: boolean;
+}) {
+  const art = image ? (
+    <Image src={image} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+  ) : null;
+  const scale = compact ? "scale-[0.62]" : "";
+
+  switch (productId) {
+    case "print":
+      return (
+        <div className="relative aspect-[4/5] w-3/4 border-[12px] border-white bg-white shadow-xl ring-1 ring-neutral-300">
+          <div className="relative h-full w-full">{art}</div>
+        </div>
+      );
+    case "download":
+      return (
+        <div className="relative aspect-[4/5] w-3/4 shadow-lg">
+          {art}
+          <span className="absolute bottom-2 right-2 bg-black px-2 py-1 text-[10px] uppercase tracking-widest text-white">
+            300 DPI
+          </span>
+        </div>
+      );
+    case "sticker":
+      return (
+        <div className="relative aspect-square w-1/2 rotate-[-4deg] overflow-hidden rounded-2xl border-[6px] border-white shadow-lg ring-1 ring-neutral-300">
+          {art}
+        </div>
+      );
+    case "mug":
+      return (
+        <div className={`relative flex items-center ${scale}`}>
+          <div className="relative h-48 w-44 overflow-hidden rounded-b-3xl rounded-t-md bg-white shadow-lg ring-1 ring-neutral-300">
+            {art}
+          </div>
+          <div className="-ml-1 h-24 w-12 rounded-r-full border-[10px] border-l-0 border-neutral-200" />
+        </div>
+      );
+    case "tshirt":
+      return (
+        <div
+          className={`relative flex h-72 w-64 items-start justify-center bg-neutral-900 [clip-path:polygon(25%_0,38%_6%,62%_6%,75%_0,100%_18%,86%_36%,76%_30%,76%_100%,24%_100%,24%_30%,14%_36%,0_18%)] ${scale}`}
+        >
+          <div className="relative mt-16 h-28 w-24 overflow-hidden">{art}</div>
+        </div>
+      );
+    case "tote":
+      return (
+        <div className={`relative flex flex-col items-center ${scale}`}>
+          <div className="-mb-1 h-16 w-24 rounded-t-full border-[6px] border-b-0 border-[#d8cfc0]" />
+          <div className="relative flex h-60 w-52 items-center justify-center bg-[#eadfce] shadow-lg">
+            <div className="relative h-32 w-28 overflow-hidden">{art}</div>
+          </div>
+        </div>
+      );
+    case "giftcard":
+      return (
+        <div className="flex aspect-[1.6/1] w-3/4 flex-col justify-between bg-black p-5 text-white shadow-xl">
+          <span className="text-xs font-light tracking-[0.2em]">{SITE.brand}</span>
+          <span className="text-[10px] uppercase tracking-[0.3em]">Gift card</span>
+        </div>
+      );
+    case "subscription":
+      return (
+        <div className="flex aspect-[1.6/1] w-3/4 flex-col justify-between border border-black bg-white p-5 shadow-xl">
+          <span className="text-xs font-light tracking-[0.2em]">{SITE.brand}</span>
+          <span className="text-[10px] uppercase tracking-[0.3em]">Patreon</span>
+        </div>
+      );
+  }
+}
