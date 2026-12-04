@@ -90,8 +90,8 @@ export default function ProductPreview({
       );
     case "original":
       return (
-        <div className="w-3/4">
-          {src && <FramedArt image={src} frame="oak" frameWidth={12} matWidth={18} sizes="320px" />}
+        <div className="w-5/6">
+          {src && <FramedArt image={src} frame="oak" ratio="3 / 2" frameWidth={12} matWidth={18} sizes="480px" />}
         </div>
       );
     case "xmascard":
