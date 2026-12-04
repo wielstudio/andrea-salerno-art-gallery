@@ -20,6 +20,7 @@ function sortItems(list: typeof CATALOG, sort: Sort) {
   return [...list].sort((x, y) => dir * (fromPrice(x.productId) - fromPrice(y.productId)));
 }
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { SITE } from "@/lib/site";
 import {
   CATALOG,
   MAX_PRICE,
@@ -221,7 +222,12 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
                     <Link href={`/${locale}/shop/${item.slug}`} className="group block">
                       <div className="flex aspect-square items-center justify-center overflow-hidden bg-neutral-100 transition-colors duration-500 group-hover:bg-neutral-200">
                         <div className="flex w-full items-center justify-center transition-transform duration-700 group-hover:scale-105">
-                          <ProductPreview productId={item.productId} image={work?.image ?? null} compact />
+                          <ProductPreview
+                            productId={item.productId}
+                            image={work?.image ?? null}
+                            alt={work ? `${product.name} — ${work.title} (${SITE.artist})` : `${product.name} — ${SITE.artist}`}
+                            compact
+                          />
                         </div>
                       </div>
                       <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">{product.name}</h3>

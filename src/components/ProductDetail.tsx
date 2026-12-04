@@ -58,7 +58,13 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
 
       <div className="mt-8 grid gap-12 lg:grid-cols-2">
         <HoverZoom className="min-h-[420px] bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
-          <ProductPreview productId={item.productId} image={work?.image ?? null} shape={shape} color={color} />
+          <ProductPreview
+            productId={item.productId}
+            image={work?.image ?? null}
+            alt={work ? `${texts.name} — ${work.title} (${SITE.artist})` : `${texts.name} — ${SITE.artist}`}
+            shape={shape}
+            color={color}
+          />
         </HoverZoom>
 
         <div>

@@ -106,7 +106,16 @@ export default async function Home({ params }: Props) {
                 <li key={item.slug} className="w-52 shrink-0 sm:w-60">
                   <Link href={`/${locale}/shop/${item.slug}`} className="group block">
                     <HoverZoom className="aspect-square bg-neutral-100">
-                      <ProductPreview productId={item.productId} image={work?.image ?? null} compact />
+                      <ProductPreview
+                        productId={item.productId}
+                        image={work?.image ?? null}
+                        alt={
+                          work
+                            ? `${t.shop.products[item.productId].name} — ${work.title} (${SITE.artist})`
+                            : `${t.shop.products[item.productId].name} — ${SITE.artist}`
+                        }
+                        compact
+                      />
                     </HoverZoom>
                     <h3 className="mt-3 text-sm transition-opacity group-hover:opacity-60">
                       {t.shop.products[item.productId].name}

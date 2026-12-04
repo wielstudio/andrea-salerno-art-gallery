@@ -7,18 +7,23 @@ import FramedArt from "./FramedArt";
 export default function ProductPreview({
   productId,
   image,
+  alt = "",
   compact = false,
   shape = "square",
   color = "black",
 }: {
   productId: ProductId;
   image: string | null;
+  alt?: string;
   compact?: boolean;
   shape?: StickerShape;
   color?: TshirtColor;
 }) {
   const src = image && compact ? thumbOf(image) : image;
   const art = src ? (
+    <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+  ) : null;
+  const artDecorative = src ? (
     <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
   ) : null;
   const scale = compact ? "scale-[0.62]" : "";
@@ -92,7 +97,7 @@ export default function ProductPreview({
             {art}
           </div>
           <div className="relative aspect-[9/19] w-20 overflow-hidden rounded-xl border-[4px] border-neutral-900 bg-neutral-900 shadow-xl">
-            {art}
+            {artDecorative}
           </div>
         </div>
       );
@@ -101,7 +106,7 @@ export default function ProductPreview({
         <div className="grid aspect-[3/4] w-2/3 grid-cols-3 gap-2 bg-white p-3 shadow-lg ring-1 ring-neutral-300">
           {Array.from({ length: 12 }, (_, i) => (
             <span key={i} className="relative overflow-hidden rounded-lg bg-neutral-200">
-              {src && <Image src={src} alt="" fill sizes="60px" className="object-cover" />}
+              {src && <Image src={src} alt={i === 0 ? alt : ""} fill sizes="60px" className="object-cover" />}
             </span>
           ))}
         </div>
@@ -112,6 +117,7 @@ export default function ProductPreview({
           {src && (
             <FramedArt
               image={src}
+              alt={alt}
               frame="oak"
               ratio={(image && ratioOf(image)) || (isPortrait(image) ? "2 / 3" : "3 / 2")}
               frameWidth={12}
