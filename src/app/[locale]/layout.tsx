@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CartProvider from "@/components/CartProvider";
-import CartDrawer from "@/components/CartDrawer";
+import CartDrawerLazy from "@/components/CartDrawerLazy";
 import BackToTop from "@/components/BackToTop";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
@@ -66,7 +66,7 @@ export default async function LocaleLayout({
         </a>
         <CartProvider>
           <Nav locale={locale} t={t} />
-          <CartDrawer locale={locale} t={t} />
+          <CartDrawerLazy locale={locale} t={t} />
           <main id="main" className="flex-1">
             {children}
           </main>

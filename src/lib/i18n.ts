@@ -117,6 +117,7 @@ const dictionaries = {
         results: "resultados",
         none: "No hay productos en este rango de precio.",
         clear: "Limpiar filtros",
+        more: "Cargar más",
       },
       categories: {
         print: "Impresiones",
@@ -324,6 +325,7 @@ const dictionaries = {
         results: "results",
         none: "No products in this price range.",
         clear: "Clear filters",
+        more: "Load more",
       },
       categories: {
         print: "Prints",

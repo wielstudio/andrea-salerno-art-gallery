@@ -1,9 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ProductPreview from "./ProductPreview";
-import StickerSheetBuilder from "./StickerSheetBuilder";
+// Loaded only when the Stickers category is opened.
+const StickerSheetBuilder = dynamic(() => import("./StickerSheetBuilder"));
+
+const PAGE_SIZE = 24;
 import type { Dictionary, Locale } from "@/lib/i18n";
 import {
   CATALOG,
@@ -42,6 +46,25 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
       }),
     [category, min, max, digitalOnly],
   );
+
+  const filterKey = `${category}|${min}|${max}|${digitalOnly}`;
+  const [window_, setWindow] = useState({ key: filterKey, limit: PAGE_SIZE });
+  const limit = window_.key === filterKey ? window_.limit : PAGE_SIZE;
+  const visible = items.slice(0, limit);
+  const hasMore = items.length > limit;
+  const sentinel = useRef<HTMLLIElement | null>(null);
+
+  // Infinite scroll: reveal the next batch when the sentinel nears the viewport.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !hasMore) return;
+    const io = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setWindow({ key: filterKey, limit: limit + PAGE_SIZE }),
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, limit, filterKey]);
 
   const dirty = category !== "all" || min !== 0 || max !== MAX_PRICE || digitalOnly;
   const reset = () => {
@@ -175,13 +198,13 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
         <section aria-label={t.shop.title}>
           {category === "sticker" && <StickerSheetBuilder locale={locale} t={t} />}
           <p role="status" aria-live="polite" className="mb-6 text-sm text-neutral-500">
-            {items.length} {f.results}
+            {visible.length} / {items.length} {f.results}
           </p>
           {items.length === 0 ? (
             <p className="py-16 text-neutral-500">{f.none}</p>
           ) : (
             <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
-              {items.map((item) => {
+              {visible.map((item) => {
                 const work = getWork(item.workId);
                 const product = t.shop.products[item.productId];
                 return (
@@ -202,6 +225,17 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
                   </li>
                 );
               })}
+              {hasMore && (
+                <li ref={sentinel} className="col-span-full flex justify-center py-6">
+                  <button
+                    type="button"
+                    onClick={() => setWindow({ key: filterKey, limit: limit + PAGE_SIZE })}
+                    className="border border-black px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-black hover:text-white"
+                  >
+                    {f.more} ({items.length - limit})
+                  </button>
+                </li>
+              )}
             </ul>
           )}
         </section>
