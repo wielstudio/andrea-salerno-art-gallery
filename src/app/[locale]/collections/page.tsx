@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
+import SignatureWatermark from "@/components/SignatureWatermark";
 import { COLLECTION_SLUGS, collectionCover, collectionPath } from "@/lib/collections";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { breadcrumbJsonLd, collectionsListJsonLd } from "@/lib/jsonld";
@@ -54,6 +55,7 @@ export default async function Page({ params }: Props) {
                   sizes="(min-width:768px) 33vw, 100vw"
                   className="object-cover"
                 />
+                <SignatureWatermark size="md" />
               </div>
               <h2 className="mt-4 text-sm uppercase tracking-[0.18em] transition-opacity group-hover:opacity-60">{item.title}</h2>
               <p className="text-sm text-neutral-500">{item.year}</p>

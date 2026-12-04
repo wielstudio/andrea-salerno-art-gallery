@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import SignatureWatermark from "./SignatureWatermark";
 
 export type GalleryItem = {
   id: string;
@@ -103,6 +104,7 @@ export default function GalleryViewer({ items, labels }: { items: GalleryItem[];
                 sizes="(min-width:1024px) 440px, (min-width:640px) 50vw, 100vw"
                 className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
               />
+              <SignatureWatermark size="md" className="bottom-4 left-4" />
             </button>
             <p className="mt-2 text-xs text-neutral-700">
               {w.title} <span className="ml-1 font-mono text-[11px] text-neutral-400">{w.code}</span>
@@ -144,6 +146,7 @@ export default function GalleryViewer({ items, labels }: { items: GalleryItem[];
 
           <div className="relative min-h-0 flex-1">
             <Image key={item.id} src={item.full} alt={item.title} fill sizes="100vw" priority className="animate-fade-in object-contain px-4 pb-4" />
+            <SignatureWatermark size="lg" />
             <button type="button" aria-label={labels.prev} onClick={() => step(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 px-4 py-6 text-3xl text-white/70 hover:text-white">
               ‹
             </button>

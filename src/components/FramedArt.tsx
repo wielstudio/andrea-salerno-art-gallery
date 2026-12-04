@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SignatureWatermark from "./SignatureWatermark";
 
 export type FrameStyle = "none" | "black" | "white" | "oak" | "walnut" | "gold";
 
@@ -51,6 +52,7 @@ export default function FramedArt({
     return (
       <div className="relative w-full shadow-lg" style={{ aspectRatio: ratio }}>
         <Image src={image} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <SignatureWatermark size="sm" />
       </div>
     );
   }
@@ -110,6 +112,7 @@ export default function FramedArt({
       >
         <div className="relative w-full" style={{ aspectRatio: ratio }}>
           <Image src={image} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+          <SignatureWatermark size="sm" />
           {/* bevel + inner shadow drawn over the artwork's edges */}
           <span
             aria-hidden="true"

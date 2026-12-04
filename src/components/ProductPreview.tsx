@@ -2,6 +2,7 @@ import Image from "next/image";
 import { isPortrait, ratioOf, thumbOf, type ProductId, type StickerShape, type TshirtColor } from "@/lib/shop";
 import { asset, SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
+import SignatureWatermark from "./SignatureWatermark";
 
 /** CSS mockup of each product with the artwork applied. `compact` shrinks fixed-size mockups for cards. */
 export default function ProductPreview({
@@ -21,10 +22,16 @@ export default function ProductPreview({
 }) {
   const src = image && compact ? thumbOf(image) : image;
   const art = src ? (
-    <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+    <>
+      <Image src={src} alt={alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+      <SignatureWatermark size={compact ? "xs" : "sm"} />
+    </>
   ) : null;
   const artDecorative = src ? (
-    <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+    <>
+      <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+      <SignatureWatermark size="xs" />
+    </>
   ) : null;
   // Fixed-size mockups (mug, tee, tote...) are enlarged on the product page.
   const grow = compact ? "scale-[0.8]" : "scale-[1.5] lg:scale-[1.75]";
@@ -172,6 +179,7 @@ export default function ProductPreview({
               sizes="(min-width:1024px) 220px, 45vw"
               className="object-cover"
             />
+            <SignatureWatermark size={compact ? "xs" : "sm"} />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
           </div>
           <div className={`relative flex flex-1 flex-col items-center justify-center text-center ${compact ? "p-2.5" : "p-6"}`}>
@@ -213,6 +221,7 @@ export default function ProductPreview({
               sizes="(min-width:1024px) 220px, 45vw"
               className="object-cover"
             />
+            <SignatureWatermark size={compact ? "xs" : "sm"} />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10" />
           </div>
           <div className={`relative flex flex-1 flex-col items-center justify-center text-center ${compact ? "p-2.5" : "p-6"}`}>

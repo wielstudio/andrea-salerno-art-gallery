@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useCart } from "./CartProvider";
 import HoverZoom from "./HoverZoom";
 import ProductPreview from "./ProductPreview";
+import SignatureWatermark from "./SignatureWatermark";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import {
   CATALOG,
@@ -208,6 +209,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
                         }`}
                       >
                         <Image src={thumbOf(w.image)} alt="" fill sizes="80px" className="object-cover" />
+                        <SignatureWatermark size="xs" />
                       </Link>
                     </li>
                   );
