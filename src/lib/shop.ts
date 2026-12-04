@@ -17,6 +17,7 @@ export const PRODUCTS = [
   { id: "mug", prices: [18, 22] },
   { id: "tshirt", prices: [32, 32, 32, 32] },
   { id: "tote", prices: [24] },
+  { id: "wallpaper", prices: [3, 3, 5] },
   { id: "giftcard", prices: [25, 50, 100, 250] },
   { id: "subscription", prices: [5, 15, 40] },
 ] as const;

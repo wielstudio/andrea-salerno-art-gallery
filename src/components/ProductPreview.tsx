@@ -65,6 +65,17 @@ export default function ProductPreview({
           </div>
         </div>
       );
+    case "wallpaper":
+      return (
+        <div className={`relative flex items-end gap-4 ${scale}`}>
+          <div className="relative aspect-video w-60 overflow-hidden border-[5px] border-neutral-900 bg-neutral-900 shadow-xl">
+            {art}
+          </div>
+          <div className="relative aspect-[9/19] w-20 overflow-hidden rounded-xl border-[4px] border-neutral-900 bg-neutral-900 shadow-xl">
+            {art}
+          </div>
+        </div>
+      );
     case "giftcard":
       return (
         <div className="flex aspect-[1.6/1] w-3/4 flex-col justify-between bg-black p-5 text-white shadow-xl">
