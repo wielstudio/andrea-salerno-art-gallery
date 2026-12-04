@@ -22,7 +22,7 @@ export default function Marquee({
         }}
       >
         <ul className="flex gap-6">{children}</ul>
-        <ul className="flex gap-6" aria-hidden="true" inert>
+        <ul className="flex gap-6" aria-hidden="true">
           {children}
         </ul>
       </div>

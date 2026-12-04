@@ -71,7 +71,7 @@ export default async function Home({ params }: Props) {
           <h2 className="text-2xl font-light tracking-wide">{t.home.featured}</h2>
           <Link
             href={`/${locale}/collections`}
-            className="text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black"
+            className="relative z-10 inline-block py-1 text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black"
           >
             {t.home.all}
           </Link>
@@ -102,7 +102,7 @@ export default async function Home({ params }: Props) {
           </h2>
           <Link
             href={`/${locale}/shop`}
-            className="text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black"
+            className="relative z-10 inline-block py-1 text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black"
           >
             {t.home.all}
           </Link>
@@ -112,9 +112,9 @@ export default async function Home({ params }: Props) {
             {featuredItems().map((item) => {
               const work = getWork(item.workId);
               return (
-                <li key={item.slug} className="w-52 shrink-0 sm:w-60">
+                <li key={item.slug} className="w-60 shrink-0 sm:w-68 md:w-72">
                   <Link href={`/${locale}/shop/${item.slug}`} className="group block">
-                    <HoverZoom className="aspect-square bg-neutral-100">
+                    <HoverZoom scale={1.15} className="aspect-square bg-neutral-100">
                       <ProductPreview
                         productId={item.productId}
                         image={work?.image ?? null}
