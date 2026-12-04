@@ -51,13 +51,13 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
   const sameWork = CATALOG.filter((i) => work && i.workId === work.id && i.productId !== item.productId);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-12 pt-28">
+    <div className="mx-auto max-w-[1500px] px-6 pb-12 pt-28">
       <Link href={`/${locale}/shop`} className="text-xs uppercase tracking-[0.18em] text-neutral-500 hover:text-black">
         ← {t.shop.back}
       </Link>
 
-      <div className="mt-8 grid gap-12 lg:grid-cols-2">
-        <HoverZoom className="min-h-[420px] bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
+      <div className="mt-8 grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <HoverZoom className="min-h-[480px] bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[min(760px,calc(100vh-7rem))]">
           <ProductPreview
             productId={item.productId}
             image={work?.image ?? null}

@@ -26,7 +26,8 @@ export default function ProductPreview({
   const artDecorative = src ? (
     <Image src={src} alt="" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
   ) : null;
-  const scale = compact ? "scale-[0.62]" : "";
+  // Fixed-size mockups (mug, tee, tote...) are enlarged on the product page.
+  const grow = compact ? "scale-[0.8]" : "scale-[1.5] lg:scale-[1.75]";
 
   switch (productId) {
     case "print":
@@ -50,8 +51,8 @@ export default function ProductPreview({
         <div
           className={`rotate-[-4deg] bg-white p-[6px] shadow-[0_0_0_1.5px_rgba(0,0,0,0.35),0_8px_18px_rgba(0,0,0,0.22)] ${
             shape === "rect"
-              ? "aspect-[4/3] w-3/5 rounded-[13px_17px_14px_18px]"
-              : "aspect-square w-1/2 rounded-[15px_12px_17px_13px]"
+              ? "aspect-[4/3] w-3/4 rounded-[13px_17px_14px_18px]"
+              : "aspect-square w-3/5 rounded-[15px_12px_17px_13px]"
           }`}
         >
           <div className={`relative h-full w-full overflow-hidden ${shape === "rect" ? "rounded-[9px_12px_10px_13px]" : "rounded-[10px_8px_12px_9px]"}`}>
@@ -61,7 +62,7 @@ export default function ProductPreview({
       );
     case "mug":
       return (
-        <div className={`relative flex items-center ${scale}`}>
+        <div className={`relative flex items-center ${grow}`}>
           <div className="relative h-48 w-44 overflow-hidden rounded-b-3xl rounded-t-md bg-white shadow-lg ring-1 ring-neutral-300">
             {art}
           </div>
@@ -71,7 +72,7 @@ export default function ProductPreview({
     case "tshirt":
       return (
         // The wrapper carries the drop-shadow because clip-path would cut it off (keeps white tees visible).
-        <div className={`[filter:drop-shadow(0_1px_1.5px_rgba(0,0,0,0.35))_drop-shadow(0_8px_10px_rgba(0,0,0,0.12))] ${scale}`}>
+        <div className={`[filter:drop-shadow(0_1px_1.5px_rgba(0,0,0,0.35))_drop-shadow(0_8px_10px_rgba(0,0,0,0.12))] ${grow}`}>
           <div
             className={`relative flex h-72 w-64 items-start justify-center [clip-path:polygon(25%_0,38%_6%,62%_6%,75%_0,100%_18%,86%_36%,76%_30%,76%_100%,24%_100%,24%_30%,14%_36%,0_18%)] ${
               { black: "bg-neutral-900", white: "bg-white", gray: "bg-neutral-400" }[color]
@@ -83,7 +84,7 @@ export default function ProductPreview({
       );
     case "tote":
       return (
-        <div className={`relative flex flex-col items-center ${scale}`}>
+        <div className={`relative flex flex-col items-center ${grow}`}>
           <div className="-mb-1 h-16 w-24 rounded-t-full border-[6px] border-b-0 border-[#d8cfc0]" />
           <div className="relative flex h-60 w-52 items-center justify-center bg-[#eadfce] shadow-lg">
             <div className="relative h-32 w-28 overflow-hidden">{art}</div>
@@ -92,7 +93,7 @@ export default function ProductPreview({
       );
     case "wallpaper":
       return (
-        <div className={`relative flex items-end gap-4 ${scale}`}>
+        <div className={`relative flex items-end gap-4 ${grow}`}>
           <div className="relative aspect-video w-60 overflow-hidden border-[5px] border-neutral-900 bg-neutral-900 shadow-xl">
             {art}
           </div>
@@ -113,7 +114,7 @@ export default function ProductPreview({
       );
     case "original":
       return (
-        <div className={isPortrait(image) ? "w-1/2" : "w-5/6"}>
+        <div className={isPortrait(image) ? (compact ? "w-[68%]" : "w-3/5") : "w-[88%]"}>
           {src && (
             <FramedArt
               image={src}
@@ -130,18 +131,18 @@ export default function ProductPreview({
     case "xmascard":
       return (
         // The artwork is the whole card: edge to edge, no margin or caption.
-        <div className={`relative aspect-[5/7] w-1/2 overflow-hidden shadow-xl ring-1 ring-black/10 ${scale}`}>{art}</div>
+        <div className="relative aspect-[5/7] w-3/5 overflow-hidden shadow-xl ring-1 ring-black/10">{art}</div>
       );
     case "magnet":
       return (
-        <div className={`relative aspect-square w-1/2 overflow-hidden rounded-lg shadow-[0_6px_14px_rgba(0,0,0,.35)] ring-1 ring-black/10 ${scale}`}>
+        <div className="relative aspect-square w-3/5 overflow-hidden rounded-lg shadow-[0_6px_14px_rgba(0,0,0,.35)] ring-1 ring-black/10">
           {art}
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-white/35 via-transparent to-black/10" />
         </div>
       );
     case "lighter":
       return (
-        <div className={`flex flex-col items-center ${scale}`}>
+        <div className={`flex flex-col items-center ${grow}`}>
           <div className="h-10 w-16 rounded-t-md bg-gradient-to-r from-neutral-400 via-neutral-100 to-neutral-400 shadow" />
           <div className="relative h-44 w-16 overflow-hidden rounded-b-md shadow-lg ring-1 ring-black/10">
             {art}
