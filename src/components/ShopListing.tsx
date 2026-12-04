@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import ProductPreview from "./ProductPreview";
+import StickerSheetBuilder from "./StickerSheetBuilder";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import {
   CATALOG,
@@ -87,7 +88,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
                   <span className="text-xs opacity-60">{CATALOG.length}</span>
                 </button>
               </li>
-              {PRODUCTS.map((p) => (
+              {PRODUCTS.filter((p) => p.id !== "stickersheet").map((p) => (
                 <li key={p.id}>
                   <button
                     type="button"
@@ -142,6 +143,7 @@ export default function ShopListing({ locale, t }: { locale: Locale; t: Dictiona
         </aside>
 
         <section aria-label={t.shop.title}>
+          {category === "sticker" && <StickerSheetBuilder locale={locale} t={t} />}
           <p role="status" aria-live="polite" className="mb-6 text-sm text-neutral-500">
             {items.length} {f.results}
           </p>

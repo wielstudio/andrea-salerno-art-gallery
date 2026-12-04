@@ -76,6 +76,16 @@ export default function ProductPreview({
           </div>
         </div>
       );
+    case "stickersheet":
+      return (
+        <div className="grid aspect-[3/4] w-2/3 grid-cols-3 gap-2 bg-white p-3 shadow-lg ring-1 ring-neutral-300">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span key={i} className="relative overflow-hidden rounded-lg bg-neutral-200">
+              {image && <Image src={image} alt="" fill sizes="60px" className="object-cover" />}
+            </span>
+          ))}
+        </div>
+      );
     case "commission":
       return (
         <div className="flex aspect-[4/5] w-3/4 flex-col items-center justify-center gap-3 border border-dashed border-neutral-500 bg-white p-6 text-center shadow-lg">

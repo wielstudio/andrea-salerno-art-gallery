@@ -20,6 +20,7 @@ export const PRODUCTS = [
   { id: "tshirt", prices: [32, 32, 32, 32] },
   { id: "tote", prices: [24] },
   { id: "wallpaper", prices: [3, 3, 5] },
+  { id: "stickersheet", prices: [9, 14, 24] },
   { id: "commission", prices: [120, 280, 560] },
   { id: "giftcard", prices: [25, 50, 100, 250] },
   { id: "subscription", prices: [5, 15, 40] },
@@ -28,8 +29,11 @@ export const PRODUCTS = [
 export type ProductId = (typeof PRODUCTS)[number]["id"];
 
 /** Product kinds that are printed on an artwork; gift cards and subscriptions are standalone. */
-export type StandaloneId = "giftcard" | "subscription" | "commission";
-export const isStandalone = (id: ProductId): id is StandaloneId => id === "giftcard" || id === "subscription" || id === "commission";
+export type StandaloneId = "giftcard" | "subscription" | "commission" | "stickersheet";
+export const isStandalone = (id: ProductId): id is StandaloneId => id === "giftcard" || id === "subscription" || id === "commission" || id === "stickersheet";
+
+/** Sticker sheet sizes (same order as the `stickersheet` prices/variants). */
+export const SHEETS = [{ slots: 6 }, { slots: 12 }, { slots: 24 }] as const;
 
 export type CatalogItem = { slug: string; productId: ProductId; workId: string | null };
 
@@ -54,6 +58,8 @@ export type CartLine = {
   productId: ProductId;
   variant: number;
   qty: number;
+  /** Work ids chosen for a custom sticker sheet. */
+  works?: string[];
 };
 
 export function priceOf(productId: ProductId, variant: number): number {

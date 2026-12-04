@@ -47,7 +47,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
                   <Image src={work.image} alt="" width={64} height={80} className="h-20 w-16 object-cover" />
                 ) : (
                   <div className="flex h-20 w-16 items-center justify-center bg-black text-[9px] uppercase tracking-widest text-white">
-                    Gift
+                    {l.works ? "Sheet" : "Gift"}
                   </div>
                 )}
                 <div className="flex-1 text-sm">
@@ -55,6 +55,18 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
                   <p className="text-neutral-600">
                     {work ? `${product.name} · ` : ""}{product.variants[l.variant]}
                   </p>
+                  {l.works && (
+                    <ul className="mt-2 flex flex-wrap gap-1">
+                      {l.works.map((id, i) => {
+                        const w = WORKS.find((x) => x.id === id);
+                        return w ? (
+                          <li key={i}>
+                            <Image src={w.image} alt="" width={24} height={24} className="h-6 w-6 rounded object-cover" />
+                          </li>
+                        ) : null;
+                      })}
+                    </ul>
+                  )}
                   <p className="mt-1 text-neutral-500">
                     {l.qty} × {formatPrice(locale, priceOf(l.productId, l.variant))}
                   </p>
