@@ -56,7 +56,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
 
   const add = useCallback<CartCtx["add"]>(
     (line) => {
-      const key = `${line.workId}:${line.productId}:${line.variant}${line.shape ? `:${line.shape}` : ""}${line.works ? `:${line.works.join(",")}` : ""}`;
+      const key = `${line.workId}:${line.productId}:${line.variant}${line.shape ? `:${line.shape}` : ""}${line.color ? `:${line.color}` : ""}${line.works ? `:${line.works.join(",")}` : ""}`;
       write(
         lines.some((l) => l.key === key)
           ? lines.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l))

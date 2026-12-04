@@ -148,6 +148,8 @@ export const fromPrice = (id: ProductId) => Math.min(...getProduct(id).prices);
 export const MAX_PRICE = Math.max(...PRODUCTS.flatMap((p) => p.prices));
 
 export type StickerShape = "square" | "rect";
+export const TSHIRT_COLORS = ["black", "white", "gray"] as const;
+export type TshirtColor = (typeof TSHIRT_COLORS)[number];
 
 export type CartLine = {
   key: string; // workId:productId:variantIndex
@@ -157,6 +159,8 @@ export type CartLine = {
   qty: number;
   /** Die-cut shape, for single stickers only. */
   shape?: StickerShape;
+  /** T-shirt colour. */
+  color?: TshirtColor;
   /** Work ids chosen for a custom sticker sheet. */
   works?: string[];
 };

@@ -19,6 +19,8 @@ import {
   thumbOf,
   type CatalogItem,
   type StickerShape,
+  type TshirtColor,
+  TSHIRT_COLORS,
 } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 
@@ -27,18 +29,20 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
   const [variant, setVariant] = useState(0);
   const [flash, setFlash] = useState(false);
   const [shape, setShape] = useState<StickerShape>("square");
+  const [color, setColor] = useState<TshirtColor>("black");
 
   const work = getWork(item.workId);
   const product = getProduct(item.productId);
   const texts = t.shop.products[item.productId];
   const price = product.prices[variant] ?? product.prices[0];
   const isSubscription = item.productId === "subscription";
+  const isTshirt = item.productId === "tshirt";
   const isSticker = item.productId === "sticker";
   const isCommission = item.productId === "commission";
   const isPhysical = !["download", "wallpaper", "giftcard", "subscription"].includes(item.productId);
 
   function onAdd() {
-    add({ workId: item.workId, productId: item.productId, variant, ...(isSticker && { shape }) });
+    add({ workId: item.workId, productId: item.productId, variant, ...(isSticker && { shape }), ...(isTshirt && { color }) });
     setFlash(true);
     setTimeout(() => setFlash(false), 1800);
   }
@@ -54,7 +58,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
 
       <div className="mt-8 grid gap-12 lg:grid-cols-2">
         <HoverZoom className="min-h-[420px] bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
-          <ProductPreview productId={item.productId} image={work?.image ?? null} shape={shape} />
+          <ProductPreview productId={item.productId} image={work?.image ?? null} shape={shape} color={color} />
         </HoverZoom>
 
         <div>
@@ -87,6 +91,34 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
               </button>
             ))}
           </div>
+
+          {isTshirt && (
+            <>
+              <h2 className="mt-8 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.color.label}</h2>
+              <div className="mt-4 flex gap-3" role="radiogroup" aria-label={t.shop.color.label}>
+                {TSHIRT_COLORS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    role="radio"
+                    aria-checked={color === c}
+                    onClick={() => setColor(c)}
+                    className={`flex items-center gap-3 border px-4 py-2 text-sm ${
+                      color === c ? "border-black ring-1 ring-black" : "border-neutral-300 hover:border-black"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block h-4 w-4 rounded-full border border-neutral-400 ${
+                        { black: "bg-neutral-900", white: "bg-white", gray: "bg-neutral-400" }[c]
+                      }`}
+                    />
+                    {t.shop.color[c]}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
           {isSticker && (
             <>

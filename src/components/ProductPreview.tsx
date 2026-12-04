@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { isPortrait, thumbOf, type ProductId, type StickerShape } from "@/lib/shop";
+import { isPortrait, thumbOf, type ProductId, type StickerShape, type TshirtColor } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
 
@@ -9,11 +9,13 @@ export default function ProductPreview({
   image,
   compact = false,
   shape = "square",
+  color = "black",
 }: {
   productId: ProductId;
   image: string | null;
   compact?: boolean;
   shape?: StickerShape;
+  color?: TshirtColor;
 }) {
   const src = image && compact ? thumbOf(image) : image;
   const art = src ? (
@@ -63,10 +65,15 @@ export default function ProductPreview({
       );
     case "tshirt":
       return (
-        <div
-          className={`relative flex h-72 w-64 items-start justify-center bg-neutral-900 [clip-path:polygon(25%_0,38%_6%,62%_6%,75%_0,100%_18%,86%_36%,76%_30%,76%_100%,24%_100%,24%_30%,14%_36%,0_18%)] ${scale}`}
-        >
-          <div className="relative mt-16 h-28 w-24 overflow-hidden">{art}</div>
+        // The wrapper carries the drop-shadow because clip-path would cut it off (keeps white tees visible).
+        <div className={`[filter:drop-shadow(0_1px_1.5px_rgba(0,0,0,0.35))_drop-shadow(0_8px_10px_rgba(0,0,0,0.12))] ${scale}`}>
+          <div
+            className={`relative flex h-72 w-64 items-start justify-center [clip-path:polygon(25%_0,38%_6%,62%_6%,75%_0,100%_18%,86%_36%,76%_30%,76%_100%,24%_100%,24%_30%,14%_36%,0_18%)] ${
+              { black: "bg-neutral-900", white: "bg-white", gray: "bg-neutral-400" }[color]
+            }`}
+          >
+            <div className="relative mt-16 h-28 w-24 overflow-hidden">{art}</div>
+          </div>
         </div>
       );
     case "tote":

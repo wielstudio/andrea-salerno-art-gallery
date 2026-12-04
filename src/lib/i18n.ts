@@ -72,6 +72,7 @@ const dictionaries = {
       ],
     },
     shop: {
+      color: { label: "Color", black: "Negro", white: "Blanco", gray: "Gris" },
       shape: { label: "Forma", square: "Cuadrado", rect: "Rectangular" },
       sku: "Código",
       title: "Tienda",
@@ -302,6 +303,7 @@ const dictionaries = {
       ],
     },
     shop: {
+      color: { label: "Color", black: "Black", white: "White", gray: "Gray" },
       shape: { label: "Shape", square: "Square", rect: "Rectangular" },
       sku: "SKU",
       title: "Shop",

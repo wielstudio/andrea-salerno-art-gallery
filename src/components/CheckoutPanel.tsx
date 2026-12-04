@@ -28,7 +28,7 @@ export default function CheckoutPanel({
     .map((l) => {
       const work = WORKS.find((w) => w.id === l.workId);
       const prod = t.shop.products[l.productId];
-      return `- [${skuOf(l.productId, l.workId, l.variant)}] ${work ? `${work.title} · ` : ""}${prod.name} (${prod.variants[l.variant]}${l.shape ? `, ${t.shop.shape[l.shape]}` : ""}) x${l.qty} = ${formatPrice(locale, priceOf(l.productId, l.variant) * l.qty)}`;
+      return `- [${skuOf(l.productId, l.workId, l.variant)}] ${work ? `${work.title} · ` : ""}${prod.name} (${prod.variants[l.variant]}${l.shape ? `, ${t.shop.shape[l.shape]}` : ""}${l.color ? `, ${t.shop.color[l.color]}` : ""}) x${l.qty} = ${formatPrice(locale, priceOf(l.productId, l.variant) * l.qty)}`;
     })
     .join("\n");
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`${p.orderSubject} (${p.methods[method]})`)}&body=${encodeURIComponent(
