@@ -95,16 +95,19 @@ export const DIGITAL_WORKS = WORKS.filter((w) => w.digital);
 /** Slug of the "main" product page for a work: originals for physical works, prints for digital ones. */
 export const mainSlug = (w: Work) => `${w.digital ? "print" : "original"}-${w.id}`;
 
-/** Curated mix for the home carousel: a few originals plus one item per merch type. */
+/** Home carousel: one item per product category, each from a different artwork. */
 export function featuredItems(): CatalogItem[] {
-  const originals = CATALOG.filter((i) => i.productId === "original").slice(0, 4);
-  const kinds: ProductId[] = ["print", "mug", "tshirt", "xmascard", "tote", "sticker", "magnet", "wallpaper"];
-  const merch = kinds.flatMap((k, n) => {
-    const items = CATALOG.filter((i) => i.productId === k);
-    const it = items[(n * 3) % items.length];
-    return it ? [it] : [];
+  const used = new Set<string>();
+  return PRODUCTS.filter((p) => p.id !== "stickersheet").flatMap((p, n) => {
+    const items = CATALOG.filter((i) => i.productId === p.id);
+    // start at a different spot per category, then skip works that are already shown
+    const pick = Array.from({ length: items.length }, (_, k) => items[(n * 5 + k) % items.length]).find(
+      (i) => !i.workId || !used.has(i.workId),
+    );
+    if (!pick) return [];
+    if (pick.workId) used.add(pick.workId);
+    return [pick];
   });
-  return [...originals, ...merch];
 }
 
 export const getItem = (slug: string) => CATALOG.find((i) => i.slug === slug);
