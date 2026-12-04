@@ -55,7 +55,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
                 <div className="flex-1 text-sm">
                   <p className="font-medium">{work ? work.title : product.name}</p>
                   <p className="text-neutral-600">
-                    {work ? `${product.name} · ` : ""}{product.variants[l.variant]}
+                    {work ? `${product.name} · ` : ""}{product.variants[l.variant]}{l.shape ? ` · ${t.shop.shape[l.shape]}` : ""}
                   </p>
                   {l.works && (
                     <ul className="mt-2 flex flex-wrap gap-1">

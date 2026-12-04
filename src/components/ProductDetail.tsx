@@ -18,6 +18,7 @@ import {
   workCode,
   thumbOf,
   type CatalogItem,
+  type StickerShape,
 } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 
@@ -25,17 +26,19 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
   const { add } = useCart();
   const [variant, setVariant] = useState(0);
   const [flash, setFlash] = useState(false);
+  const [shape, setShape] = useState<StickerShape>("square");
 
   const work = getWork(item.workId);
   const product = getProduct(item.productId);
   const texts = t.shop.products[item.productId];
   const price = product.prices[variant] ?? product.prices[0];
   const isSubscription = item.productId === "subscription";
+  const isSticker = item.productId === "sticker";
   const isCommission = item.productId === "commission";
   const isPhysical = !["download", "wallpaper", "giftcard", "subscription"].includes(item.productId);
 
   function onAdd() {
-    add({ workId: item.workId, productId: item.productId, variant });
+    add({ workId: item.workId, productId: item.productId, variant, ...(isSticker && { shape }) });
     setFlash(true);
     setTimeout(() => setFlash(false), 1800);
   }
@@ -51,7 +54,7 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
 
       <div className="mt-8 grid gap-12 lg:grid-cols-2">
         <HoverZoom className="min-h-[420px] bg-neutral-100 p-8 lg:sticky lg:top-24 lg:h-[560px]">
-          <ProductPreview productId={item.productId} image={work?.image ?? null} />
+          <ProductPreview productId={item.productId} image={work?.image ?? null} shape={shape} />
         </HoverZoom>
 
         <div>
@@ -84,6 +87,29 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
               </button>
             ))}
           </div>
+
+          {isSticker && (
+            <>
+              <h2 className="mt-8 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.shape.label}</h2>
+              <div className="mt-4 flex gap-3" role="radiogroup" aria-label={t.shop.shape.label}>
+                {(["square", "rect"] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    role="radio"
+                    aria-checked={shape === s}
+                    onClick={() => setShape(s)}
+                    className={`flex items-center gap-3 border px-4 py-2 text-sm ${
+                      shape === s ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
+                    }`}
+                  >
+                    <span aria-hidden="true" className={`inline-block border-2 border-current ${s === "square" ? "h-4 w-4" : "h-4 w-6"}`} />
+                    {t.shop.shape[s]}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <p className="text-2xl font-light">

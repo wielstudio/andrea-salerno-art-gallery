@@ -60,6 +60,7 @@ const dictionaries = {
       ],
     },
     shop: {
+      shape: { label: "Forma", square: "Cuadrado", rect: "Rectangular" },
       sku: "Código",
       title: "Tienda",
       description: "Impresiones de alta calidad, descargas en alta resolución, stickers, tazas, remeras y tote bags con la obra de Andrea Salerno.",
@@ -278,6 +279,7 @@ const dictionaries = {
       ],
     },
     shop: {
+      shape: { label: "Shape", square: "Square", rect: "Rectangular" },
       sku: "SKU",
       title: "Shop",
       description: "High-quality prints, high-resolution downloads, stickers, mugs, t-shirts and tote bags featuring the work of Andrea Salerno.",

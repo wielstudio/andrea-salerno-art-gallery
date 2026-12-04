@@ -116,12 +116,16 @@ export const getProduct = (id: ProductId) => PRODUCTS.find((p) => p.id === id)!;
 export const fromPrice = (id: ProductId) => Math.min(...getProduct(id).prices);
 export const MAX_PRICE = Math.max(...PRODUCTS.flatMap((p) => p.prices));
 
+export type StickerShape = "square" | "rect";
+
 export type CartLine = {
   key: string; // workId:productId:variantIndex
   workId: string | null;
   productId: ProductId;
   variant: number;
   qty: number;
+  /** Die-cut shape, for single stickers only. */
+  shape?: StickerShape;
   /** Work ids chosen for a custom sticker sheet. */
   works?: string[];
 };

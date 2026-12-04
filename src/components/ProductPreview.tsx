@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { thumbOf, type ProductId } from "@/lib/shop";
+import { thumbOf, type ProductId, type StickerShape } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 import FramedArt from "./FramedArt";
 
@@ -8,10 +8,12 @@ export default function ProductPreview({
   productId,
   image,
   compact = false,
+  shape = "square",
 }: {
   productId: ProductId;
   image: string | null;
   compact?: boolean;
+  shape?: StickerShape;
 }) {
   const src = image && compact ? thumbOf(image) : image;
   const art = src ? (
@@ -37,8 +39,17 @@ export default function ProductPreview({
       );
     case "sticker":
       return (
-        <div className="relative aspect-square w-1/2 rotate-[-4deg] overflow-hidden rounded-2xl border-[6px] border-white shadow-lg ring-1 ring-neutral-300">
-          {art}
+        // Die-cut look: thick white margin, thin hand-drawn-style contour and a soft shadow.
+        <div
+          className={`rotate-[-4deg] bg-white p-[6px] shadow-[0_0_0_1.5px_rgba(0,0,0,0.35),0_8px_18px_rgba(0,0,0,0.22)] ${
+            shape === "rect"
+              ? "aspect-[4/3] w-3/5 rounded-[13px_17px_14px_18px]"
+              : "aspect-square w-1/2 rounded-[15px_12px_17px_13px]"
+          }`}
+        >
+          <div className={`relative h-full w-full overflow-hidden ${shape === "rect" ? "rounded-[9px_12px_10px_13px]" : "rounded-[10px_8px_12px_9px]"}`}>
+            {art}
+          </div>
         </div>
       );
     case "mug":
