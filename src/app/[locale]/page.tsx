@@ -49,12 +49,20 @@ export default async function Home({ params }: Props) {
           <h1 className="animate-rise mt-4 max-w-3xl [animation-delay:120ms] text-4xl font-light leading-tight md:text-6xl">
             {t.home.heroTitle}
           </h1>
-          <Link
-            href={`/${locale}/collections`}
-            className="animate-rise mt-8 w-fit border border-black [animation-delay:240ms] px-6 py-3 text-xs uppercase tracking-[0.18em] transition-colors hover:bg-black hover:text-white"
-          >
-            {t.home.heroCta}
-          </Link>
+          <div className="animate-rise mt-8 flex flex-wrap gap-3 [animation-delay:240ms]">
+            <Link
+              href={`/${locale}/shop`}
+              className="border border-black bg-black px-6 py-3 text-xs uppercase tracking-[0.18em] text-white transition-colors hover:bg-transparent hover:text-black"
+            >
+              {t.nav.shop}
+            </Link>
+            <Link
+              href={`/${locale}/gallery`}
+              className="border border-black px-6 py-3 text-xs uppercase tracking-[0.18em] text-black transition-colors hover:bg-black hover:text-white"
+            >
+              {t.nav.gallery}
+            </Link>
+          </div>
         </div>
       </section>
 
