@@ -13,6 +13,7 @@ import {
   formatPrice,
   getProduct,
   getWork,
+  skuOf,
   thumbOf,
   type CatalogItem,
 } from "@/lib/shop";
@@ -58,6 +59,9 @@ export default function ProductDetail({ locale, t, item }: { locale: Locale; t: 
               {work.title} · {work.year}
             </p>
           )}
+          <p className="mt-3 text-xs uppercase tracking-[0.18em] text-neutral-500">
+            {t.shop.sku}: <span className="font-mono">{skuOf(item.productId, item.workId, variant)}</span>
+          </p>
           <p className="mt-6 text-sm text-neutral-600">{texts.desc}</p>
 
           <h2 className="mt-10 text-xs uppercase tracking-[0.18em] text-neutral-500">{t.shop.variant}</h2>

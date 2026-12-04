@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { WORKS, formatArs, formatPrice, priceOf, type CartLine } from "@/lib/shop";
+import { WORKS, formatArs, formatPrice, priceOf, skuOf, type CartLine } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 
 type Method = "mercadopago" | "paypal" | "transfer" | "crypto";
@@ -28,7 +28,7 @@ export default function CheckoutPanel({
     .map((l) => {
       const work = WORKS.find((w) => w.id === l.workId);
       const prod = t.shop.products[l.productId];
-      return `- ${work ? `${work.title} · ` : ""}${prod.name} (${prod.variants[l.variant]}) x${l.qty} = ${formatPrice(locale, priceOf(l.productId, l.variant) * l.qty)}`;
+      return `- [${skuOf(l.productId, l.workId, l.variant)}] ${work ? `${work.title} · ` : ""}${prod.name} (${prod.variants[l.variant]}) x${l.qty} = ${formatPrice(locale, priceOf(l.productId, l.variant) * l.qty)}`;
     })
     .join("\n");
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`${p.orderSubject} (${p.methods[method]})`)}&body=${encodeURIComponent(

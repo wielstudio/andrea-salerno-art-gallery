@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import CheckoutPanel from "./CheckoutPanel";
 import { useCart } from "./CartProvider";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { WORKS, formatBoth, priceOf, thumbOf } from "@/lib/shop";
+import { WORKS, formatBoth, priceOf, skuOf, thumbOf } from "@/lib/shop";
 
 export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const { lines, open, setOpen, remove } = useCart();
@@ -69,6 +69,7 @@ export default function CartDrawer({ locale, t }: { locale: Locale; t: Dictionar
                       })}
                     </ul>
                   )}
+                  <p className="mt-1 font-mono text-xs text-neutral-400">{skuOf(l.productId, l.workId, l.variant)}</p>
                   <p className="mt-1 text-neutral-500">
                     {l.qty} × {formatBoth(locale, priceOf(l.productId, l.variant))}
                   </p>

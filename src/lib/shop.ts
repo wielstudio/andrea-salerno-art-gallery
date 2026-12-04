@@ -123,6 +123,25 @@ export type CartLine = {
   works?: string[];
 };
 
+const SKU_PREFIX: Record<ProductId, string> = {
+  original: "ORG", print: "PRT", download: "DWL", sticker: "STK", xmascard: "XMC", magnet: "MAG", lighter: "LTR",
+  mug: "MUG", tshirt: "TSH", tote: "TOT", wallpaper: "WLP", stickersheet: "SHT", commission: "COM", giftcard: "GFT",
+  subscription: "SUB",
+};
+
+/**
+ * Stable product code: AS-<PRODUCT>-<WORK>-<VARIANT>, e.g. AS-PRT-D07-02 (print of digital work 7, 2nd variant)
+ * or AS-ORG-O03-01 (original of physical work 3). Works without a piece (gift card, ...) use "00".
+ * Work numbers follow the order of WORKS (per kind), so only ever append new works at the end of each kind.
+ */
+export function skuOf(productId: ProductId, workId: string | null, variant = 0): string {
+  const work = getWork(workId);
+  const code = work
+    ? `${work.digital ? "D" : "O"}${String(WORKS.filter((w) => w.digital === work.digital).indexOf(work) + 1).padStart(2, "0")}`
+    : "00";
+  return `AS-${SKU_PREFIX[productId]}-${code}-${String(variant + 1).padStart(2, "0")}`;
+}
+
 export function priceOf(productId: ProductId, variant: number): number {
   const p = PRODUCTS.find((x) => x.id === productId);
   return p?.prices[variant] ?? 0;

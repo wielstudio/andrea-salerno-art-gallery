@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import ProductDetail from "@/components/ProductDetail";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { CATALOG, fromPrice, getItem, getWork } from "@/lib/shop";
+import { CATALOG, fromPrice, getItem, getWork, skuOf } from "@/lib/shop";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -49,6 +49,7 @@ export default async function Page({ params }: Props) {
     name: info.title,
     description: info.description,
     image: info.work ? `${SITE.origin}${info.work.image}` : `${SITE.url}/hero-paper.jpg`,
+    sku: skuOf(info.item.productId, info.item.workId),
     brand: { "@type": "Brand", name: SITE.name },
     offers: {
       "@type": "Offer",
